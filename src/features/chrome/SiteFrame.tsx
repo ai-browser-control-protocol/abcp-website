@@ -13,10 +13,13 @@ import { TopNav } from "./TopNav";
 export function SiteFrame({
   chrome,
   github,
+  legal,
   children,
 }: {
   chrome: ChromeCopy;
   github: GithubNavDisplay;
+  /** Dynamic footer legal-links section rendered server-side per request host; passed from [locale]/layout. */
+  legal?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -24,7 +27,7 @@ export function SiteFrame({
       <TopNav chrome={chrome} github={github} />
       <PageStage chrome={chrome}>{children}</PageStage>
       <ClosingCta />
-      <Footer chrome={chrome} github={github} />
+      <Footer chrome={chrome} github={github} legal={legal} />
     </div>
   );
 }

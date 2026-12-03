@@ -23,7 +23,10 @@ export interface ChromeCopy {
     github: string;
   };
   localeLabels: Record<Locale, string>;
-  footer: Messages["footer"];
+  /** Client-facing footer copy only. China-only compliance labels (privacy/agreement)
+   *  and the dormant pricing label are resolved server-side (ChinaLegal) so they never
+   *  enter the RSC flight payload of domains that do not render them. */
+  footer: Pick<Messages["footer"], "localFirst" | "productColumn" | "devColumn" | "docs">;
   caseCategories: Messages["caseLibrary"]["categories"];
   a11y: Pick<Messages["a11y"], "mainNav" | "footerNav" | "localeNav" | "stage" | "menu" | "github" | "githubStars">;
 }
@@ -60,7 +63,12 @@ export function getChromeCopy(locale: Locale): ChromeCopy {
       github: t.nav.github,
     },
     localeLabels: t.locales,
-    footer: t.footer,
+    footer: {
+      localFirst: t.footer.localFirst,
+      productColumn: t.footer.productColumn,
+      devColumn: t.footer.devColumn,
+      docs: t.footer.docs,
+    },
     caseCategories: t.caseLibrary.categories,
     a11y: {
       mainNav: t.a11y.mainNav,

@@ -10,6 +10,7 @@ import { getGithubNavStats, toGithubNavDisplay } from "@/content/github";
 import { getChromeCopy } from "@/content/models";
 import { site } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
+import { ChinaLegal } from "@/features/chrome/ChinaLegal";
 import { SiteFrame } from "@/features/chrome/SiteFrame";
 import { routing } from "@/i18n/routing";
 import "@/styles/base.css";
@@ -52,7 +53,7 @@ export default async function LocaleLayout({
     <html lang={HTML_LANG[typed]} className={`${inter.variable} ${accent.variable}`}>
       <body>
         <NextIntlClientProvider locale={typed} messages={{}}>
-          <SiteFrame chrome={chrome} github={github}>
+          <SiteFrame chrome={chrome} github={github} legal={<ChinaLegal chrome={chrome} />}>
             {children}
           </SiteFrame>
         </NextIntlClientProvider>

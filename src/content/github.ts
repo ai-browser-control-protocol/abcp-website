@@ -2,7 +2,7 @@
  * GitHub repo stats for the top-nav star control.
  * The icon always links out; the compact count only appears at 1k+.
  */
-import { cache } from "react";
+import { cacheLife } from "next/cache";
 import type { GithubNavDisplay } from "./models";
 import { site } from "./site";
 
@@ -10,7 +10,10 @@ export type { GithubNavDisplay };
 
 /** Compact count (e.g. 16k ★) is withheld until the repo is past this floor. */
 export const STAR_DISPLAY_THRESHOLD = 1000;
-const REVALIDATE_SECONDS = 3600;
+/** Star count refresh cadence: daily background revalidation, 7-day hard expiry. */
+const STALE_SECONDS = 86_400;
+const REVALIDATE_SECONDS = 86_400;
+const EXPIRE_SECONDS = 604_800;
 const FETCH_TIMEOUT_MS = 8000;
 
 export type GithubNavStats = {
@@ -64,7 +67,6 @@ async function fetchGithubRepoStars(): Promise<number | null> {
   const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
     headers,
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    next: { revalidate: REVALIDATE_SECONDS },
   });
 
   if (!response.ok) {
@@ -74,7 +76,10 @@ async function fetchGithubRepoStars(): Promise<number | null> {
   return parseGithubRepoStars(await response.json());
 }
 
-export const getGithubNavStats = cache(async (): Promise<GithubNavStats> => {
+/** Cache Components: "use cache" replaces fetch's next.revalidate; star count cached across requests. */
+export async function getGithubNavStats(): Promise<GithubNavStats> {
+  "use cache";
+  cacheLife({ stale: STALE_SECONDS, revalidate: REVALIDATE_SECONDS, expire: EXPIRE_SECONDS });
   const url = githubRepoUrl();
   try {
     return { url, stars: await fetchGithubRepoStars() };
@@ -82,4 +87,4 @@ export const getGithubNavStats = cache(async (): Promise<GithubNavStats> => {
     console.error("Failed to load GitHub star count", error);
     return { url, stars: null };
   }
-});
+}

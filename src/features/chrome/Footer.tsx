@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { chapterPath } from "@/content/chapters";
 import { site } from "@/content/site";
 import { categories } from "@/content/use-cases";
@@ -9,7 +10,16 @@ import type { ChromeCopy, GithubNavDisplay } from "@/content/models";
 import { getPathname, Link } from "@/i18n/navigation";
 import "./footer.css";
 
-export function Footer({ chrome, github }: { chrome: ChromeCopy; github: GithubNavDisplay }) {
+export function Footer({
+  chrome,
+  github,
+  legal,
+}: {
+  chrome: ChromeCopy;
+  github: GithubNavDisplay;
+  /** Server-rendered compliance links (ICP/privacy/agreement) per request host; PPR dynamic part. */
+  legal?: ReactNode;
+}) {
   const casesPath = getPathname({ locale: chrome.locale, href: "/use-cases" });
   return (
     <footer className="site-footer">
@@ -32,7 +42,8 @@ export function Footer({ chrome, github }: { chrome: ChromeCopy; github: GithubN
             <div className="footer-link-col">
               <h4 className="footer-col-title">{chrome.footer.productColumn}</h4>
               <Link href="/">{chrome.brandName}</Link>
-              {/* 暂无定价页，临时隐藏价格入口；上线后恢复
+              {/* No pricing page yet; temporarily hidden. Restore once pricing ships:
+                  re-add "pricing" to ChromeCopy.footer (src/content/models.ts) first.
               <span className="footer-link-blank">{chrome.footer.pricing}</span>
               */}
             </div>
@@ -67,18 +78,7 @@ export function Footer({ chrome, github }: { chrome: ChromeCopy; github: GithubN
             />
             © {site.copyrightYear} {chrome.brandName}. All rights reserved.
           </span>
-          <div className="footer-legal-links">
-            <a
-              className="footer-icp"
-              href={site.icpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {site.icp}
-            </a>
-            <Link href="/privacy">{chrome.footer.privacy}</Link>
-            <Link href="/agreement">{chrome.footer.agreement}</Link>
-          </div>
+          {legal}
         </div>
       </div>
     </footer>

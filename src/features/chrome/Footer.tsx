@@ -32,7 +32,9 @@ export function Footer({ chrome, github }: { chrome: ChromeCopy; github: GithubN
             <div className="footer-link-col">
               <h4 className="footer-col-title">{chrome.footer.productColumn}</h4>
               <Link href="/">{chrome.brandName}</Link>
+              {/* 暂无定价页，临时隐藏价格入口；上线后恢复
               <span className="footer-link-blank">{chrome.footer.pricing}</span>
+              */}
             </div>
 
             <div className="footer-link-col">

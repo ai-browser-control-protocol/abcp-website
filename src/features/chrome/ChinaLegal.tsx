@@ -12,10 +12,16 @@ import type { ChromeCopy } from "@/content/models";
 import { isChinaHost, site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
 
-/** Resolve the real client host: prefer x-forwarded-host (behind CDN/edge proxies), fall back to Host. */
+/**
+ * Resolve the real client host. Priority:
+ * 1. x-site-host — injected by EdgeOne on origin requests (Vercel rewrites
+ *    x-forwarded-host to the connection host, so it cannot carry the .cn domain).
+ * 2. x-forwarded-host — standard CDN proxy header (e.g. other proxies).
+ * 3. host — direct connections.
+ */
 async function requestHost(): Promise<string> {
   const h = await headers();
-  return h.get("x-forwarded-host") ?? h.get("host") ?? "";
+  return h.get("x-site-host") ?? h.get("x-forwarded-host") ?? h.get("host") ?? "";
 }
 
 async function ChinaLegalContent({ chrome }: { chrome: ChromeCopy }) {

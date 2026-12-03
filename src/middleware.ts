@@ -20,7 +20,14 @@ const GEO_COOKIE = "geo-settled";
 const GEO_COOKIE_MAX_AGE = 60 * 60 * 24;
 
 export default function middleware(request: NextRequest) {
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
+  // x-site-host carries the real client domain on EdgeOne origin requests
+  // (Vercel rewrites x-forwarded-host to the connection host cn-origin.webcross.ai).
+  const host = (
+    request.headers.get("x-site-host") ??
+    request.headers.get("x-forwarded-host") ??
+    request.headers.get("host") ??
+    ""
+  )
     .split(":")[0]
     .trim();
   const country = request.headers.get("x-vercel-ip-country");

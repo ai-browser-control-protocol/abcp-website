@@ -66,6 +66,14 @@ export function Footer({ chrome, github }: { chrome: ChromeCopy; github: GithubN
             © {site.copyrightYear} {chrome.brandName}. All rights reserved.
           </span>
           <div className="footer-legal-links">
+            <a
+              className="footer-icp"
+              href={site.icpUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.icp}
+            </a>
             <Link href="/privacy">{chrome.footer.privacy}</Link>
             <Link href="/agreement">{chrome.footer.agreement}</Link>
           </div>

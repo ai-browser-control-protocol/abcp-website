@@ -9,6 +9,8 @@ export const site = {
   defaultLocale: DEFAULT_LOCALE,
   copyrightYear: 2026,
   email: "service@webcross.ai",
+  icp: "粤ICP备2026196791号-1",
+  icpUrl: "https://beian.miit.gov.cn/",
   systems: "macOS 13+ / Windows 10 & 11",
   github: {
     owner: process.env.GITHUB_REPO_OWNER ?? "Aitheris",

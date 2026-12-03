@@ -116,6 +116,8 @@
 .footer-legal-links a:hover { color: var(--oxide-text); text-decoration: underline; text-underline-offset: 3px; }
 .footer-legal-links a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
+.footer-icp { font-family: var(--font-mono, monospace); letter-spacing: 0.01em; }
+
 .footer-copyright {
   display: inline-flex;
   align-items: center;

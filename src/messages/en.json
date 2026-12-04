@@ -2,7 +2,7 @@
   "brand": {
     "name": "WebCross",
     "thesis": "WebCross helps your agent",
-    "tagline": "The best stealth browser for AI agents."
+    "tagline": "The next-generation browser built for AI"
   },
   "nav": {
     "useCases": "Use cases",
@@ -131,9 +131,9 @@
       "subtitle": "Common questions regarding setup, environments, and local privacy.",
       "items": [
         {
-          "q": "Why didn't my proxy or fingerprint changes take effect immediately?",
+          "q": "When do proxy or browser fingerprint changes take effect?",
           "a": [
-            "To protect session consistency, proxy and fingerprint changes take effect after reopening the browser. Prompts update on the next connection."
+            "Proxy and browser fingerprint changes take effect as soon as you save them. Browser prompts update the next time your AI connects."
           ]
         },
         {

@@ -9,18 +9,20 @@ import { PageStage } from "@/features/exhibition/PageStage";
 import { ClosingCta } from "./ClosingCta";
 import { Footer } from "./Footer";
 import { TopNav } from "./TopNav";
-import { WeComContact } from "./WeComContact";
 
 export function SiteFrame({
   chrome,
   github,
   legal,
+  wecom,
   children,
 }: {
   chrome: ChromeCopy;
   github: GithubNavDisplay;
   /** Dynamic footer legal-links section rendered server-side per request host; passed from [locale]/layout. */
   legal?: ReactNode;
+  /** China-gated WeCom contact entry rendered server-side per request host; passed from [locale]/layout. */
+  wecom?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -29,7 +31,7 @@ export function SiteFrame({
       <PageStage chrome={chrome}>{children}</PageStage>
       <ClosingCta />
       <Footer chrome={chrome} github={github} legal={legal} />
-      {chrome.locale === "zh" && <WeComContact />}
+      {wecom}
     </div>
   );
 }

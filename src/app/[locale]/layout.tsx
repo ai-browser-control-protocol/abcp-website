@@ -12,6 +12,7 @@ import { site } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { ChinaLegal } from "@/features/chrome/ChinaLegal";
 import { SiteFrame } from "@/features/chrome/SiteFrame";
+import { WeComContactGate } from "@/features/chrome/WeComContactGate";
 import { routing } from "@/i18n/routing";
 import "@/styles/base.css";
 import "@/styles/common.css";
@@ -53,7 +54,14 @@ export default async function LocaleLayout({
     <html lang={HTML_LANG[typed]} className={`${inter.variable} ${accent.variable}`}>
       <body>
         <NextIntlClientProvider locale={typed} messages={{}}>
-          <SiteFrame chrome={chrome} github={github} legal={<ChinaLegal chrome={chrome} />}>
+          <SiteFrame
+            chrome={chrome}
+            github={github}
+            legal={<ChinaLegal chrome={chrome} />}
+            /* Host-only gate: the WeCom entry shows on filed domains regardless
+               of locale; non-China hosts stream null inside the gate's Suspense. */
+            wecom={<WeComContactGate />}
+          >
             {children}
           </SiteFrame>
         </NextIntlClientProvider>

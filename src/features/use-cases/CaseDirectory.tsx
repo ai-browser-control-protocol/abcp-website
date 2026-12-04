@@ -98,6 +98,24 @@ export function CaseDirectory({ copy, cases }: DirectoryProps) {
               <h3>{copy.prompt}</h3>
               <p>{active.prompt}</p>
             </div>
+            {active.example && (
+              <table className="case-example">
+                <caption>{active.example.caption}</caption>
+                <thead>
+                  <tr>{active.example.headers.map((label) => <th key={label} scope="col">{label}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {active.example.rows.map(([id, expected, actual, result]) => (
+                    <tr key={id}>
+                      <th scope="row">{id}</th>
+                      <td>{expected}</td>
+                      <td>{actual}</td>
+                      <td>{result}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
         )}
       </dialog>

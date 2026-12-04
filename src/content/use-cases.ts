@@ -2,7 +2,13 @@ import type { Locale } from "./types";
 
 export const categories = ["commerce", "social", "data", "marketing", "career"] as const;
 export type CaseCategory = (typeof categories)[number];
-type CaseText = readonly [title: string, summary: string, prompt: string];
+type ExampleRow = readonly [string, string, string, string];
+type CaseExample = {
+  caption: string;
+  headers: ExampleRow;
+  rows: readonly ExampleRow[];
+};
+type CaseText = readonly [title: string, summary: string, prompt: string, example?: CaseExample];
 
 interface CaseEntry {
   slug: string;
@@ -210,15 +216,61 @@ const entries = [
       ko: ["선택한 샤오홍슈 게시물에 댓글 달기", "선택한 샤오홍슈 게시물마다 내용에 어울리는 댓글을 작성하고, 확인 후 해당 게시물에 올려 결과를 기록합니다.", "내가 고른 샤오홍슈 등산 게시물 세 개를 읽어줘. 비가 온 뒤 걷기 힘든 구간이나 물을 채울 수 있는 곳처럼, 각 코스에 맞춰 작성자에게 물어볼 질문을 하나씩 써줘. 내가 확인하면 해당 게시물에 댓글을 달고 게시물 링크와 결과를 기록해줘."],
     },
   },
+  {
+    slug: "order-reconciliation", category: "commerce", icon: "amber",
+    text: {
+      zh: [
+        "跨系统订单对账",
+        "按订单号核对订单后台和结算后台，找出缺少结算记录、金额不符和待复核的订单。",
+        "读取昨天的订单和对应结算记录，按订单号匹配。用货款扣除退款和平台手续费后计算应结金额，再与实结金额比较。导出差异 CSV，列出订单号、应结、实结、差异原因和来源链接。遇到重复记录或待结算订单，标记为待人工复核。",
+        {
+          caption: "差异表样例（CNY）",
+          headers: ["订单号", "应结", "实结", "核对结果"],
+          rows: [["EX-1001", "189.00", "179.00", "金额不符"], ["EX-1002", "259.00", "—", "缺少结算记录"], ["EX-1003", "129.00", "—", "待复核：结算中"]],
+        },
+      ],
+      en: [
+        "Reconcile orders across systems",
+        "Match orders to settlements, then flag missing records, amount discrepancies, and items needing review.",
+        "Read yesterday’s orders and their settlement records. Match by order ID. Deduct refunds and platform fees from the sale price, then compare the expected and actual payouts. Export a discrepancy CSV with order ID, expected and actual amounts, reason, and source links. Flag duplicates and pending settlements for review.",
+        {
+          caption: "Sample discrepancy report (CNY)",
+          headers: ["Order ID", "Expected", "Actual", "Result"],
+          rows: [["EX-1001", "189.00", "179.00", "Amount mismatch"], ["EX-1002", "259.00", "—", "Missing record"], ["EX-1003", "129.00", "—", "Pending review"]],
+        },
+      ],
+      ja: [
+        "複数システムの注文と入金を照合",
+        "注文番号で注文データと精算データを突き合わせ、精算記録の欠落、金額の差、要確認の注文を一覧にします。",
+        "昨日の注文と対応する精算データを取得し、注文番号で照合して。売上から返金と手数料を引いた入金予定額を実績と比べ、注文番号、予定額、実績額、差異の理由、参照リンクを CSV にまとめて。重複や精算処理中の注文には要確認と記載して。",
+        {
+          caption: "差異一覧の例（CNY）",
+          headers: ["注文番号", "予定額", "実績額", "照合結果"],
+          rows: [["EX-1001", "189.00", "179.00", "金額の差異"], ["EX-1002", "259.00", "—", "精算記録なし"], ["EX-1003", "129.00", "—", "精算処理中"]],
+        },
+      ],
+      ko: [
+        "시스템 간 주문·정산 대조",
+        "주문번호로 주문과 정산 내역을 대조해 정산 기록 누락, 금액 불일치, 추가 확인 대상을 찾습니다.",
+        "어제 주문과 해당 정산 내역을 주문번호로 대조해 줘. 판매금에서 환불액과 수수료를 빼 정산 예정액을 구하고 실정산액과 비교해 줘. 주문번호, 예정액, 실정산액, 차이 사유, 출처 링크를 CSV로 정리해 줘. 중복과 정산 대기 주문은 검토 대상으로 표시해 줘.",
+        {
+          caption: "차이 내역 예시 (CNY)",
+          headers: ["주문번호", "예정액", "실정산액", "결과"],
+          rows: [["EX-1001", "189.00", "179.00", "금액 불일치"], ["EX-1002", "259.00", "—", "정산 기록 누락"], ["EX-1003", "129.00", "—", "정산 대기"]],
+        },
+      ],
+    },
+  },
 ] as const satisfies readonly CaseEntry[];
 
 export function getCases(locale: Locale) {
-  const cases = entries.map(({ slug, category, icon, text }) => {
-    const [title, summary, prompt] = text[locale];
-    return { slug, category, icon, title, summary, prompt };
-  });
-  // Keep the editorial order within the platform and general-purpose groups.
-  return cases.sort((a, b) => Number(Array.isArray(b.icon)) - Number(Array.isArray(a.icon)));
+  // Show platform cases first and preserve the editorial order within each group.
+  return [...entries]
+    .sort((a, b) => Number(Array.isArray(b.icon)) - Number(Array.isArray(a.icon)))
+    .map(({ slug, category, icon, text }) => {
+      const [title, summary, prompt, example] = text[locale];
+      return { slug, category, icon, title, summary, prompt, example };
+    });
 }
 
 export type UserCase = ReturnType<typeof getCases>[number];

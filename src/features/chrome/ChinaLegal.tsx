@@ -9,23 +9,11 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { getMessages } from "@/i18n/messages";
 import type { ChromeCopy } from "@/content/models";
-import { isChinaHost, site } from "@/content/site";
+import { getRequestHost, isChinaHost, site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
 
-/**
- * Resolve the real client host. Priority:
- * 1. x-site-host — injected by EdgeOne on origin requests (Vercel rewrites
- *    x-forwarded-host to the connection host, so it cannot carry the .cn domain).
- * 2. x-forwarded-host — standard CDN proxy header (e.g. other proxies).
- * 3. host — direct connections.
- */
-async function requestHost(): Promise<string> {
-  const h = await headers();
-  return h.get("x-site-host") ?? h.get("x-forwarded-host") ?? h.get("host") ?? "";
-}
-
 async function ChinaLegalContent({ chrome }: { chrome: ChromeCopy }) {
-  const host = (await requestHost()).split(",")[0]?.trim() ?? "";
+  const host = getRequestHost(await headers());
   if (!isChinaHost(host)) return null;
   // Compliance labels are read server-side from the catalog so they never enter
   // the client-bound flight payload of non-China domains.

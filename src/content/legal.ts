@@ -157,7 +157,7 @@ const zh: Record<LegalKind, LegalCopy> = {
         title: "政策更新与联系我们",
         paragraphs: [
           "产品功能或法律要求变化时，我们可能更新本政策，并在本页公布最新版本和日期。重大变化会通过适当方式另行提示。继续使用受影响的服务前，请查阅更新内容。",
-          "如对本政策、信息收集范围或你的权利有疑问，请联系 service@webcross.ai。",
+          "如对本政策、信息收集范围或你的权利有疑问，请联系 {email}。",
         ],
       },
     ],
@@ -299,7 +299,7 @@ const zh: Record<LegalKind, LegalCopy> = {
         title: "协议更新与联系我们",
         paragraphs: [
           "我们可能根据产品、服务或法律要求更新本协议，并在本页公布最新版本和日期。重大变化会以适当方式提示；更新后继续使用的法律效果以适用法律为准。",
-          "如对本协议有疑问或需要支持，请联系 service@webcross.ai。",
+          "如对本协议有疑问或需要支持，请联系 {email}。",
         ],
       },
     ],
@@ -443,7 +443,7 @@ const en: Record<LegalKind, LegalCopy> = {
         title: "Changes and contact",
         paragraphs: [
           "We may update this policy as product features or legal requirements change. The latest version and date will appear on this page, with additional notice for material changes where appropriate. Review the update before continuing to use an affected service.",
-          "For questions about this policy, our information practices or your rights, contact service@webcross.ai.",
+          "For questions about this policy, our information practices or your rights, contact {email}.",
         ],
       },
     ],
@@ -585,7 +585,7 @@ const en: Record<LegalKind, LegalCopy> = {
         title: "Changes and contact",
         paragraphs: [
           "We may update these terms to reflect product, service or legal changes. The latest version and date will appear on this page, with appropriate notice of material changes. The legal effect of continued use after an update is subject to applicable law.",
-          "For questions about these terms or for support, contact service@webcross.ai.",
+          "For questions about these terms or for support, contact {email}.",
         ],
       },
     ],
@@ -729,7 +729,7 @@ const ja: Record<LegalKind, LegalCopy> = {
         title: "更新とお問い合わせ",
         paragraphs: [
           "製品機能や法的要件の変更に応じて本ポリシーを更新する場合があります。最新版と日付をこのページで案内し、重要な変更は適切な方法で別途お知らせします。影響を受けるサービスを引き続き使う前に、変更内容をご確認ください。",
-          "本ポリシー、収集する情報の範囲、お客様の権利に関するご質問は service@webcross.ai までご連絡ください。",
+          "本ポリシー、収集する情報の範囲、お客様の権利に関するご質問は {email} までご連絡ください。",
         ],
       },
     ],
@@ -871,7 +871,7 @@ const ja: Record<LegalKind, LegalCopy> = {
         title: "規約の更新とお問い合わせ",
         paragraphs: [
           "製品、サービス、法的要件に応じて本規約を更新し、最新版と日付をこのページに掲載する場合があります。重要な変更は適切な方法でお知らせします。更新後も利用を続けた場合の法的効果は、適用法令に従います。",
-          "本規約に関するご質問やサポートについては、service@webcross.ai までご連絡ください。",
+          "本規約に関するご質問やサポートについては、{email} までご連絡ください。",
         ],
       },
     ],
@@ -1015,7 +1015,7 @@ const ko: Record<LegalKind, LegalCopy> = {
         title: "방침 변경과 문의",
         paragraphs: [
           "제품 기능이나 법적 요건이 달라지면 본 방침을 변경할 수 있습니다. 이 페이지에 최신 버전과 날짜를 게시하고 중요한 변경은 적절한 방식으로 별도 안내합니다. 영향을 받는 서비스를 계속 이용하기 전에 변경 내용을 확인해 주세요.",
-          "본 방침, 정보 수집 범위 또는 이용자의 권리에 관한 문의는 service@webcross.ai로 보내 주세요.",
+          "본 방침, 정보 수집 범위 또는 이용자의 권리에 관한 문의는 {email}로 보내 주세요.",
         ],
       },
     ],
@@ -1157,7 +1157,7 @@ const ko: Record<LegalKind, LegalCopy> = {
         title: "약관 개정 및 문의",
         paragraphs: [
           "제품, 서비스 또는 법적 요건에 따라 본 약관을 개정하고 최신 버전과 날짜를 이 페이지에 게시할 수 있습니다. 중요한 변경은 적절한 방식으로 알립니다. 개정 후 계속 이용하는 경우의 법적 효력은 관련 법령에 따릅니다.",
-          "본 약관에 관한 문의나 지원 요청은 service@webcross.ai로 보내 주세요.",
+          "본 약관에 관한 문의나 지원 요청은 {email}로 보내 주세요.",
         ],
       },
     ],

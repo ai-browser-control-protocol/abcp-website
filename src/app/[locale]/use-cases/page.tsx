@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
-import { site, siteUrl } from "@/content/site";
+import { site, siteUrl, localeUrl } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { getCases } from "@/content/use-cases";
 import { getMessages } from "@/i18n/messages";
@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const { nav, caseLibrary } = getMessages(locale);
   const title = `${nav.useCases} · ${site.name}`;
-  const canonical = siteUrl(locale, "use-cases");
-  const languages = Object.fromEntries(LOCALES.map((lang) => [HTML_LANG[lang], siteUrl(lang, "use-cases")]));
+  const canonical = localeUrl(locale, "use-cases");
+  const languages = Object.fromEntries(LOCALES.map((lang) => [HTML_LANG[lang], localeUrl(lang, "use-cases")]));
   return {
     title, description: caseLibrary.intro,
     alternates: { canonical, languages: { ...languages, "x-default": siteUrl("en", "use-cases") } },

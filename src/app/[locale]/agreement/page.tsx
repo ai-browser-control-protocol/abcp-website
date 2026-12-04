@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLegalCopy } from "@/content/legal";
-import { site, siteUrl } from "@/content/site";
+import { site, siteUrl, localeUrl } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { LegalDocument } from "@/features/legal/LegalDocument";
 import { setRequestLocale } from "next-intl/server";
@@ -9,16 +9,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const typed = locale as Locale;
   const copy = getLegalCopy("agreement", typed);
-  const languages = Object.fromEntries(LOCALES.map((item) => [HTML_LANG[item], siteUrl(item, "agreement")]));
+  const languages = Object.fromEntries(LOCALES.map((item) => [HTML_LANG[item], localeUrl(item, "agreement")]));
   languages["x-default"] = siteUrl("en", "agreement");
   return {
     title: `${copy.title} · ${site.name}`,
     description: copy.lead,
-    alternates: { canonical: siteUrl(typed, "agreement"), languages },
+    alternates: { canonical: localeUrl(typed, "agreement"), languages },
     openGraph: {
       title: `${copy.title} · ${site.name}`,
       description: copy.lead,
-      url: siteUrl(typed, "agreement"),
+      url: localeUrl(typed, "agreement"),
     },
   };
 }

@@ -1,4 +1,7 @@
+import { headers } from "next/headers";
+import { Suspense } from "react";
 import type { getLegalCopy } from "@/content/legal";
+import { getRequestHost, isChinaHost, site } from "@/content/site";
 import type { Locale } from "@/content/types";
 import "./legal.css";
 
@@ -66,7 +69,15 @@ export function LegalDocument({
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 {section.title}
               </h2>
-              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.paragraphs?.map((paragraph) =>
+                paragraph.includes("{email}") ? (
+                  <Suspense key={paragraph} fallback={null}>
+                    <ContactParagraph paragraph={paragraph} />
+                  </Suspense>
+                ) : (
+                  <p key={paragraph}>{paragraph}</p>
+                ),
+              )}
               {section.bullets ? (
                 <ul>
                   {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
@@ -78,4 +89,10 @@ export function LegalDocument({
       </div>
     </article>
   );
+}
+
+async function ContactParagraph({ paragraph }: { paragraph: string }) {
+  const host = getRequestHost(await headers());
+  const email = isChinaHost(host) ? site.chinaEmail : site.email;
+  return <p>{paragraph.replace("{email}", email)}</p>;
 }

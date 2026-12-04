@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { chapterHref } from "@/content/chapters";
 import { getHomeCopy } from "@/content/home";
 import { getChapterModel, type ChapterViewModel } from "@/content/models";
-import { site, siteUrl } from "@/content/site";
+import { site, siteUrl, localeUrl } from "@/content/site";
 import {
   DEFAULT_LOCALE,
   HTML_LANG,
@@ -18,9 +18,11 @@ import {
 export function buildMetadata(locale: Locale, chapter: ChapterId): Metadata {
   const model = getChapterModel(chapter, locale);
   const canonicalPath = chapterHref(locale, chapter);
-  const canonical = siteUrl(canonicalPath);
+  // Canonical and hreflang follow the locale's designated host (zh -> .cn, others -> .ai);
+  // both domains serve this identical static metadata so search engines dedupe cleanly.
+  const canonical = localeUrl(locale, canonicalPath);
   const languages = Object.fromEntries(
-    LOCALES.map((item) => [HTML_LANG[item], siteUrl(chapterHref(item, chapter))]),
+    LOCALES.map((item) => [HTML_LANG[item], localeUrl(item, chapterHref(item, chapter))]),
   ) as Record<string, string>;
   languages["x-default"] = siteUrl(chapterHref(DEFAULT_LOCALE, chapter));
   const image = siteUrl("og", locale, `${chapter}.png`);
@@ -65,7 +67,7 @@ export function buildMetadata(locale: Locale, chapter: ChapterId): Metadata {
  * Product FAQ data is emitted only on the product page where the answers are visible.
  */
 export function jsonLd(model: ChapterViewModel) {
-  const canonical = siteUrl(chapterHref(model.locale, model.id));
+  const canonical = localeUrl(model.locale, chapterHref(model.locale, model.id));
   const image = siteUrl("og", model.locale, `${model.id}.png`);
   const organizationId = `${site.url}#organization`;
   const websiteId = `${site.url}#website`;

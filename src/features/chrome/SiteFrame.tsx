@@ -9,6 +9,7 @@ import { PageStage } from "@/features/exhibition/PageStage";
 import { ClosingCta } from "./ClosingCta";
 import { Footer } from "./Footer";
 import { TopNav } from "./TopNav";
+import { WeComContact } from "./WeComContact";
 
 export function SiteFrame({
   chrome,
@@ -28,6 +29,7 @@ export function SiteFrame({
       <PageStage chrome={chrome}>{children}</PageStage>
       <ClosingCta />
       <Footer chrome={chrome} github={github} legal={legal} />
+      {chrome.locale === "zh" && <WeComContact />}
     </div>
   );
 }

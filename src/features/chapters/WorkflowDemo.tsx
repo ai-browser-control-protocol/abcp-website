@@ -387,38 +387,38 @@ function TaskChecklist({ steps, beat, doneAt }: { steps: readonly string[]; beat
    ========================================================================== */
 
 const AMZ_GALLERY_THUMBS = [
-  "/demo/mug-packshot.jpg",
-  "/demo/mug-lifestyle.jpg",
-  "/demo/mug-steam.jpg",
-  "/demo/mug-packshot.jpg",
-  "/demo/mug-lifestyle.jpg",
-  "/demo/mug-steam.jpg",
+  "/demo/mug-packshot.webp",
+  "/demo/mug-lifestyle.webp",
+  "/demo/mug-steam.webp",
+  "/demo/mug-packshot.webp",
+  "/demo/mug-lifestyle.webp",
+  "/demo/mug-steam.webp",
 ] as const;
 
 const STORE_B_SKU_GALLERIES = [
   [
-    "/demo/bottle-studio.jpg",
-    "/demo/bottle-outdoor.jpg",
-    "/demo/bottle-packshot.jpg",
-    "/demo/bottle-studio.jpg",
-    "/demo/bottle-outdoor.jpg",
-    "/demo/bottle-packshot.jpg",
+    "/demo/bottle-studio.webp",
+    "/demo/bottle-outdoor.webp",
+    "/demo/bottle-packshot.webp",
+    "/demo/bottle-studio.webp",
+    "/demo/bottle-outdoor.webp",
+    "/demo/bottle-packshot.webp",
   ],
   [
-    "/demo/mug-steam.jpg",
-    "/demo/mug-lifestyle.jpg",
-    "/demo/mug-packshot.jpg",
-    "/demo/mug-steam.jpg",
-    "/demo/mug-lifestyle.jpg",
-    "/demo/mug-packshot.jpg",
+    "/demo/mug-steam.webp",
+    "/demo/mug-lifestyle.webp",
+    "/demo/mug-packshot.webp",
+    "/demo/mug-steam.webp",
+    "/demo/mug-lifestyle.webp",
+    "/demo/mug-packshot.webp",
   ],
   [
-    "/demo/mug-lifestyle.jpg",
-    "/demo/mug-packshot.jpg",
-    "/demo/bottle-packshot.jpg",
-    "/demo/mug-lifestyle.jpg",
-    "/demo/mug-packshot.jpg",
-    "/demo/bottle-packshot.jpg",
+    "/demo/mug-lifestyle.webp",
+    "/demo/mug-packshot.webp",
+    "/demo/bottle-packshot.webp",
+    "/demo/mug-lifestyle.webp",
+    "/demo/mug-packshot.webp",
+    "/demo/bottle-packshot.webp",
   ],
 ] as const;
 
@@ -1095,7 +1095,7 @@ function SocialCaptureView({ scenario, beat }: { scenario: WorkflowSocialScenari
           <div className="wfc-ig-post-split">
             <div className="wfc-ig-media">
               <div className="wfc-ig-media-photo">
-                <Image src="/demo/mug-lifestyle.jpg" alt="" fill sizes="260px" unoptimized />
+                <Image src="/demo/mug-lifestyle.webp" alt="" fill sizes="260px" unoptimized />
                 <span className="wfc-ig-media-tag">@harbor.studio</span>
               </div>
               <div className="wfc-ig-media-actions">
@@ -1202,7 +1202,7 @@ function SocialDraftsView({ scenario, beat }: { scenario: WorkflowSocialScenario
 
         <div className="wfc-ig-drafts-workspace">
           <div className="wfc-ig-draft-head">
-            <Image src="/demo/mug-lifestyle.jpg" alt="" width={28} height={28} unoptimized />
+            <Image src="/demo/mug-lifestyle.webp" alt="" width={28} height={28} unoptimized />
             <div>
               <strong>Instagram · @harbor.studio</strong>
               <small>{scenario.capture.postTitle}</small>

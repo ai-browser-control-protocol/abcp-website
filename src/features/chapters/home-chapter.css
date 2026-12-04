@@ -1997,7 +1997,7 @@
       rgb(255 255 255 / 78%) 22%, rgb(255 255 255 / 42%) 36%,
       rgb(255 255 255 / 12%) 54%, transparent 72%),
     radial-gradient(ellipse at 12% 18%, rgb(255 228 211 / 52%), transparent 52%),
-    url("/brand/band-social-swell.jpg");
+    url("/brand/band-social-swell.webp");
 }
 .workflow-band.is-seedance {
   background-color: #21574c;
@@ -2006,7 +2006,7 @@
       rgb(255 255 255 / 78%) 22%, rgb(255 255 255 / 42%) 36%,
       rgb(255 255 255 / 12%) 54%, transparent 72%),
     radial-gradient(ellipse at 86% 20%, rgb(239 215 184 / 45%), transparent 52%),
-    url("/brand/band-seedance-swell.jpg");
+    url("/brand/band-seedance-swell.webp");
 }
 .workflow-band .workflow-section {
   max-width: 1332px;

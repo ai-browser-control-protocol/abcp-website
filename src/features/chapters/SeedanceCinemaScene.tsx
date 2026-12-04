@@ -224,7 +224,7 @@ function SeedanceDualTabBrowser({
   const approvedItems = candidates.filter((_, idx) => picks[idx]);
   const displayApproved = approvedItems.length > 0 ? approvedItems : [candidates[0], candidates[1]];
   const fullPrompt = isReuse ? scenario.reuse.aiPrompt : scenario.generate.aiPrompt;
-  const refThumb = isReuse ? "/demo/bottle-packshot.jpg" : "/demo/mug-packshot.jpg";
+  const refThumb = isReuse ? "/demo/bottle-packshot.webp" : "/demo/mug-packshot.webp";
   const skuTitle = isReuse ? "Harbor 750ml 保温杯 · HRB-BOTTLE-750" : "Harbor 500ml 哑光陶瓷杯 · HRB-MUG-500";
 
   const onAmazonTab = manualApproved || phaseRatio >= 0.67;

@@ -960,7 +960,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 01 · 晨光木桌场景",
                 kind: "IMAGE · 4:5",
-                image: "/demo/mug-lifestyle.jpg",
+                image: "/demo/mug-lifestyle.webp",
                 approved: true,
                 approvedTag: "已验收 · 主图 1",
                 rejectedTag: "已跳过",
@@ -968,7 +968,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 02 · 纯白棚拍主图",
                 kind: "IMAGE · 1:1",
-                image: "/demo/mug-packshot.jpg",
+                image: "/demo/mug-packshot.webp",
                 approved: true,
                 approvedTag: "已验收 · 主图 2",
                 rejectedTag: "已跳过",
@@ -976,7 +976,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 03 · 咖啡蒸汽动态",
                 kind: "VIDEO · 5s",
-                image: "/demo/mug-steam.jpg",
+                image: "/demo/mug-steam.webp",
                 approved: false,
                 approvedTag: "已验收",
                 rejectedTag: "备选未选",
@@ -1045,7 +1045,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 01 · 洞石极简棚拍",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-studio.jpg",
+                image: "/demo/bottle-studio.webp",
                 approved: true,
                 approvedTag: "已确认 · 主图 1",
                 rejectedTag: "未采用",
@@ -1053,7 +1053,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 02 · 户外暖阳场景",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-outdoor.jpg",
+                image: "/demo/bottle-outdoor.webp",
                 approved: true,
                 approvedTag: "已确认 · 场景图",
                 rejectedTag: "未采用",
@@ -1061,7 +1061,7 @@ const zh: HomeCopy = {
               {
                 label: "方案 03 · 棚拍白底精修",
                 kind: "VIDEO · 5s",
-                image: "/demo/bottle-packshot.jpg",
+                image: "/demo/bottle-packshot.webp",
                 approved: false,
                 approvedTag: "已确认",
                 rejectedTag: "本次不选",
@@ -1092,7 +1092,7 @@ const zh: HomeCopy = {
             assetLabel: "已验收素材输入 · 源自 Seedance",
             assetTitle: "Harbor 500ml 哑光陶瓷杯 · 2 图 + 1 视频",
             assetMeta: "4:5 场景主图 · 1:1 棚拍 · 5s 蒸汽短视频",
-            assetImage: "/demo/mug-lifestyle.jpg",
+            assetImage: "/demo/mug-lifestyle.webp",
             aiStatusWriting: "AI 正在为 5 个社媒平台撰写差异化标题、正文与 Hashtag...",
             aiStatusDone: "5 个社媒平台均已自动配文并完成发布",
             posts: [
@@ -1183,7 +1183,7 @@ const zh: HomeCopy = {
             assetLabel: "新品复用输入 · HRB-BOTTLE-750",
             assetTitle: "Harbor 750ml 雾霾绿保温杯 · 2 张已验收主图",
             assetMeta: "自动替换素材 · 复用五端隔离账号与发布链路",
-            assetImage: "/demo/bottle-outdoor.jpg",
+            assetImage: "/demo/bottle-outdoor.webp",
             aiStatusRunning: "AI 正在为新品保温杯重写 5 套平台文案并并发发布...",
             aiStatusDone: "新品 5 大平台全部同步上线 · 0 人工重复粘贴",
             posts: [
@@ -2138,7 +2138,7 @@ const en: HomeCopy = {
               {
                 label: "Option 01 · Morning Oak",
                 kind: "IMAGE · 4:5",
-                image: "/demo/mug-lifestyle.jpg",
+                image: "/demo/mug-lifestyle.webp",
                 approved: true,
                 approvedTag: "Approved · Hero 1",
                 rejectedTag: "Skipped",
@@ -2146,7 +2146,7 @@ const en: HomeCopy = {
               {
                 label: "Option 02 · Clean Packshot",
                 kind: "IMAGE · 1:1",
-                image: "/demo/mug-packshot.jpg",
+                image: "/demo/mug-packshot.webp",
                 approved: true,
                 approvedTag: "Approved · Hero 2",
                 rejectedTag: "Skipped",
@@ -2154,7 +2154,7 @@ const en: HomeCopy = {
               {
                 label: "Option 03 · Coffee Steam",
                 kind: "VIDEO · 5s",
-                image: "/demo/mug-steam.jpg",
+                image: "/demo/mug-steam.webp",
                 approved: false,
                 approvedTag: "Approved",
                 rejectedTag: "Held back",
@@ -2223,7 +2223,7 @@ const en: HomeCopy = {
               {
                 label: "Option 01 · Travertine Studio",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-studio.jpg",
+                image: "/demo/bottle-studio.webp",
                 approved: true,
                 approvedTag: "Confirmed · Hero 1",
                 rejectedTag: "Skipped",
@@ -2231,7 +2231,7 @@ const en: HomeCopy = {
               {
                 label: "Option 02 · Sunlit Outdoor",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-outdoor.jpg",
+                image: "/demo/bottle-outdoor.webp",
                 approved: true,
                 approvedTag: "Confirmed · Scene",
                 rejectedTag: "Skipped",
@@ -2239,7 +2239,7 @@ const en: HomeCopy = {
               {
                 label: "Option 03 · White Packshot",
                 kind: "VIDEO · 5s",
-                image: "/demo/bottle-packshot.jpg",
+                image: "/demo/bottle-packshot.webp",
                 approved: false,
                 approvedTag: "Confirmed",
                 rejectedTag: "Not picked",
@@ -2270,7 +2270,7 @@ const en: HomeCopy = {
             assetLabel: "APPROVED VISUAL INPUT · FROM SEEDANCE",
             assetTitle: "Harbor 500ml Ceramic Mug · 2 photos + 1 clip",
             assetMeta: "4:5 lifestyle · 1:1 packshot · 5s steam reel",
-            assetImage: "/demo/mug-lifestyle.jpg",
+            assetImage: "/demo/mug-lifestyle.webp",
             aiStatusWriting: "AI is adapting native titles, captions, and hashtags for 5 platforms...",
             aiStatusDone: "All 5 channels adapted and published live",
             posts: [
@@ -2361,7 +2361,7 @@ const en: HomeCopy = {
             assetLabel: "NEXT SKU REUSE · HRB-BOTTLE-750",
             assetTitle: "Harbor 750ml Slate-Sage Bottle · 2 approved visuals",
             assetMeta: "New visuals swapped in · reusing 5 isolated profiles",
-            assetImage: "/demo/bottle-outdoor.jpg",
+            assetImage: "/demo/bottle-outdoor.webp",
             aiStatusRunning: "AI is writing 5 fresh posts for the new bottle and publishing in parallel...",
             aiStatusDone: "New SKU live on all 5 social channels · zero manual paste",
             posts: [
@@ -3291,7 +3291,7 @@ const ja: HomeCopy = {
               {
                 label: "案 01 · 朝日の木製テーブル",
                 kind: "IMAGE · 4:5",
-                image: "/demo/mug-lifestyle.jpg",
+                image: "/demo/mug-lifestyle.webp",
                 approved: true,
                 approvedTag: "検収通過 · メイン 1",
                 rejectedTag: "見送り",
@@ -3299,7 +3299,7 @@ const ja: HomeCopy = {
               {
                 label: "案 02 · 白背景スタジオ撮影",
                 kind: "IMAGE · 1:1",
-                image: "/demo/mug-packshot.jpg",
+                image: "/demo/mug-packshot.webp",
                 approved: true,
                 approvedTag: "検収通過 · メイン 2",
                 rejectedTag: "見送り",
@@ -3307,7 +3307,7 @@ const ja: HomeCopy = {
               {
                 label: "案 03 · 湯気 5 秒ショート動画",
                 kind: "VIDEO · 5s",
-                image: "/demo/mug-steam.jpg",
+                image: "/demo/mug-steam.webp",
                 approved: false,
                 approvedTag: "検収通過",
                 rejectedTag: "保留",
@@ -3376,7 +3376,7 @@ const ja: HomeCopy = {
               {
                 label: "案 01 · トラバーチン撮影",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-studio.jpg",
+                image: "/demo/bottle-studio.webp",
                 approved: true,
                 approvedTag: "採用 · メイン 1",
                 rejectedTag: "見送り",
@@ -3384,7 +3384,7 @@ const ja: HomeCopy = {
               {
                 label: "案 02 · 屋外の自然光シーン",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-outdoor.jpg",
+                image: "/demo/bottle-outdoor.webp",
                 approved: true,
                 approvedTag: "採用 · シーン図",
                 rejectedTag: "見送り",
@@ -3392,7 +3392,7 @@ const ja: HomeCopy = {
               {
                 label: "案 03 · 白背景スタジオ",
                 kind: "VIDEO · 5s",
-                image: "/demo/bottle-packshot.jpg",
+                image: "/demo/bottle-packshot.webp",
                 approved: false,
                 approvedTag: "採用",
                 rejectedTag: "今回は除外",
@@ -3423,7 +3423,7 @@ const ja: HomeCopy = {
             assetLabel: "検収済み素材 · Seedance より連携",
             assetTitle: "Harbor 500ml セラミックマグ · 画像 2 枚 + 動画 1 本",
             assetMeta: "4:5 シーン図 · 1:1 白背景 · 5 秒スチーム動画",
-            assetImage: "/demo/mug-lifestyle.jpg",
+            assetImage: "/demo/mug-lifestyle.webp",
             aiStatusWriting: "AI が 5 つの SNS 向けにタイトル・本文・ハッシュタグを最適化中...",
             aiStatusDone: "5 つの SNS すべてに自動配文・公開完了",
             posts: [
@@ -3514,7 +3514,7 @@ const ja: HomeCopy = {
             assetLabel: "新商品再利用 · HRB-BOTTLE-750",
             assetTitle: "Harbor 750ml セージグリーン保温ボトル · 検収済み 2 枚",
             assetMeta: "新商品素材へ自動切替 · 5 媒体の独立環境を再利用",
-            assetImage: "/demo/bottle-outdoor.jpg",
+            assetImage: "/demo/bottle-outdoor.webp",
             aiStatusRunning: "AI が新商品ボトル向けに 5 媒体の文面を書き換えて並列投稿中...",
             aiStatusDone: "新商品を 5 つの SNS へ同時公開完了 · 手動コピペ不要",
             posts: [
@@ -4469,7 +4469,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 01 · 아침 오크 테이블",
                 kind: "IMAGE · 4:5",
-                image: "/demo/mug-lifestyle.jpg",
+                image: "/demo/mug-lifestyle.webp",
                 approved: true,
                 approvedTag: "검수 통과 · 대표 1",
                 rejectedTag: "제외",
@@ -4477,7 +4477,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 02 · 화이트 스튜디오",
                 kind: "IMAGE · 1:1",
-                image: "/demo/mug-packshot.jpg",
+                image: "/demo/mug-packshot.webp",
                 approved: true,
                 approvedTag: "검수 통과 · 대표 2",
                 rejectedTag: "제외",
@@ -4485,7 +4485,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 03 · 커피 스팀 5초 영상",
                 kind: "VIDEO · 5s",
-                image: "/demo/mug-steam.jpg",
+                image: "/demo/mug-steam.webp",
                 approved: false,
                 approvedTag: "검수 통과",
                 rejectedTag: "보류",
@@ -4554,7 +4554,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 01 · 트래버틴 스튜디오",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-studio.jpg",
+                image: "/demo/bottle-studio.webp",
                 approved: true,
                 approvedTag: "확정 · 대표 1",
                 rejectedTag: "제외",
@@ -4562,7 +4562,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 02 · 야외 햇살 연출컷",
                 kind: "IMAGE · 4:5",
-                image: "/demo/bottle-outdoor.jpg",
+                image: "/demo/bottle-outdoor.webp",
                 approved: true,
                 approvedTag: "확정 · 연출컷",
                 rejectedTag: "제외",
@@ -4570,7 +4570,7 @@ const ko: HomeCopy = {
               {
                 label: "시안 03 · 화이트 팩샷",
                 kind: "VIDEO · 5s",
-                image: "/demo/bottle-packshot.jpg",
+                image: "/demo/bottle-packshot.webp",
                 approved: false,
                 approvedTag: "확정",
                 rejectedTag: "미선택",
@@ -4601,7 +4601,7 @@ const ko: HomeCopy = {
             assetLabel: "검수 완료 소재 · Seedance 연동",
             assetTitle: "Harbor 500ml 세라믹 머그 · 이미지 2장 + 영상 1편",
             assetMeta: "4:5 연출컷 · 1:1 팩샷 · 5초 스팀 릴스",
-            assetImage: "/demo/mug-lifestyle.jpg",
+            assetImage: "/demo/mug-lifestyle.webp",
             aiStatusWriting: "AI가 5개 소셜 채널에 맞춘 제목·본문·해시태그를 작성 중입니다...",
             aiStatusDone: "5개 소셜 채널 모두 맞춤 카피 작성 및 발행 완료",
             posts: [
@@ -4692,7 +4692,7 @@ const ko: HomeCopy = {
             assetLabel: "신상품 재사용 · HRB-BOTTLE-750",
             assetTitle: "Harbor 750ml 세이지그린 보온병 · 검수 완료 2장",
             assetMeta: "신상품 소재 자동 교체 · 5개 독립 소셜 환경 재사용",
-            assetImage: "/demo/bottle-outdoor.jpg",
+            assetImage: "/demo/bottle-outdoor.webp",
             aiStatusRunning: "AI가 신상품 보온병용 5개 채널 문안을 새로 작성하고 병렬 발행 중...",
             aiStatusDone: "신상품 5대 소셜 채널 동시 론칭 완료 · 수동 복붙 0회",
             posts: [

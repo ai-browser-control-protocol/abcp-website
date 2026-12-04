@@ -116,7 +116,7 @@ export function SocialBentoScene({ copy }: { copy: HomeCopy }) {
           {/* Bento Card 0: Tall Hero IG Post + Live Comment Scan */}
           <motion.article className="ig-bento-card is-post" style={{ y: leftCardY }}>
             <div className="ig-bento-photo-wrap">
-              <Image src="/demo/mug-lifestyle.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 440px" unoptimized />
+              <Image src="/demo/mug-lifestyle.webp" alt="" fill sizes="(max-width: 900px) 100vw, 440px" unoptimized />
               <div className="ig-bento-scrim" />
 
               <div className="ig-bento-topbar">

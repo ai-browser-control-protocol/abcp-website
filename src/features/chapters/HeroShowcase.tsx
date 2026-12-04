@@ -66,7 +66,7 @@ function HeroCardVisual({ id }: { id: HeroPreviewCard["id"] }) {
         </div>
         <div className="hero-mini-amz-body">
           <div className="hero-mini-thumb">
-            <Image src="/demo/mug-packshot.jpg" alt="" fill sizes="120px" unoptimized />
+            <Image src="/demo/mug-packshot.webp" alt="" fill sizes="120px" unoptimized />
           </div>
           <div className="hero-mini-meta">
             <span className="hero-mini-pill is-green">6/6 Images</span>
@@ -89,7 +89,7 @@ function HeroCardVisual({ id }: { id: HeroPreviewCard["id"] }) {
   if (id === "social") {
     return (
       <div className="hero-card-visual is-social" aria-hidden="true">
-        <Image className="hero-card-bg-photo" src="/demo/mug-lifestyle.jpg" alt="" fill sizes="280px" unoptimized />
+        <Image className="hero-card-bg-photo" src="/demo/mug-lifestyle.webp" alt="" fill sizes="280px" unoptimized />
         <div className="hero-card-scrim" />
         <div className="hero-mini-ig-chip">
           <span className="hero-mini-ig-dot">IG</span>
@@ -113,11 +113,11 @@ function HeroCardVisual({ id }: { id: HeroPreviewCard["id"] }) {
       <div className="hero-card-visual is-seedance" aria-hidden="true">
         <div className="hero-mini-sd-grid">
           <div className="hero-mini-sd-img">
-            <Image src="/demo/bottle-outdoor.jpg" alt="" fill sizes="160px" unoptimized />
+            <Image src="/demo/bottle-outdoor.webp" alt="" fill sizes="160px" unoptimized />
             <span className="hero-mini-sd-ok">✓ Approved</span>
           </div>
           <div className="hero-mini-sd-img">
-            <Image src="/demo/mug-steam.jpg" alt="" fill sizes="160px" unoptimized />
+            <Image src="/demo/mug-steam.webp" alt="" fill sizes="160px" unoptimized />
             <span className="hero-mini-sd-tag">VIDEO · 5s</span>
           </div>
         </div>
@@ -133,7 +133,7 @@ function HeroCardVisual({ id }: { id: HeroPreviewCard["id"] }) {
     <div className="hero-card-visual is-publish" aria-hidden="true">
       <div className="hero-mini-pub-top">
         <div className="hero-mini-pub-thumb">
-          <Image src="/demo/bottle-studio.jpg" alt="" fill sizes="96px" unoptimized />
+          <Image src="/demo/bottle-studio.webp" alt="" fill sizes="96px" unoptimized />
         </div>
         <div className="hero-mini-pub-copy">
           <b>AI COPY ENGINE</b>

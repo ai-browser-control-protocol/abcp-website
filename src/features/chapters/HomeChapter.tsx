@@ -3,13 +3,17 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ComparisonFeature, HomeCopy } from "@/content/home";
-import { chapterPath } from "@/content/chapters";
 import type { Locale } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { useDemoPlayback } from "@/features/exhibition/useDemoPlayback";
+import { FloatingCommandPill, HeroShowcase } from "./HeroShowcase";
 import { WorkflowDemo } from "./WorkflowDemo";
+import { SocialBentoScene } from "./SocialBentoScene";
+import { SeedanceCinemaScene } from "./SeedanceCinemaScene";
+import { PublishOmnichannelScene } from "./PublishOmnichannelScene";
 import { AccountIsolation } from "./AccountIsolation";
 import "./home-chapter.css";
+import "./editorial-scenes.css";
 
 /**
  * Homepage layout.
@@ -24,10 +28,6 @@ import "./home-chapter.css";
 
 function Arrow() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg>;
-}
-
-function DownloadIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 15v2h12v-2" /></svg>;
 }
 
 function Check() {
@@ -98,69 +98,81 @@ function Environments({ copy }: { copy: HomeCopy }) {
   const flowRef = useDemoPlayback<HTMLOListElement>();
 
   return (
-    <section className="home-section environment-section" id="environment">
-      <div className="home-section-heading split-heading" data-reveal><h2>{environment.title}</h2><p>{environment.description}</p></div>
-      <div className="environment-layout">
-        <article className="agent-connections" data-reveal>
-          <h3>{environment.agentsTitle}</h3>
-          <p>{environment.agentsText}</p>
-          <div className="agent-connection-visual">
-            <div className="agent-list">
-              {environment.agents.map((agent, index) => (
-                <div className={`agent-row agent-row-${index}`} key={agent}>
-                  <span className={`agent-symbol agent-symbol-${index}`}><AgentGlyph name={agent} /></span>
-                  <strong>{agent}</strong>
-                  <small>{index === environment.agents.length - 1 ? "CONNECT" : "Agent"}</small>
-                </div>
+    <section className="scene-band home-section environment-section" id="environment">
+      <div className="scene-inner">
+        <header className="editorial-heading is-split" data-reveal>
+          <div>
+            <span className="editorial-accent-word">Architecture</span>
+            <h2>{environment.title}</h2>
+          </div>
+          <p>{environment.description}</p>
+        </header>
+        <div className="environment-layout">
+          <article className="agent-connections" data-reveal>
+            <span className="env-card-kicker">01 / AGENTS</span>
+            <h3>{environment.agentsTitle}</h3>
+            <p>{environment.agentsText}</p>
+            <div className="agent-connection-visual">
+              <div className="agent-list">
+                {environment.agents.map((agent, index) => (
+                  <div className={`agent-row agent-row-${index}`} key={agent}>
+                    <span className={`agent-symbol agent-symbol-${index}`}><AgentGlyph name={agent} /></span>
+                    <strong>{agent}</strong>
+                    <small>{index === environment.agents.length - 1 ? "CONNECT" : "Agent"}</small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <article className="account-environments" data-reveal>
+            <span className="env-card-kicker">02 / ISOLATION</span>
+            <h3>{environment.accountsTitle}</h3>
+            <p>{environment.accountsText}</p>
+            <div className="account-picker" role="group" aria-label={environment.accountsTitle}>
+              {environment.accounts.map((item, index) => (
+                <button type="button" key={item.name} aria-pressed={index === activeAccount} onClick={() => setActiveAccount(index)}>
+                  <i className="account-picker-dot" aria-hidden="true" />
+                  {item.name}
+                </button>
               ))}
             </div>
-          </div>
-        </article>
+            <dl className="account-session-details" aria-live="polite" aria-atomic="true">
+              <div><dt>{labels.login}</dt><dd key={account.account}>{account.account}</dd></div>
+              <div><dt>{labels.session}</dt><dd key={account.session}>{account.session}</dd></div>
+              <div><dt>{labels.network}</dt><dd key={account.name}>{account.ip}<small>{account.region}</small></dd></div>
+              <div><dt>{labels.fingerprint}</dt><dd key={account.fingerprint}>{account.fingerprint}</dd></div>
+            </dl>
+          </article>
 
-        <article className="account-environments" data-reveal>
-          <h3>{environment.accountsTitle}</h3>
-          <p>{environment.accountsText}</p>
-          <div className="account-picker" role="group" aria-label={environment.accountsTitle}>
-            {environment.accounts.map((item, index) => (
-              <button type="button" key={item.name} aria-pressed={index === activeAccount} onClick={() => setActiveAccount(index)}>
-                {item.name}
-              </button>
-            ))}
-          </div>
-          <dl className="account-session-details" aria-live="polite" aria-atomic="true">
-            <div><dt>{labels.login}</dt><dd key={account.account}>{account.account}</dd></div>
-            <div><dt>{labels.session}</dt><dd key={account.session}>{account.session}</dd></div>
-            <div><dt>{labels.network}</dt><dd key={account.name}>{account.ip}<small>{account.region}</small></dd></div>
-            <div><dt>{labels.fingerprint}</dt><dd key={account.fingerprint}>{account.fingerprint}</dd></div>
-          </dl>
-        </article>
-
-        <article className="local-sessions" data-reveal>
-          <h3>{environment.localTitle}</h3>
-          <div className="local-copy-lines">
-            {environment.localLines.map((line) => <span key={line}>{line}</span>)}
-          </div>
-          <ol className="local-flow" ref={flowRef} aria-label={environment.localTitle}>
-            <li className="local-flow-node local-flow-task">
-              <span className="local-flow-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h5" /></svg></span>
-              <strong>{environment.localFlow.task}</strong><small>{environment.localFlow.taskMeta}</small>
-            </li>
-            <li className="local-flow-node local-flow-harness">
-              <span className="local-flow-icon"><Image src="/brand/webcross-icon.webp" alt="" width={28} height={21} unoptimized /></span>
-              <strong>{environment.localFlow.harness}</strong><small>{environment.localFlow.harnessMeta}</small>
-            </li>
-            <li className="local-flow-approval"><span><ShieldMark />{environment.localFlow.gate}</span></li>
-            <li className="local-flow-node local-flow-browser">
-              <span className="local-flow-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3" /><path d="M2 7.5h16" /></svg></span>
-              <strong>{environment.localFlow.browser}</strong><small>{environment.localFlow.browserMeta}</small>
-            </li>
-            <li className="local-flow-sites">
-              <strong>{environment.localFlow.sitesLabel}</strong>
-              <ul>{environment.localFlow.sites.map((site) => <li key={site}><span aria-hidden="true">✓</span>{site}</li>)}</ul>
-            </li>
-          </ol>
-          <div className="local-no-touch"><ShieldMark /><span>{environment.localNotice}</span></div>
-        </article>
+          <article className="local-sessions" data-reveal>
+            <span className="env-card-kicker">03 / LOCAL FIRST</span>
+            <h3>{environment.localTitle}</h3>
+            <div className="local-copy-lines">
+              {environment.localLines.map((line) => <span key={line}>{line}</span>)}
+            </div>
+            <ol className="local-flow" ref={flowRef} aria-label={environment.localTitle}>
+              <li className="local-flow-node local-flow-task">
+                <span className="local-flow-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h5" /></svg></span>
+                <strong>{environment.localFlow.task}</strong><small>{environment.localFlow.taskMeta}</small>
+              </li>
+              <li className="local-flow-node local-flow-harness">
+                <span className="local-flow-icon"><Image src="/brand/webcross-icon.webp" alt="" width={28} height={21} unoptimized /></span>
+                <strong>{environment.localFlow.harness}</strong><small>{environment.localFlow.harnessMeta}</small>
+              </li>
+              <li className="local-flow-approval"><span><ShieldMark />{environment.localFlow.gate}</span></li>
+              <li className="local-flow-node local-flow-browser">
+                <span className="local-flow-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3" /><path d="M2 7.5h16" /></svg></span>
+                <strong>{environment.localFlow.browser}</strong><small>{environment.localFlow.browserMeta}</small>
+              </li>
+              <li className="local-flow-sites">
+                <strong>{environment.localFlow.sitesLabel}</strong>
+                <ul>{environment.localFlow.sites.map((site) => <li key={site}><span aria-hidden="true">✓</span>{site}</li>)}</ul>
+              </li>
+            </ol>
+            <div className="local-no-touch"><ShieldMark /><span>{environment.localNotice}</span></div>
+          </article>
+        </div>
       </div>
     </section>
   );
@@ -200,24 +212,41 @@ function MarketGlyph({ index }: { index: number }) {
   return <span className={`market-glyph market-glyph-${index % glyphs.length}`} aria-hidden="true"><svg viewBox="0 0 20 20">{glyphs[index % glyphs.length]}</svg></span>;
 }
 
-function SkillMarket({ copy }: { copy: HomeCopy }) {
+const MARKET_FOOTER_COPY: Record<Locale, { note: string }> = {
+  zh: { note: "一键安装到本地工作台 · 支持 WebCross AI / Claude Code / Codex 直接调用" },
+  en: { note: "Install straight into your local Workbench · Ready for WebCross AI, Claude Code & Codex" },
+  ja: { note: "ローカルワークベンチにワンクリック追加 · WebCross AI / Claude Code / Codex 対応" },
+  ko: { note: "로컬 워크벤치에 원클릭 설치 · WebCross AI / Claude Code / Codex 즉시 연동" },
+};
+
+function SkillMarket({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
   const market = copy.marketplace;
   const [active, setActive] = useState(0);
   const category = market.categories[active];
   return (
-    <section className="home-section marketplace-section" id="marketplace">
-      <div className="marketplace-inner">
-        <header className="marketplace-heading" data-reveal>
-          <h2>{market.title}</h2>
+    <section className="scene-band home-section marketplace-section is-dark-ecosystem" id="marketplace">
+      <div className="ecosystem-spotlight" aria-hidden="true" />
+      <div className="scene-inner marketplace-inner">
+        <header className="editorial-heading is-split is-on-dark" data-reveal>
+          <div>
+            <div className="editorial-eyebrow-row">
+              <span className="editorial-accent-word">Skill Ecosystem</span>
+              <span className="market-coming-badge"><LockMark />{market.comingSoon}</span>
+            </div>
+            <h2>{market.title}</h2>
+          </div>
           <p>{market.description}</p>
-          <span className="market-coming-badge"><LockMark />{market.comingSoon}</span>
         </header>
 
         <div className="market-window">
           <div className="market-window-bar">
-            <span className="market-window-brand"><Image src="/brand/webcross-horizontal.webp" alt="" width={1200} height={314} /><b>MARKETPLACE</b></span>
+            <span className="market-traffic-lights" aria-hidden="true"><i /><i /><i /></span>
+            <span className="market-window-brand">
+              <Image src="/brand/webcross-horizontal.webp" alt="WebCross" width={1200} height={314} unoptimized />
+              <b>MARKETPLACE</b>
+            </span>
             <div className="market-window-tools">
-              <span className="market-window-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span className="market-window-meta">{market.categories.length} PLATFORMS · 100+ SKILLS</span>
             </div>
           </div>
           <div className="market-body">
@@ -235,7 +264,11 @@ function SkillMarket({ copy }: { copy: HomeCopy }) {
 
             <div className="market-content">
               <div className="market-category-head">
-                <h3>{category.name}</h3>
+                <div className="market-category-title">
+                  <PlatformMark id={category.id} />
+                  <h3>{category.name}</h3>
+                </div>
+                <span className="market-category-count">{category.cards.length} Skills</span>
               </div>
               <div className="market-grid">
                 {category.cards.map((item, index) => (
@@ -245,8 +278,23 @@ function SkillMarket({ copy }: { copy: HomeCopy }) {
                       <strong className="market-card-title">{item.title}</strong>
                     </div>
                     <span className="market-card-description">{item.description}</span>
+                    <div className="market-card-foot" aria-hidden="true">
+                      <span>{item.kind === "script" ? "SCRIPT" : "SKILL"}</span>
+                      <span>{category.name}</span>
+                    </div>
                   </article>
                 ))}
+              </div>
+              <div className="market-ecosystem-footer" aria-hidden="true">
+                <div className="market-eco-foot-left">
+                  <Image src="/brand/webcross-icon.webp" alt="" width={24} height={18} unoptimized />
+                  <span>{MARKET_FOOTER_COPY[locale].note}</span>
+                </div>
+                <div className="market-eco-foot-tags">
+                  <span>LOCAL SKILL</span>
+                  <span>MCP</span>
+                  <span>CLI</span>
+                </div>
               </div>
             </div>
           </div>
@@ -290,47 +338,55 @@ function ComparisonValueCell({ cell, supported, unsupported }: { cell: Compariso
 function Comparison({ copy }: { copy: HomeCopy }) {
   const { supported, unsupported } = copy.comparison;
   return (
-    <section className="home-section comparison-section" id="comparison">
-      <header className="home-section-heading split-heading" data-reveal>
-        <h2>{copy.comparison.title}</h2>
-        <p>{copy.comparison.description}</p>
-        <p>{copy.comparison.promo}</p>
-      </header>
-      <div className="comparison-matrix-wrap" data-reveal>
-        <table className="comparison-matrix">
-          <thead>
-            <tr>
-              <th className="comparison-dimension-head">{copy.comparison.dimension}</th>
-              <th className="comparison-webcross-head"><strong>WebCross</strong><small>fork chromium</small></th>
-              {copy.comparison.columns.map((column) => <th key={column.name}><strong>{column.name}</strong><small>{column.meta}</small></th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {copy.comparison.dimensions.map((row, index) => (
-              <tr key={row.feature} style={{ "--check-delay": `${120 + index * 45}ms` } as CSSProperties}>
-                <th scope="row" className="comparison-dimension">
-                  <span className="comparison-feature">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" style={{ color: featureIcons[row.feature].color }}><path d={featureIcons[row.feature].path} /></svg>
-                    {row.label}
-                  </span>
-                </th>
-                <td className="comparison-webcross-cell"><ComparisonValueCell cell={row.webcross} supported={supported} unsupported={unsupported} /></td>
-                {row.values.map((cell, i) => <td key={`${row.label}-${i}`}><ComparisonValueCell cell={cell} supported={supported} unsupported={unsupported} /></td>)}
+    <section className="scene-band home-section comparison-section" id="comparison">
+      <div className="scene-inner">
+        <header className="editorial-heading is-split" data-reveal>
+          <div>
+            <span className="editorial-accent-word">Comparison</span>
+            <h2>{copy.comparison.title}</h2>
+          </div>
+          <div className="comparison-lead-copy">
+            <p>{copy.comparison.description}</p>
+            {copy.comparison.promo && <p className="comparison-promo-line">{copy.comparison.promo}</p>}
+          </div>
+        </header>
+        <div className="comparison-matrix-wrap" data-reveal>
+          <table className="comparison-matrix">
+            <thead>
+              <tr>
+                <th className="comparison-dimension-head">{copy.comparison.dimension}</th>
+                <th className="comparison-webcross-head"><strong>WebCross</strong><small>fork chromium</small></th>
+                {copy.comparison.columns.map((column) => <th key={column.name}><strong>{column.name}</strong><small>{column.meta}</small></th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {copy.comparison.dimensions.map((row, index) => (
+                <tr key={row.feature} data-feature={row.feature} style={{ "--check-delay": `${120 + index * 45}ms` } as CSSProperties}>
+                  <th scope="row" className="comparison-dimension">
+                    <span className="comparison-feature">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" style={{ color: featureIcons[row.feature].color }}><path d={featureIcons[row.feature].path} /></svg>
+                      {row.label}
+                    </span>
+                  </th>
+                  <td className="comparison-webcross-cell"><ComparisonValueCell cell={row.webcross} supported={supported} unsupported={unsupported} /></td>
+                  {row.values.map((cell, i) => <td key={`${row.label}-${i}`}><ComparisonValueCell cell={cell} supported={supported} unsupported={unsupported} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="comparison-note">{copy.comparison.note}</p>
       </div>
-      <p className="comparison-note">{copy.comparison.note}</p>
     </section>
   );
 }
 
 function FaqAndStart({ copy }: { copy: HomeCopy }) {
   return (
-    <section className="home-section faq-start-section" id="faq">
+    <section className="scene-band home-section faq-start-section" id="faq">
       <div className="faq-column">
         <div className="home-section-heading" data-reveal>
+          <span className="editorial-accent-word">Questions</span>
           <h2>{copy.faq.title}</h2>
           {copy.faq.description && <p>{copy.faq.description}</p>}
         </div>
@@ -359,26 +415,17 @@ export function HomeChapter({ copy, locale }: { copy: HomeCopy; locale: Locale }
 
   return (
     <article className={`home-v2 locale-${locale}`} ref={revealRef}>
-      <div className="home-opening">
-        <header className="home-hero">
-          <div className="hero-copy">
-            <h1>
-              <span>{copy.hero.titleA}</span>{" "}
-              <span><mark className="hero-highlight">{copy.hero.titleB}</mark><i className="hero-caret" aria-hidden="true" /></span>
-            </h1>
-            <div className="home-actions">
-              <Link className="primary-button" href={chapterPath("download")}><DownloadIcon />{copy.common.download}</Link>
-              <Link className="secondary-button" href={chapterPath("guide")}>{copy.common.guide}<Arrow /></Link>
-            </div>
-          </div>
-        </header>
-        <WorkflowDemo copy={copy} />
-      </div>
+      <HeroShowcase copy={copy} locale={locale} />
+      <WorkflowDemo copy={copy} locale={locale} scenario="listing" />
+      <SocialBentoScene copy={copy} />
+      <SeedanceCinemaScene copy={copy} locale={locale} />
+      <PublishOmnichannelScene copy={copy} locale={locale} />
       <AccountIsolation copy={copy} />
       <Environments copy={copy} />
-      <SkillMarket copy={copy} />
+      <SkillMarket copy={copy} locale={locale} />
       <Comparison copy={copy} />
       <FaqAndStart copy={copy} />
+      <FloatingCommandPill copy={copy} locale={locale} />
     </article>
   );
 }

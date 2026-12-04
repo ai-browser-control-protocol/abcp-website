@@ -742,6 +742,160 @@
   height: 15px;
 }
 
+/* ==========================================================================
+   Non-Clickable Light Dual-Row Use-Cases Marquee Band
+   ========================================================================== */
+.download-marquee-band.is-light {
+  position: relative;
+  width: 100%;
+  padding: clamp(58px, 6.2vw, 88px) 0 clamp(56px, 6vw, 84px);
+  overflow: hidden;
+  color: #1f2b2e;
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 14%, rgba(255, 224, 198, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 38% at 84% 82%, rgba(202, 238, 226, 0.34) 0%, transparent 72%),
+    linear-gradient(180deg, #fafbf9 0%, #f3f6f3 50%, #fafbf9 100%);
+  border-top: 1px solid rgba(16, 28, 30, 0.06);
+  border-bottom: 1px solid rgba(16, 28, 30, 0.06);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.download-marquee-head {
+  max-width: 900px;
+  margin: 0 auto clamp(30px, 3.4vw, 44px);
+  padding: 0 20px;
+  text-align: center;
+}
+
+.download-marquee-head h2 {
+  color: #16242a;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+}
+
+.download-marquee-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.download-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.download-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+
+.download-marquee-track.is-left {
+  animation: downloadMarqueeLeft 54s linear infinite;
+}
+
+.download-marquee-track.is-right {
+  animation: downloadMarqueeRight 58s linear infinite;
+}
+
+@keyframes downloadMarqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 8px)); }
+}
+
+@keyframes downloadMarqueeRight {
+  from { transform: translateX(calc(-50% - 8px)); }
+  to { transform: translateX(0); }
+}
+
+/* Reuses authentic Use-Cases white card geometry & pastel category tones */
+.download-case-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: clamp(270px, 23vw, 336px);
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #dfe5df;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px -24px rgba(20, 42, 36, 0.24);
+  color: #242e30;
+}
+
+.download-case-card[data-category="commerce"] { --tile: var(--apricot); --tone: var(--apricot-ink); }
+.download-case-card[data-category="social"] { --tile: #f0eaff; --tone: #69439c; }
+.download-case-card[data-category="data"] { --tile: #dcf3eb; --tone: #216751; }
+.download-case-card[data-category="marketing"] { --tile: #fff2ba; --tone: #77541b; }
+.download-case-card[data-category="career"] { --tile: #e3f1ff; --tone: #335e90; }
+
+.download-case-card .case-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.download-case-card .case-category {
+  padding: 3px 9px;
+  background: var(--tile);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.download-case-card h3 {
+  margin: 14px 0 6px;
+  color: #182528;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 720;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+
+.download-case-card p {
+  margin: 0;
+  color: #536165;
+  font-size: 13px;
+  line-height: 1.56;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.download-marquee-statement {
+  max-width: 780px;
+  margin: clamp(32px, 3.8vw, 48px) auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.download-marquee-statement strong {
+  display: block;
+  color: #16242a;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+}
+
+.download-marquee-statement p {
+  margin: 8px 0 0;
+  color: #536165;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.65;
+}
+
 .download-modern-faq {
   padding: 84px 0 92px;
   background: transparent;
@@ -934,6 +1088,11 @@
     text-align: left;
   }
 
+  .download-case-card {
+    width: 256px;
+    padding: 15px 16px;
+  }
+
   .download-modern-faq {
     padding: 68px 0;
   }
@@ -984,6 +1143,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .download-marquee-track {
+    animation: none !important;
+  }
+
   .download-modern-page,
   .download-modern-page * {
     scroll-behavior: auto !important;

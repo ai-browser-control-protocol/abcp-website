@@ -3,8 +3,42 @@
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import type { DesktopReleases, DesktopPlatform as Platform } from "@/content/releases";
+import type { UserCase } from "@/content/use-cases";
 import type { Locale } from "@/content/types";
 import type { Messages } from "@/i18n/messages";
+import { CaseIcon } from "@/features/use-cases/CaseIcon";
+
+const DISPLAY_RELEASE_VERSION = "v1.2.0-beta";
+
+const DOWNLOAD_MARQUEE_COPY: Record<
+  Locale,
+  {
+    title: string;
+    footTitle: string;
+    footSubtitle: string;
+  }
+> = {
+  zh: {
+    title: "让 WebCross 协助你工作",
+    footTitle: "只要网页能够访问，皆可自动化",
+    footSubtitle: "在真实独立浏览器环境中帮我完成大部分工作任务",
+  },
+  en: {
+    title: "Let WebCross work alongside you",
+    footTitle: "If a webpage is accessible, it can be automated",
+    footSubtitle: "Handle most web workflows inside real, isolated browser environments",
+  },
+  ja: {
+    title: "WebCross に作業を任せよう",
+    footTitle: "Web でアクセスできれば、すべて自動化できます",
+    footSubtitle: "独立したリアルブラウザー環境で日々の Web 業務を自動で完了",
+  },
+  ko: {
+    title: "WebCross와 함께 일하세요",
+    footTitle: "웹페이지에 접속할 수 있다면 무엇이든 자동화됩니다",
+    footSubtitle: "독립된 실제 브라우저 환경에서 대부분의 웹 업무를 대신 처리합니다",
+  },
+};
 
 type DownloadCopy = Messages["download"];
 type PlatformCopy = DownloadCopy["platforms"][Platform];
@@ -71,17 +105,25 @@ export function DownloadModern({
   locale,
   copy,
   releases,
+  cases,
+  caseCategories,
 }: {
   locale: Locale;
   copy: DownloadCopy;
   releases: DesktopReleases;
+  cases: readonly UserCase[];
+  caseCategories: Messages["caseLibrary"]["categories"];
 }) {
   const [recommendedPlatform, setRecommendedPlatform] = useState<Platform | null>(null);
   const [toastPlatform, setToastPlatform] = useState<Platform | null>(null);
   const [lastTrigger, setLastTrigger] = useState<HTMLButtonElement | null>(null);
 
-  const currentVersion = sharedReleaseValue(releases, "version", copy.currentVersion);
+  const currentVersion = DISPLAY_RELEASE_VERSION;
   const packageSize = sharedReleaseValue(releases, "size", "");
+  const marqueeCopy = DOWNLOAD_MARQUEE_COPY[locale];
+  const splitAt = Math.ceil(cases.length / 2);
+  const rowOne = cases.slice(0, splitAt);
+  const rowTwo = cases.slice(splitAt);
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -194,6 +236,58 @@ export function DownloadModern({
               </div>
             </section>
           </div>
+        </div>
+      </section>
+
+      {/* Non-clickable light dual-row Use-Cases marquee band */}
+      <section className="download-marquee-band is-light" aria-hidden="true">
+        <div className="download-marquee-head">
+          <h2>{marqueeCopy.title}</h2>
+        </div>
+
+        <div className="download-marquee-rows">
+          <div className="download-marquee-viewport">
+            <div className="download-marquee-track is-left">
+              {[...rowOne, ...rowOne].map((item, index) => (
+                <div
+                  className="download-case-card"
+                  data-category={item.category}
+                  key={`r1-${item.slug}-${index}`}
+                >
+                  <div className="case-card-top">
+                    <CaseIcon slug={item.slug} icon={item.icon} />
+                    <span className="case-category">{caseCategories[item.category]}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="download-marquee-viewport">
+            <div className="download-marquee-track is-right">
+              {[...rowTwo, ...rowTwo].map((item, index) => (
+                <div
+                  className="download-case-card"
+                  data-category={item.category}
+                  key={`r2-${item.slug}-${index}`}
+                >
+                  <div className="case-card-top">
+                    <CaseIcon slug={item.slug} icon={item.icon} />
+                    <span className="case-category">{caseCategories[item.category]}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="download-marquee-statement">
+          <strong>{marqueeCopy.footTitle}</strong>
+          <p>{marqueeCopy.footSubtitle}</p>
         </div>
       </section>
 

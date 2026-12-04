@@ -245,35 +245,42 @@ export function SocialBentoScene({ copy }: { copy: HomeCopy }) {
                   </div>
 
                   <div className="ig-real-chat-body">
-                    {/* Quoted Comment / Reply Reference (lavender-indigo IG Web reply bubble) */}
-                    <div className="ig-real-reply-ref">
-                      <small>{activeThread.name} · {scenario.dm.linkedContextLabel}</small>
-                      <span className="ig-real-quote-pill">
-                        {activeThread.linkedComment.replace(/^[“"]|[”"]$/g, "")}
-                      </span>
-                    </div>
+                    {/* Both threads are stacked in the same grid cell so the card
+                        height always equals the taller thread and never jumps
+                        when the active conversation switches. */}
+                    {scenario.dm.threads.map((thread, idx) => (
+                      <div
+                        key={thread.handle}
+                        className={`ig-real-chat-thread${idx === activeThreadIndex ? " is-active" : ""}`}
+                        aria-hidden={idx !== activeThreadIndex}
+                      >
+                        {/* Quoted Comment / Reply Reference (lavender-indigo IG Web reply bubble) */}
+                        <div className="ig-real-reply-ref">
+                          <small>{thread.name} · {scenario.dm.linkedContextLabel}</small>
+                          <span className="ig-real-quote-pill">
+                            {thread.linkedComment.replace(/^[“"]|[”"]$/g, "")}
+                          </span>
+                        </div>
 
-                    {/* Inbound gray bubble with small circular sender avatar */}
-                    <div className="ig-real-msg-row is-in">
-                      <span className={`ig-real-avatar is-xs is-tone-${activeThreadIndex}`}>
-                        {activeThread.name.slice(0, 1)}
-                      </span>
-                      <div className="ig-real-bubble is-in">{activeThread.inboundMessage}</div>
-                    </div>
+                        {/* Inbound gray bubble with small circular sender avatar */}
+                        <div className="ig-real-msg-row is-in">
+                          <span className={`ig-real-avatar is-xs is-tone-${idx}`}>
+                            {thread.name.slice(0, 1)}
+                          </span>
+                          <div className="ig-real-bubble is-in">{thread.inboundMessage}</div>
+                        </div>
 
-                    <div className="ig-real-time">今天 14:15</div>
+                        <div className="ig-real-time">今天 14:15</div>
 
-                    {/* Outbound authentic IG Web royal-indigo blue bubble */}
-                    <motion.div
-                      className="ig-real-msg-row is-out"
-                      initial={false}
-                      animate={{ opacity: dmSent ? 1 : 0.72, y: 0 }}
-                    >
-                      <div className="ig-real-bubble is-out">
-                        {activeThread.replyMessage}
-                        <span className="ig-real-react" aria-hidden="true">✨</span>
+                        {/* Outbound authentic IG Web royal-indigo blue bubble */}
+                        <div className={`ig-real-msg-row is-out${idx === activeThreadIndex && !dmSent ? " is-pending" : ""}`}>
+                          <div className="ig-real-bubble is-out">
+                            {thread.replyMessage}
+                            <span className="ig-real-react" aria-hidden="true">✨</span>
+                          </div>
+                        </div>
                       </div>
-                    </motion.div>
+                    ))}
                   </div>
 
                   {/* Authentic Rounded IG Web Bottom Input Pill */}

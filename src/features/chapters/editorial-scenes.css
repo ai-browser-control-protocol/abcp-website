@@ -642,12 +642,31 @@
 
 .ig-real-chat-icons svg { width: 14px; height: 14px; stroke-width: 1.7; }
 
+/* Stacked-thread grid: both conversations occupy the same cell so the card
+   height equals the taller thread; switching threads only crossfades opacity. */
 .ig-real-chat-body {
-  display: flex;
+  display: grid;
   flex: 1;
+  padding: 10px 12px;
+}
+
+.ig-real-chat-thread {
+  display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 10px 12px;
+  min-width: 0;
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.ig-real-chat-thread.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ig-real-chat-thread:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .ig-real-reply-ref {
@@ -681,6 +700,12 @@
 
 .ig-real-msg-row.is-out {
   justify-content: flex-end;
+}
+
+/* Outbound bubble fades in once the follow-up has been sent (tick-gated). */
+.ig-real-msg-row.is-out.is-pending {
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
 }
 
 .ig-real-bubble {

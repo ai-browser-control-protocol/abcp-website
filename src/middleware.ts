@@ -10,26 +10,24 @@
  */
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
-import { isGlobalHost } from "@/content/site";
+import { isChinaHost, isGlobalHost, isSiteRegion, site } from "@/content/site";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
 
-const CHINA_DOMAIN = "webcrossai.cn";
+const CHINA_DOMAIN = site.chinaHosts[0];
 const GEO_COOKIE = "geo-settled";
 const GEO_COOKIE_MAX_AGE = 60 * 60 * 24;
 
 export default function middleware(request: NextRequest) {
-  // x-site-host carries the real client domain on EdgeOne origin requests
-  // (Vercel rewrites x-forwarded-host to the connection host cn-origin.webcross.ai).
-  const host = (
-    request.headers.get("x-site-host") ??
-    request.headers.get("x-forwarded-host") ??
-    request.headers.get("host") ??
-    ""
-  )
-    .split(":")[0]
-    .trim();
+  const firstSegment = request.nextUrl.pathname.split("/")[1];
+  if (isSiteRegion(firstSegment)) {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  const host = (request.headers.get("host") ?? request.nextUrl.host)
+    .split(":", 1)[0]
+    .toLowerCase();
   const country = request.headers.get("x-vercel-ip-country");
   const accept = request.headers.get("accept") ?? "";
   // RSC payload requests (router prefetch/navigation) must not be geo-redirected.
@@ -58,7 +56,16 @@ export default function middleware(request: NextRequest) {
     return response;
   }
 
-  return intlMiddleware(request);
+  const localized = intlMiddleware(request);
+  if (localized.headers.has("location")) return localized;
+
+  const destination = new URL(localized.headers.get("x-middleware-rewrite") ?? request.url);
+  const region = isChinaHost(host) || host === site.chinaOriginHost ? "cn" : "global";
+  destination.pathname = `/${region}${destination.pathname}`;
+
+  // Routing must preserve next-intl's request headers, response headers and locale cookie.
+  localized.headers.delete("x-middleware-next");
+  return NextResponse.rewrite(destination, { headers: localized.headers });
 }
 
 export const config = {

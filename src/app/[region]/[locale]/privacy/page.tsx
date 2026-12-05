@@ -1,6 +1,7 @@
+/** Localized privacy page for each public site. */
 import type { Metadata } from "next";
 import { getLegalCopy } from "@/content/legal";
-import { site, siteUrl, localeUrl } from "@/content/site";
+import { site, siteUrl, localeUrl, type SiteRegion } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { LegalDocument } from "@/features/legal/LegalDocument";
 import { setRequestLocale } from "next-intl/server";
@@ -23,9 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function PrivacyPage({
+  params,
+}: { params: Promise<{ region: SiteRegion; locale: string }> }) {
+  const { locale, region } = await params;
   setRequestLocale(locale);
   const typed = locale as Locale;
-  return <LegalDocument locale={typed} copy={getLegalCopy("privacy", typed)} />;
+  return <LegalDocument region={region} locale={typed} copy={getLegalCopy("privacy", typed)} />;
 }

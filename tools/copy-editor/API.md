@@ -145,7 +145,7 @@ A timestamped backup is written under `artifacts/copy-editor-backups/`.
 { "ok": true, "path": "src/styles/editor-overrides.css", "bytes": 123, "diff": "..." }
 ```
 
-The overrides file is imported in `src/app/[locale]/layout.tsx`. Next still loads
+The overrides file is imported in `src/app/[region]/[locale]/layout.tsx`. Next still loads
 component CSS after it, so a *same-specificity* rule there wins: raise specificity
 (`html .selector`) or use `!important` when an override looks ignored. This is where
 the user fine-tunes individual font sizes beyond the token scale.

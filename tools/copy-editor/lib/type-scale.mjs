@@ -17,7 +17,7 @@ export const OVERRIDES_PATH = "src/styles/editor-overrides.css";
 
 const OVERRIDES_TEMPLATE = `/* ==========================================================================
    Editor overrides — written by tools/copy-editor.
-   Imported after every other stylesheet (src/app/[locale]/layout.tsx), so any
+   Imported after every other stylesheet (src/app/[region]/[locale]/layout.tsx), so any
    selector here wins.
 
    Common selectors for font-size tweaks:

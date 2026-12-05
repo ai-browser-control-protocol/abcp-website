@@ -2,13 +2,16 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import type { DesktopReleases, DesktopPlatform as Platform } from "@/content/releases";
+import {
+  EMPTY_DESKTOP_RELEASES,
+  isStableRelease,
+  type DesktopReleases,
+  type DesktopPlatform as Platform,
+} from "@/content/releases";
 import type { UserCase } from "@/content/use-cases";
 import type { Locale } from "@/content/types";
 import type { Messages } from "@/i18n/messages";
 import { CaseIcon } from "@/features/use-cases/CaseIcon";
-
-const DISPLAY_RELEASE_VERSION = "v1.2.0-beta";
 
 const DOWNLOAD_MARQUEE_COPY: Record<
   Locale,
@@ -64,19 +67,9 @@ function detectPlatform(): Platform | null {
   return null;
 }
 
-function sharedReleaseValue(
-  releases: DesktopReleases,
-  field: "version" | "size",
-  fallback: string,
-): string {
-  const values = Object.values(releases)
-    .map((release) => release[field])
-    .filter(Boolean);
-  return values.length > 0 && new Set(values).size === 1 ? values[0] : fallback;
-}
-
-function isStableRelease(version: string): boolean {
-  return Boolean(version) && !version.toLowerCase().includes("beta");
+function sharedReleaseSize(releases: DesktopReleases): string {
+  const sizes = Object.values(releases).map(({ size }) => size).filter(Boolean);
+  return sizes.length > 0 && new Set(sizes).size === 1 ? sizes[0] : "";
 }
 
 function AppleIcon() {
@@ -105,37 +98,34 @@ function DownloadIcon() {
   );
 }
 
+/** Content shared by the region-specific download entries. */
+export type DownloadPresentationProps = {
+  locale: Locale;
+  copy: DownloadCopy;
+  cases: readonly UserCase[];
+  caseCategories: Messages["caseLibrary"]["categories"];
+};
+
 export function DownloadModern({
   locale,
   copy,
-  releases,
-  china,
+  releases: loadedReleases,
+  summary,
+  showPlatformVersions = false,
   cases,
   caseCategories,
-}: {
-  locale: Locale;
-  copy: DownloadCopy;
-  releases: DesktopReleases;
-  china: boolean;
-  cases: readonly UserCase[];
-  caseCategories: Messages["caseLibrary"]["categories"];
+}: DownloadPresentationProps & {
+  releases: DesktopReleases | null;
+  summary?: { version: string; label: string; badge?: string };
+  showPlatformVersions?: boolean;
 }) {
+  const releases = loadedReleases ?? EMPTY_DESKTOP_RELEASES;
+  const loading = loadedReleases === null;
   const [recommendedPlatform, setRecommendedPlatform] = useState<Platform | null>(null);
   const [toastPlatform, setToastPlatform] = useState<Platform | null>(null);
   const [lastTrigger, setLastTrigger] = useState<HTMLButtonElement | null>(null);
 
-  const sharedChinaVersion = china && releases.macos.version === releases.windows.version
-    ? releases.macos.version
-    : "";
-  const currentVersion = china
-    ? sharedChinaVersion
-    : sharedReleaseValue(releases, "version", DISPLAY_RELEASE_VERSION);
-  const stableRelease = isStableRelease(currentVersion);
-  const showBetaOffer = !china && !stableRelease;
-  let releaseLabel = copy.currentVersion;
-  if (stableRelease) releaseLabel = copy.stableLabel;
-  if (showBetaOffer) releaseLabel = copy.betaLabel;
-  const packageSize = sharedReleaseValue(releases, "size", "");
+  const packageSize = sharedReleaseSize(releases);
   const marqueeCopy = DOWNLOAD_MARQUEE_COPY[locale];
   const splitAt = Math.ceil(cases.length / 2);
   const rowOne = cases.slice(0, splitAt);
@@ -203,25 +193,25 @@ export function DownloadModern({
               </h1>
               <p className="download-modern-lead">{copy.lead}</p>
 
-              {!china || currentVersion ? (
+              {summary ? (
                 <div
-                  className={`download-modern-beta${stableRelease ? " is-stable" : ""}`}
+                  className={`download-modern-beta${isStableRelease(summary.version) ? " is-stable" : ""}`}
                   role="note"
-                  aria-label={showBetaOffer ? `${releaseLabel}: ${copy.betaValue}` : releaseLabel}
+                  aria-label={summary.badge ? `${summary.label}: ${summary.badge}` : summary.label}
                 >
                   <div className="download-modern-beta-main">
-                    <span>{releaseLabel}</span>
-                    {showBetaOffer ? <strong>{copy.betaValue}</strong> : null}
+                    <span>{summary.label}</span>
+                    {summary.badge ? <strong>{summary.badge}</strong> : null}
                   </div>
                   <div className="download-modern-beta-version">
-                    <span>{currentVersion}</span>
+                    <span>{summary.version}</span>
                     {packageSize ? <strong>{packageSize}</strong> : null}
                   </div>
                 </div>
               ) : null}
             </div>
 
-            <section className="download-modern-release" id="download-platforms" aria-labelledby="download-modern-platform-title">
+            <section className="download-modern-release" id="download-platforms" aria-labelledby="download-modern-platform-title" aria-busy={loading}>
               <div className="download-modern-panel-header">
                 <div className="download-modern-panel-heading">
                   <span className="download-modern-overline">{copy.panelOverline}</span>
@@ -239,9 +229,10 @@ export function DownloadModern({
                   platform="macos"
                   copy={copy.platforms.macos}
                   size={releases.macos.size}
-                  version={china && !sharedChinaVersion ? releases.macos.version : ""}
+                  version={showPlatformVersions ? releases.macos.version : ""}
                   stableLabel={copy.stableLabel}
-                  unavailable={china && !releases.macos.url ? copy.downloadUnavailable : ""}
+                  loading={loading}
+                  unavailable={!loading && !releases.macos.url ? copy.downloadUnavailable : ""}
                   recommended={recommendedPlatform === "macos"}
                   recommendation={copy.recommendation}
                   onDownload={handleDownload}
@@ -252,9 +243,10 @@ export function DownloadModern({
                   platform="windows"
                   copy={copy.platforms.windows}
                   size={releases.windows.size}
-                  version={china && !sharedChinaVersion ? releases.windows.version : ""}
+                  version={showPlatformVersions ? releases.windows.version : ""}
                   stableLabel={copy.stableLabel}
-                  unavailable={china && !releases.windows.url ? copy.downloadUnavailable : ""}
+                  loading={loading}
+                  unavailable={!loading && !releases.windows.url ? copy.downloadUnavailable : ""}
                   recommended={recommendedPlatform === "windows"}
                   recommendation={copy.recommendation}
                   onDownload={handleDownload}
@@ -382,6 +374,7 @@ function PlatformCard({
   size,
   version,
   stableLabel,
+  loading,
   unavailable,
   recommended,
   recommendation,
@@ -393,6 +386,7 @@ function PlatformCard({
   size: string;
   version: string;
   stableLabel: string;
+  loading: boolean;
   unavailable: string;
   recommended: boolean;
   recommendation: string;
@@ -430,7 +424,7 @@ function PlatformCard({
           className="download-modern-platform-download"
           type="button"
           aria-label={copy.download}
-          disabled={Boolean(unavailable)}
+          disabled={loading || Boolean(unavailable)}
           onClick={(event) => onDownload(platform, event)}
         >
           <DownloadIcon />

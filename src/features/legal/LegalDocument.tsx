@@ -1,7 +1,8 @@
-import { headers } from "next/headers";
-import { Suspense } from "react";
+/**
+ * Renders legal copy with the contact address for the selected site.
+ */
 import type { getLegalCopy } from "@/content/legal";
-import { getRequestHost, isChinaHost, site } from "@/content/site";
+import { site, type SiteRegion } from "@/content/site";
 import type { Locale } from "@/content/types";
 import "./legal.css";
 
@@ -14,11 +15,14 @@ const publishedLabel: Record<Locale, string> = {
 
 export function LegalDocument({
   locale,
+  region,
   copy,
 }: {
   locale: Locale;
+  region: SiteRegion;
   copy: ReturnType<typeof getLegalCopy>;
 }) {
+  const email = region === "cn" ? site.chinaEmail : site.email;
   return (
     <article className={`chapter legal-page locale-${locale}`}>
       <header className="legal-hero">
@@ -69,15 +73,9 @@ export function LegalDocument({
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 {section.title}
               </h2>
-              {section.paragraphs?.map((paragraph) =>
-                paragraph.includes("{email}") ? (
-                  <Suspense key={paragraph} fallback={null}>
-                    <ContactParagraph paragraph={paragraph} />
-                  </Suspense>
-                ) : (
-                  <p key={paragraph}>{paragraph}</p>
-                ),
-              )}
+              {section.paragraphs?.map((paragraph) => (
+                <p key={paragraph}>{paragraph.replace("{email}", email)}</p>
+              ))}
               {section.bullets ? (
                 <ul>
                   {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
@@ -89,10 +87,4 @@ export function LegalDocument({
       </div>
     </article>
   );
-}
-
-async function ContactParagraph({ paragraph }: { paragraph: string }) {
-  const host = getRequestHost(await headers());
-  const email = isChinaHost(host) ? site.chinaEmail : site.email;
-  return <p>{paragraph.replace("{email}", email)}</p>;
 }

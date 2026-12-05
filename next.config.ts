@@ -8,7 +8,6 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  /** PPR: static shell is prerendered; host-dependent footer legal links stream in per request. */
   cacheComponents: true,
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   /** The "how it works" chapter was renamed to "solutions"; keep old links alive. */

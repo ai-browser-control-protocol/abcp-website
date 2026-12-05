@@ -8,11 +8,11 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getGithubNavStats, toGithubNavDisplay } from "@/content/github";
 import { getChromeCopy } from "@/content/models";
-import { site } from "@/content/site";
+import { isSiteRegion, SITE_REGIONS, site } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { ChinaLegal } from "@/features/chrome/ChinaLegal";
 import { SiteFrame } from "@/features/chrome/SiteFrame";
-import { WeComContactGate } from "@/features/chrome/WeComContactGate";
+import { WeComContact } from "@/features/chrome/WeComContact";
 import { routing } from "@/i18n/routing";
 import "@/styles/base.css";
 import "@/styles/common.css";
@@ -34,7 +34,9 @@ const accent = Source_Serif_4({
 });
 
 export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
+  return SITE_REGIONS.flatMap((region) =>
+    LOCALES.map((locale) => ({ region, locale })),
+  );
 }
 
 export default async function LocaleLayout({
@@ -42,10 +44,12 @@ export default async function LocaleLayout({
   params,
 }: {
   children: ReactNode;
-  params: Promise<{ locale: string }>;
+  params: Promise<{ region: string; locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!routing.locales.includes(locale as Locale)) notFound();
+  const { region, locale } = await params;
+  if (!isSiteRegion(region) || !routing.locales.includes(locale as Locale)) {
+    notFound();
+  }
   setRequestLocale(locale);
   const typed = locale as Locale;
   const chrome = getChromeCopy(typed);
@@ -57,10 +61,8 @@ export default async function LocaleLayout({
           <SiteFrame
             chrome={chrome}
             github={github}
-            legal={<ChinaLegal chrome={chrome} />}
-            /* Host-only gate: the WeCom entry shows on filed domains regardless
-               of locale; non-China hosts stream null inside the gate's Suspense. */
-            wecom={<WeComContactGate />}
+            legal={region === "cn" ? <ChinaLegal chrome={chrome} /> : null}
+            wecom={region === "cn" ? <WeComContact /> : null}
           >
             {children}
           </SiteFrame>

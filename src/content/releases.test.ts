@@ -1,12 +1,10 @@
 /**
  * Installer selection from GitHub assets and the China COS update feeds.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  formatAssetSize,
-  parseDesktopReleases,
-  type GithubRelease,
-} from "./releases";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { formatAssetSize } from "./releases";
+import { fetchChinaReleases, type ChinaReleaseConfig } from "./china-releases";
+import { fetchGithubReleases, parseGithubReleases, type GithubRelease } from "./github-releases";
 
 const BETA_090: GithubRelease = {
   tag_name: "v0.9.0-beta",
@@ -55,9 +53,9 @@ describe("formatAssetSize", () => {
   });
 });
 
-describe("parseDesktopReleases", () => {
+describe("parseGithubReleases", () => {
   it("picks the v0.9.0-beta dmg and setup exe, not zip or blockmap", () => {
-    const releases = parseDesktopReleases([BETA_090]);
+    const releases = parseGithubReleases([BETA_090]);
 
     expect(releases.macos).toEqual({
       url: "https://github.com/Aitheris/webcross-releases/releases/download/v0.9.0-beta/WebCross-0.9.0-beta-arm64.dmg",
@@ -88,14 +86,14 @@ describe("parseDesktopReleases", () => {
       ],
     };
 
-    const releases = parseDesktopReleases([next, BETA_090]);
+    const releases = parseGithubReleases([next, BETA_090]);
     expect(releases.macos.url).toContain("v0.9.1-beta/WebCross-0.9.1-beta-arm64.dmg");
     expect(releases.windows.url).toContain("v0.9.1-beta/WebCross-Setup-0.9.1-beta.exe");
     expect(releases.macos.version).toBe("v0.9.1-beta");
   });
 
   it("skips drafts so a shipping pre-release still wins", () => {
-    const releases = parseDesktopReleases([
+    const releases = parseGithubReleases([
       { tag_name: "v0.9.2-beta", draft: true, assets: BETA_090.assets },
       BETA_090,
     ]);
@@ -103,28 +101,28 @@ describe("parseDesktopReleases", () => {
   });
 
   it("prefers the arm64 dmg when several mac installers ship", () => {
-    const releases = parseDesktopReleases([
+    const releases = parseGithubReleases([
       {
         tag_name: "v1.0.0",
         assets: [
           {
             name: "WebCross-1.0.0-x64.dmg",
             size: 1,
-            browser_download_url: "https://example.com/x64.dmg",
+            browser_download_url: "https://github.com/Aitheris/webcross-releases/releases/download/v1.0.0/x64.dmg",
           },
           {
             name: "WebCross-1.0.0-arm64.dmg",
             size: 2,
-            browser_download_url: "https://example.com/arm64.dmg",
+            browser_download_url: "https://github.com/Aitheris/webcross-releases/releases/download/v1.0.0/arm64.dmg",
           },
         ],
       },
     ]);
-    expect(releases.macos.url).toBe("https://example.com/arm64.dmg");
+    expect(releases.macos.url).toBe("https://github.com/Aitheris/webcross-releases/releases/download/v1.0.0/arm64.dmg");
   });
 
   it("leaves a platform empty when only auto-update archives are present", () => {
-    const releases = parseDesktopReleases([
+    const releases = parseGithubReleases([
       {
         tag_name: "v0.9.0-beta",
         assets: [
@@ -141,7 +139,7 @@ describe("parseDesktopReleases", () => {
   });
 
   it("returns empty config when GitHub sent nothing usable", () => {
-    expect(parseDesktopReleases([])).toEqual({
+    expect(parseGithubReleases([])).toEqual({
       macos: { url: "", version: "", size: "" },
       windows: { url: "", version: "", size: "" },
     });
@@ -149,6 +147,9 @@ describe("parseDesktopReleases", () => {
 });
 
 describe("China COS releases", () => {
+  function loadChina(config: ChinaReleaseConfig = {}, signal = new AbortController().signal) {
+    return fetchChinaReleases({ primary: "cos", ...config }, signal);
+  }
   const base = "https://storage.webcrossai.cn/installers/";
   const macPath = "versions/v1.3.0-beta/mac/WebCross-arm64.dmg";
   const winPath = "versions/v1.2.0/win/WebCross-Setup.exe";
@@ -166,27 +167,16 @@ files:
     size: 3072
 `;
 
-  beforeEach(() => {
-    vi.resetModules();
-    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", undefined);
-  });
-
   afterEach(() => {
-    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
-
-  async function loadDesktopReleases(china: boolean) {
-    const { getDesktopReleases } = await import("./releases");
-    return getDesktopReleases(china);
-  }
 
   function mockFeeds(mac: Response, win: Response, feedBase = base) {
     const fetch = vi.fn(async (url: URL) => {
       if (url.href === `${feedBase}latest-mac.yml`) return mac;
       if (url.href === `${feedBase}latest.yml`) return win;
-      throw new Error(`Unexpected request: ${url.href}`);
+      return new Response(null, { status: 404 });
     });
     vi.stubGlobal("fetch", fetch);
     return fetch;
@@ -195,7 +185,7 @@ files:
   it("uses each platform's own version and selects the macOS DMG from files", async () => {
     const fetch = mockFeeds(new Response(macFeed), new Response(winFeed));
 
-    expect(await loadDesktopReleases(true)).toEqual({
+    expect(await loadChina()).toEqual({
       macos: { url: `${base}${macPath}`, version: "v1.3.0-beta", size: "2 KB" },
       windows: { url: `${base}${winPath}`, version: "v1.2.0", size: "3 KB" },
     });
@@ -207,10 +197,9 @@ files:
 
   it("uses the override for both feed requests and installer links", async () => {
     const override = "https://downloads.example.test/installers";
-    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", override);
     const fetch = mockFeeds(new Response(macFeed), new Response(winFeed), `${override}/`);
 
-    const releases = await loadDesktopReleases(true);
+    const releases = await loadChina({ cosUrl: override });
     expect(releases.macos.url).toBe(`${override}/${macPath}`);
     expect(releases.windows.url).toBe(`${override}/${winPath}`);
     expect(fetch.mock.calls.map(([url]) => url.href)).toEqual([
@@ -222,7 +211,7 @@ files:
   it("keeps macOS available when the Windows feed has not been published", async () => {
     mockFeeds(new Response(macFeed), new Response(null, { status: 404 }));
 
-    const releases = await loadDesktopReleases(true);
+    const releases = await loadChina();
     expect(releases.macos.url).toBe(`${base}${macPath}`);
     expect(releases.windows).toEqual({ url: "", version: "", size: "" });
   });
@@ -237,9 +226,41 @@ files:
     const fetch = mockFeeds(new Response(body, { status }), new Response(winFeed));
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    const releases = await loadDesktopReleases(true);
+    const releases = await loadChina();
     expect(releases.macos).toEqual({ url: "", version: "", size: "" });
     expect(releases.windows.url).toBe(`${base}${winPath}`);
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("prefers R2 when configured and falls back to COS for the failing platform", async () => {
+    const r2 = "https://mirror.example.test/installers/";
+    const fetch = vi.fn(async (url: URL) => {
+      if (url.href === `${r2}latest-mac.yml`) return new Response(macFeed);
+      if (url.href === `${base}latest.yml`) return new Response(winFeed);
+      return new Response(null, { status: 404 });
+    });
+    vi.stubGlobal("fetch", fetch);
+
+    const releases = await loadChina({ primary: "r2", r2Url: r2 });
+    expect(releases.macos.url).toBe(`${r2}${macPath}`);
+    expect(releases.windows.url).toBe(`${base}${winPath}`);
+    expect(fetch.mock.calls.map(([url]) => url.href)).toEqual([
+      `${r2}latest-mac.yml`, `${r2}latest.yml`, `${base}latest.yml`,
+    ]);
+  });
+
+  it("stops both checks without falling back when the page request is cancelled", async () => {
+    const controller = new AbortController();
+    const fetch = vi.fn(async (_url: URL, options: RequestInit) => {
+      controller.abort();
+      expect(options.signal?.aborted).toBe(true);
+      throw new DOMException("Navigation", "AbortError");
+    });
+    vi.stubGlobal("fetch", fetch);
+
+    const releases = await loadChina({}, controller.signal);
+    expect(releases.macos.url).toBe("");
+    expect(releases.windows.url).toBe("");
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
@@ -247,9 +268,12 @@ files:
     const fetch = vi.fn(async () => Response.json([BETA_090]));
     vi.stubGlobal("fetch", fetch);
 
-    const releases = await loadDesktopReleases(false);
+    const releases = await fetchGithubReleases(undefined, new AbortController().signal);
     expect(releases.macos.version).toBe(BETA_090.tag_name);
-    expect(fetch).toHaveBeenCalledWith(expect.stringContaining("api.github.com"), expect.anything());
+    expect(fetch).toHaveBeenCalledWith(expect.stringContaining("api.github.com"), expect.objectContaining({
+      credentials: "omit",
+      headers: { Accept: "application/vnd.github+json" },
+    }));
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

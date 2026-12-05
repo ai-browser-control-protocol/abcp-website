@@ -3,6 +3,14 @@
  */
 import { DEFAULT_LOCALE, type Locale } from "./types";
 
+/** Build-time variants of the public site. */
+export const SITE_REGIONS = ["cn", "global"] as const;
+export type SiteRegion = (typeof SITE_REGIONS)[number];
+
+export function isSiteRegion(value: string): value is SiteRegion {
+  return SITE_REGIONS.some((region) => region === value);
+}
+
 export const site = {
   name: "WebCross",
   url: process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://webcross.ai",
@@ -14,6 +22,7 @@ export const site = {
   icpUrl: "https://beian.miit.gov.cn/",
   /** Filed mainland-China domains (without www prefix); China-only compliance content renders only on these. */
   chinaHosts: ["webcrossai.cn"],
+  chinaOriginHost: "cn-origin.webcross.ai",
   /** Unfiled global domains; the middleware geo-split (CN -> chinaHosts) applies only to these. */
   globalHosts: ["webcross.ai"],
   /** Per-locale canonical host for hreflang/SEO: Chinese content is attributed to the filed .cn site. */
@@ -29,12 +38,6 @@ export const site = {
     repo: process.env.GITHUB_REPO_NAME ?? "webcross-releases",
   },
 };
-
-/** EdgeOne preserves the public domain in x-site-host when Vercel rewrites x-forwarded-host. */
-export function getRequestHost(headers: Pick<Headers, "get">): string {
-  const host = headers.get("x-site-host") ?? headers.get("x-forwarded-host") ?? headers.get("host") ?? "";
-  return host.split(",", 1)[0].trim();
-}
 
 /** Whether the current host is a filed mainland-China site (gates ICP filing and other compliance content). */
 export function isChinaHost(host: string): boolean {

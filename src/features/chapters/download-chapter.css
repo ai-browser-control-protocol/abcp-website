@@ -330,6 +330,9 @@
    ============================================================================ */
 
 .download-modern-page {
+  --download-stable-surface: #edf5f1;
+  --download-stable-border: #b8d1c4;
+  --download-stable-ink: #1c5b43;
   --download-paper: #ffffff;
   --download-paper-warm: #fff8f3;
   --download-ink: #111214;
@@ -510,6 +513,34 @@
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.4;
+}
+
+.download-modern-beta.is-stable {
+  background: var(--download-stable-surface);
+  border-color: var(--download-stable-border);
+  box-shadow: none;
+}
+
+.download-modern-beta.is-stable .download-modern-beta-main::before {
+  background: var(--download-stable-ink);
+  box-shadow: none;
+}
+
+.download-modern-beta.is-stable .download-modern-beta-main span,
+.download-modern-beta.is-stable .download-modern-beta-version span {
+  color: var(--download-stable-ink);
+}
+
+.download-modern-beta.is-stable .download-modern-beta-version {
+  border-color: var(--download-stable-border);
+}
+
+.download-modern-stable-pill {
+  width: fit-content;
+  padding: 2px 8px;
+  color: var(--download-stable-ink);
+  background: var(--download-stable-surface);
+  border-radius: 999px;
 }
 
 .download-modern-release {

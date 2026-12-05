@@ -3,6 +3,9 @@
  * layout; installer URLs are resolved on the server, then the client
  * component supplies the browser-aware interactions.
  */
+import { Suspense } from "react";
+import { headers } from "next/headers";
+import { getRequestHost, isChinaHost } from "@/content/site";
 import { getDesktopReleases } from "@/content/releases";
 import { getCases } from "@/content/use-cases";
 import type { Locale } from "@/content/types";
@@ -12,14 +15,26 @@ import "@/components/ui/faq-section.css";
 import "@/features/use-cases/use-cases.css";
 import "./download-chapter.css";
 
-export async function DownloadChapter({
-  locale,
-  copy,
-}: {
+type DownloadChapterProps = {
   locale: Locale;
   copy: Messages["download"];
-}) {
-  const releases = await getDesktopReleases();
+};
+
+export function DownloadChapter(props: DownloadChapterProps) {
+  return (
+    <Suspense fallback={null}>
+      <DownloadChapterContent {...props} />
+    </Suspense>
+  );
+}
+
+async function DownloadChapterContent({
+  locale,
+  copy,
+}: DownloadChapterProps) {
+  const host = getRequestHost(await headers());
+  const china = isChinaHost(host);
+  const releases = await getDesktopReleases(china);
   const cases = getCases(locale);
   const caseCategories = getMessages(locale).caseLibrary.categories;
   return (
@@ -27,6 +42,7 @@ export async function DownloadChapter({
       locale={locale}
       copy={copy}
       releases={releases}
+      china={china}
       cases={cases}
       caseCategories={caseCategories}
     />

@@ -1,10 +1,8 @@
 /**
- * Resolves desktop installer URLs from GitHub Releases so the download
- * page does not hard-code a tag. Asset names still include the version,
- * so matching is by filename pattern rather than GitHub's /latest alias
- * (which also skips pre-releases — the current public channel).
+ * Resolves desktop installers from the China COS archive or GitHub Releases.
  */
 import { cache } from "react";
+import { load } from "js-yaml";
 
 export type DesktopPlatform = "macos" | "windows";
 
@@ -46,6 +44,9 @@ const DEFAULT_RELEASES_URL =
 const RELEASES_URL = process.env.GITHUB_RELEASES_URL ?? DEFAULT_RELEASES_URL;
 const REVALIDATE_SECONDS = 600; // Desktop builds are infrequent; 10 min is enough.
 const FETCH_TIMEOUT_MS = 8000;
+const RELEASE_VERSION = /^\d+\.\d+\.\d+(?:-beta)?$/;
+const ASSET_NAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
+const CHINA_FEED_REVALIDATE_SECONDS = 60;
 
 export function formatAssetSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return "";
@@ -115,11 +116,75 @@ async function fetchGithubReleases(): Promise<GithubRelease[]> {
   return Array.isArray(payload) ? (payload as GithubRelease[]) : [];
 }
 
-export const getDesktopReleases = cache(async (): Promise<DesktopReleases> => {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+async function fetchChinaInstaller(
+  base: URL,
+  platform: "mac" | "win",
+  feed: "latest-mac.yml" | "latest.yml",
+  extension: ".dmg" | ".exe",
+): Promise<DesktopRelease> {
   try {
+    const response = await fetch(new URL(feed, base), {
+      redirect: "error",
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      next: { revalidate: CHINA_FEED_REVALIDATE_SECONDS },
+    });
+    if (response.status === 404) return EMPTY_DESKTOP_RELEASE;
+    if (!response.ok) throw new Error(`Update feed returned ${response.status}`);
+
+    const metadata = load(await response.text());
+    if (!isRecord(metadata) || typeof metadata.version !== "string"
+      || !RELEASE_VERSION.test(metadata.version) || !Array.isArray(metadata.files)) {
+      throw new Error("Invalid update feed");
+    }
+
+    const { version } = metadata;
+    const prefix = `versions/v${version}/${platform}/`;
+    // The macOS top-level path targets the ZIP used by the updater.
+    for (const asset of metadata.files as unknown[]) {
+      if (!isRecord(asset) || typeof asset.url !== "string" || !asset.url.startsWith(prefix)) continue;
+      const name = asset.url.slice(prefix.length);
+      if (!ASSET_NAME.test(name) || !name.endsWith(extension)) continue;
+      if (typeof asset.size !== "number" || !Number.isSafeInteger(asset.size) || asset.size <= 0) continue;
+
+      return {
+        url: new URL(asset.url, base).href,
+        version: `v${version}`,
+        size: formatAssetSize(asset.size),
+      };
+    }
+    throw new Error("Missing installer in update feed");
+  } catch (error) {
+    console.error(`Failed to load China desktop release from ${feed}`, error);
+    return EMPTY_DESKTOP_RELEASE;
+  }
+}
+
+async function fetchChinaReleases(): Promise<DesktopReleases> {
+  const raw = process.env.WEBCROSS_UPDATE_URL_CN?.trim() ?? "";
+  if (!URL.canParse(raw)) throw new Error("Invalid WEBCROSS_UPDATE_URL_CN");
+  const base = new URL(raw);
+  if (base.protocol !== "https:" || base.username || base.password
+    || base.search || base.hash || !["/installers", "/installers/"].includes(base.pathname)) {
+    throw new Error("Invalid WEBCROSS_UPDATE_URL_CN");
+  }
+  base.pathname = "/installers/";
+  const [macos, windows] = await Promise.all([
+    fetchChinaInstaller(base, "mac", "latest-mac.yml", ".dmg"),
+    fetchChinaInstaller(base, "win", "latest.yml", ".exe"),
+  ]);
+  return { macos, windows };
+}
+
+export const getDesktopReleases = cache(async (china = false): Promise<DesktopReleases> => {
+  try {
+    if (china) return await fetchChinaReleases();
     return parseDesktopReleases(await fetchGithubReleases());
   } catch (error) {
-    console.error("Failed to load GitHub desktop releases", error);
+    console.error("Failed to load desktop releases", error);
     return EMPTY_DESKTOP_RELEASES;
   }
 });

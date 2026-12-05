@@ -75,6 +75,10 @@ function sharedReleaseValue(
   return values.length > 0 && new Set(values).size === 1 ? values[0] : fallback;
 }
 
+function isStableRelease(version: string): boolean {
+  return Boolean(version) && !version.toLowerCase().includes("beta");
+}
+
 function AppleIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -105,12 +109,14 @@ export function DownloadModern({
   locale,
   copy,
   releases,
+  china,
   cases,
   caseCategories,
 }: {
   locale: Locale;
   copy: DownloadCopy;
   releases: DesktopReleases;
+  china: boolean;
   cases: readonly UserCase[];
   caseCategories: Messages["caseLibrary"]["categories"];
 }) {
@@ -118,7 +124,17 @@ export function DownloadModern({
   const [toastPlatform, setToastPlatform] = useState<Platform | null>(null);
   const [lastTrigger, setLastTrigger] = useState<HTMLButtonElement | null>(null);
 
-  const currentVersion = DISPLAY_RELEASE_VERSION;
+  const sharedChinaVersion = china && releases.macos.version === releases.windows.version
+    ? releases.macos.version
+    : "";
+  const currentVersion = china
+    ? sharedChinaVersion
+    : sharedReleaseValue(releases, "version", DISPLAY_RELEASE_VERSION);
+  const stableRelease = isStableRelease(currentVersion);
+  const showBetaOffer = !china && !stableRelease;
+  let releaseLabel = copy.currentVersion;
+  if (stableRelease) releaseLabel = copy.stableLabel;
+  if (showBetaOffer) releaseLabel = copy.betaLabel;
   const packageSize = sharedReleaseValue(releases, "size", "");
   const marqueeCopy = DOWNLOAD_MARQUEE_COPY[locale];
   const splitAt = Math.ceil(cases.length / 2);
@@ -187,16 +203,22 @@ export function DownloadModern({
               </h1>
               <p className="download-modern-lead">{copy.lead}</p>
 
-              <div className="download-modern-beta" role="note" aria-label={`${copy.betaLabel}: ${copy.betaValue}`}>
-                <div className="download-modern-beta-main">
-                  <span>{copy.betaLabel}</span>
-                  <strong>{copy.betaValue}</strong>
+              {!china || currentVersion ? (
+                <div
+                  className={`download-modern-beta${stableRelease ? " is-stable" : ""}`}
+                  role="note"
+                  aria-label={showBetaOffer ? `${releaseLabel}: ${copy.betaValue}` : releaseLabel}
+                >
+                  <div className="download-modern-beta-main">
+                    <span>{releaseLabel}</span>
+                    {showBetaOffer ? <strong>{copy.betaValue}</strong> : null}
+                  </div>
+                  <div className="download-modern-beta-version">
+                    <span>{currentVersion}</span>
+                    {packageSize ? <strong>{packageSize}</strong> : null}
+                  </div>
                 </div>
-                <div className="download-modern-beta-version">
-                  <span>{currentVersion}</span>
-                  {packageSize ? <strong>{packageSize}</strong> : null}
-                </div>
-              </div>
+              ) : null}
             </div>
 
             <section className="download-modern-release" id="download-platforms" aria-labelledby="download-modern-platform-title">
@@ -217,6 +239,9 @@ export function DownloadModern({
                   platform="macos"
                   copy={copy.platforms.macos}
                   size={releases.macos.size}
+                  version={china && !sharedChinaVersion ? releases.macos.version : ""}
+                  stableLabel={copy.stableLabel}
+                  unavailable={china && !releases.macos.url ? copy.downloadUnavailable : ""}
                   recommended={recommendedPlatform === "macos"}
                   recommendation={copy.recommendation}
                   onDownload={handleDownload}
@@ -227,6 +252,9 @@ export function DownloadModern({
                   platform="windows"
                   copy={copy.platforms.windows}
                   size={releases.windows.size}
+                  version={china && !sharedChinaVersion ? releases.windows.version : ""}
+                  stableLabel={copy.stableLabel}
+                  unavailable={china && !releases.windows.url ? copy.downloadUnavailable : ""}
                   recommended={recommendedPlatform === "windows"}
                   recommendation={copy.recommendation}
                   onDownload={handleDownload}
@@ -352,6 +380,9 @@ function PlatformCard({
   platform,
   copy,
   size,
+  version,
+  stableLabel,
+  unavailable,
   recommended,
   recommendation,
   onDownload,
@@ -360,11 +391,16 @@ function PlatformCard({
   platform: Platform;
   copy: PlatformCopy;
   size: string;
+  version: string;
+  stableLabel: string;
+  unavailable: string;
   recommended: boolean;
   recommendation: string;
   onDownload: (platform: Platform, event: MouseEvent<HTMLButtonElement>) => void;
   children: ReactNode;
 }) {
+  const stableVersion = isStableRelease(version);
+
   return (
     <article className={`download-modern-platform-card${recommended ? " is-recommended" : ""}`} data-platform-card={platform}>
       <div>
@@ -383,7 +419,10 @@ function PlatformCard({
           {copy.requirements.map((requirement) => (
             <span key={requirement}>{requirement}</span>
           ))}
+          {stableVersion ? <span className="download-modern-stable-pill">{stableLabel}</span> : null}
+          {version ? <span>{version}</span> : null}
           {size ? <span className="download-modern-platform-size">{size}</span> : null}
+          {unavailable ? <span>{unavailable}</span> : null}
         </p>
       </div>
       <div className="download-modern-platform-actions">
@@ -391,6 +430,7 @@ function PlatformCard({
           className="download-modern-platform-download"
           type="button"
           aria-label={copy.download}
+          disabled={Boolean(unavailable)}
           onClick={(event) => onDownload(platform, event)}
         >
           <DownloadIcon />

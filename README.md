@@ -42,4 +42,4 @@ It edits the four locale catalogs (`src/messages/*.json`), the content modules (
 | Site URL, Twitter handles, docs/repo | `src/content/site.ts` or `SITE_URL` |
 | GitHub nav repo | `src/content/site.ts` (`github`) or `GITHUB_REPO_OWNER` / `GITHUB_REPO_NAME` |
 | Copy | `src/messages/{zh,ja,ko,en}.json` and `src/content/{home,solutions,legal}.ts` — or use `pnpm copy-editor` |
-| Download links | fetched from GitHub Releases in `src/content/releases.ts` |
+| Download links | GitHub Releases for the global site. The China site reads `latest-mac.yml` and `latest.yml` from the COS HTTPS base configured in the server-side `WEBCROSS_UPDATE_URL_CN` variable. The base must end in `/installers/`. |

@@ -42,6 +42,9 @@ export const EMPTY_DESKTOP_RELEASES: DesktopReleases = {
 const DEFAULT_RELEASES_URL =
   "https://api.github.com/repos/Aitheris/webcross-releases/releases?per_page=5";
 const RELEASES_URL = process.env.GITHUB_RELEASES_URL ?? DEFAULT_RELEASES_URL;
+const DEFAULT_CHINA_INSTALLERS_URL = "https://storage.webcrossai.cn/installers/";
+const CHINA_INSTALLERS_URL =
+  process.env.WEBCROSS_UPDATE_URL_CN?.trim() || DEFAULT_CHINA_INSTALLERS_URL;
 const REVALIDATE_SECONDS = 600; // Desktop builds are infrequent; 10 min is enough.
 const FETCH_TIMEOUT_MS = 8000;
 const RELEASE_VERSION = /^\d+\.\d+\.\d+(?:-beta)?$/;
@@ -164,14 +167,15 @@ async function fetchChinaInstaller(
 }
 
 async function fetchChinaReleases(): Promise<DesktopReleases> {
-  const raw = process.env.WEBCROSS_UPDATE_URL_CN?.trim() ?? "";
-  if (!URL.canParse(raw)) throw new Error("Invalid WEBCROSS_UPDATE_URL_CN");
-  const base = new URL(raw);
-  if (base.protocol !== "https:" || base.username || base.password
-    || base.search || base.hash || !["/installers", "/installers/"].includes(base.pathname)) {
+  if (!URL.canParse(CHINA_INSTALLERS_URL)) throw new Error("Invalid WEBCROSS_UPDATE_URL_CN");
+
+  const base = new URL(CHINA_INSTALLERS_URL);
+  if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash
+    || !["/installers", "/installers/"].includes(base.pathname)) {
     throw new Error("Invalid WEBCROSS_UPDATE_URL_CN");
   }
   base.pathname = "/installers/";
+
   const [macos, windows] = await Promise.all([
     fetchChinaInstaller(base, "mac", "latest-mac.yml", ".dmg"),
     fetchChinaInstaller(base, "win", "latest.yml", ".exe"),

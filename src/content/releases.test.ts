@@ -1,10 +1,9 @@
 /**
  * Installer selection from GitHub assets and the China COS update feeds.
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatAssetSize,
-  getDesktopReleases,
   parseDesktopReleases,
   type GithubRelease,
 } from "./releases";
@@ -150,7 +149,7 @@ describe("parseDesktopReleases", () => {
 });
 
 describe("China COS releases", () => {
-  const base = "https://storage.example.test/installers/";
+  const base = "https://storage.webcrossai.cn/installers/";
   const macPath = "versions/v1.3.0-beta/mac/WebCross-arm64.dmg";
   const winPath = "versions/v1.2.0/win/WebCross-Setup.exe";
   const macFeed = `version: 1.3.0-beta
@@ -167,17 +166,26 @@ files:
     size: 3072
 `;
 
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", undefined);
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  function mockFeeds(mac: Response, win: Response) {
-    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", base);
+  async function loadDesktopReleases(china: boolean) {
+    const { getDesktopReleases } = await import("./releases");
+    return getDesktopReleases(china);
+  }
+
+  function mockFeeds(mac: Response, win: Response, feedBase = base) {
     const fetch = vi.fn(async (url: URL) => {
-      if (url.href === `${base}latest-mac.yml`) return mac;
-      if (url.href === `${base}latest.yml`) return win;
+      if (url.href === `${feedBase}latest-mac.yml`) return mac;
+      if (url.href === `${feedBase}latest.yml`) return win;
       throw new Error(`Unexpected request: ${url.href}`);
     });
     vi.stubGlobal("fetch", fetch);
@@ -187,7 +195,7 @@ files:
   it("uses each platform's own version and selects the macOS DMG from files", async () => {
     const fetch = mockFeeds(new Response(macFeed), new Response(winFeed));
 
-    expect(await getDesktopReleases(true)).toEqual({
+    expect(await loadDesktopReleases(true)).toEqual({
       macos: { url: `${base}${macPath}`, version: "v1.3.0-beta", size: "2 KB" },
       windows: { url: `${base}${winPath}`, version: "v1.2.0", size: "3 KB" },
     });
@@ -197,10 +205,24 @@ files:
     ]);
   });
 
+  it("uses the override for both feed requests and installer links", async () => {
+    const override = "https://downloads.example.test/installers";
+    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", override);
+    const fetch = mockFeeds(new Response(macFeed), new Response(winFeed), `${override}/`);
+
+    const releases = await loadDesktopReleases(true);
+    expect(releases.macos.url).toBe(`${override}/${macPath}`);
+    expect(releases.windows.url).toBe(`${override}/${winPath}`);
+    expect(fetch.mock.calls.map(([url]) => url.href)).toEqual([
+      `${override}/latest-mac.yml`,
+      `${override}/latest.yml`,
+    ]);
+  });
+
   it("keeps macOS available when the Windows feed has not been published", async () => {
     mockFeeds(new Response(macFeed), new Response(null, { status: 404 }));
 
-    const releases = await getDesktopReleases(true);
+    const releases = await loadDesktopReleases(true);
     expect(releases.macos.url).toBe(`${base}${macPath}`);
     expect(releases.windows).toEqual({ url: "", version: "", size: "" });
   });
@@ -215,18 +237,17 @@ files:
     const fetch = mockFeeds(new Response(body, { status }), new Response(winFeed));
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    const releases = await getDesktopReleases(true);
+    const releases = await loadDesktopReleases(true);
     expect(releases.macos).toEqual({ url: "", version: "", size: "" });
     expect(releases.windows.url).toBe(`${base}${winPath}`);
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
-  it("uses GitHub for the global site even when China COS is configured", async () => {
-    vi.stubEnv("WEBCROSS_UPDATE_URL_CN", base);
+  it("uses GitHub for the global site", async () => {
     const fetch = vi.fn(async () => Response.json([BETA_090]));
     vi.stubGlobal("fetch", fetch);
 
-    const releases = await getDesktopReleases(false);
+    const releases = await loadDesktopReleases(false);
     expect(releases.macos.version).toBe(BETA_090.tag_name);
     expect(fetch).toHaveBeenCalledWith(expect.stringContaining("api.github.com"), expect.anything());
     expect(fetch).toHaveBeenCalledTimes(1);

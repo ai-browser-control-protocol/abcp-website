@@ -53,3 +53,5 @@ AGENTS.md
 CLAUDE.md
 /scripts/*.cjs
 !/scripts/snap.cjs
+.idea
+.workbuddy

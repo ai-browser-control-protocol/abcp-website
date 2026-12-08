@@ -2322,4 +2322,18 @@
 }
 @media (max-width: 760px) {
   .marketplace-section .market-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; }
+  .environment-layout h3,
+  .environment-layout article > p:not(.environment-fineprint),
+  .local-copy-lines {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-v2 .comparison-matrix { min-width: 880px; }
+  .home-v2 .comparison-matrix th:first-child { width: 102px; }
+  .home-v2 .comparison-matrix .comparison-webcross-head { width: 162px; }
+  .home-v2 .comparison-matrix th,
+  .home-v2 .comparison-matrix td { padding: 10px 9px; }
+  .home-v2 .comparison-dimension { font-size: 11.5px; }
 }

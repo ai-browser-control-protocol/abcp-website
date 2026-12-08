@@ -165,3 +165,8 @@
 @media (max-width: 800px) {
   .assistant-guide { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 560px) {
+  .assistant-demo-bar { padding: 10px 44px; }
+  .assistant-fields { grid-template-columns: minmax(0, 1fr); }
+  .assistant-demo-actions { flex-wrap: wrap; }
+}

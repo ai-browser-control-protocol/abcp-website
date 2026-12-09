@@ -71,7 +71,7 @@ const zh: Record<LegalKind, LegalCopy> = {
           "区域与显示特征：语言、地区、时区、屏幕分辨率、窗口尺寸、色彩深度和字体特征；",
           "硬件与渲染特征：设备内存、处理器并发数，以及 Canvas、WebGL、音频等接口呈现的技术特征；",
           "网络与环境配置：你设置的代理、出口网络相关参数、WebRTC 相关配置，以及用于区分本地环境的环境标识。",
-          "这些处理首先发生在本地。只有你主动使用需要联网的同步、备份或诊断上传功能（如相应版本提供）时，相应配置才会在完成该功能所必需的范围内传输。",
+          "当你主动新建浏览器指纹，或开启自动创建指纹后新建浏览器实例时，我们会采集并上传生成所需的设备特征，包括浏览器和系统版本、屏幕、硬件及图形能力等。服务端会保存设备样本，按类别提取和匹配兼容参数，用于生成浏览器指纹。你可以在账号设置中清理已上传的设备样本。注销账号时，我们会清理与该账号关联的设备样本及来源记录。",
         ],
       },
       {
@@ -81,6 +81,7 @@ const zh: Record<LegalKind, LegalCopy> = {
           "当你与我们的在线服务交互时，我们或托管、安全服务商可能在必要范围内处理以下信息：",
         ],
         bullets: [
+          "指纹生成数据：主动新建浏览器指纹，或开启自动创建指纹后新建浏览器实例时上传的设备样本，以及用于管理样本的账号、安装实例和采集时间记录。",
           "网站与技术日志：IP 地址、请求时间、访问页面、来源页面、浏览器和操作系统类型，以及保障网站安全所需的请求与错误信息；",
           "下载与更新信息：请求的客户端版本、操作系统平台、下载或更新时间及必要的错误诊断信息；",
           "你主动提供的信息：联系客服时使用的邮箱、邮件内容，以及你自主选择提交的问题描述、日志或附件；",
@@ -357,7 +358,7 @@ const en: Record<LegalKind, LegalCopy> = {
           "Regional and display characteristics: language, region, time zone, screen resolution, window size, color depth and font characteristics;",
           "Hardware and rendering characteristics: device memory, processor concurrency, and technical characteristics exposed through interfaces such as Canvas, WebGL and audio;",
           "Network and environment settings: proxy and egress-network parameters you configure, WebRTC-related settings, and identifiers used to distinguish local environments.",
-          "This processing occurs locally first. Settings are transmitted only to the extent required when you deliberately use an online sync, backup or diagnostic-upload feature, if offered by your version.",
+          "When you create a browser fingerprint manually or create a browser instance with automatic fingerprint creation enabled, we collect and upload the device characteristics needed to generate it, including browser and operating system versions, display, hardware, and graphics capabilities. Our servers store device samples and extract and match compatible parameters by category to generate browser fingerprints. You can clear your uploaded device samples in Account Settings. When you delete your account, we remove the device samples and source records associated with it.",
         ],
       },
       {
@@ -367,6 +368,7 @@ const en: Record<LegalKind, LegalCopy> = {
           "When you interact with our online services, we or our hosting and security providers may process the following information as necessary:",
         ],
         bullets: [
+          "Fingerprint generation data: device samples uploaded when you create a fingerprint manually or create a browser instance with automatic fingerprint creation enabled, plus the account, installation and collection time used to manage the sample.",
           "Website and technical logs: IP address, request time, pages visited, referring page, browser and operating system type, and request or error information needed to keep the website secure;",
           "Download and update information: requested client version, operating system platform, download or update time, and necessary error diagnostics;",
           "Information you actively provide: the email address and message used to contact support, plus issue descriptions, logs or attachments you choose to submit;",
@@ -643,7 +645,7 @@ const ja: Record<LegalKind, LegalCopy> = {
           "地域と表示の特性。言語、地域、タイムゾーン、画面解像度、ウィンドウのサイズ、色深度、フォントの特性。",
           "ハードウェアと描画の特性。端末のメモリー、論理プロセッサー数、Canvas、WebGL、音声などのインターフェースが示す技術上の特性。",
           "ネットワークと環境設定。設定したプロキシ、出口ネットワークのパラメーター、WebRTC の設定、ローカル環境を区別する識別子。",
-          "これらはまず端末上で処理します。対応バージョンでオンライン同期、バックアップ、診断のアップロードをお客様が選んで利用した場合に限り、その機能に必要な範囲で設定を転送します。",
+          "ブラウザーフィンガープリントを手動で作成する場合や、自動作成を有効にしてブラウザーインスタンスを新規作成する場合は、ブラウザーや OS のバージョン、画面、ハードウェア、グラフィックス機能など、生成に必要な端末特性を収集し、送信します。当社のサーバーは端末サンプルを保存し、種類ごとに互換性のある項目を抽出して組み合わせ、ブラウザーフィンガープリントを生成します。アップロード済みの端末サンプルはアカウント設定で削除できます。アカウントを削除すると、紐づく端末サンプルと提供元の記録も削除します。",
         ],
       },
       {
@@ -653,6 +655,7 @@ const ja: Record<LegalKind, LegalCopy> = {
           "オンラインサービスをご利用の際、当社またはホスティング・セキュリティ事業者が、必要な範囲で以下の情報を処理する場合があります。",
         ],
         bullets: [
+          "フィンガープリント生成データ。指紋の手動作成時、または自動作成を有効にしてブラウザーインスタンスを新規作成した際に送信した端末サンプルと、管理に必要なアカウント、インストール識別子、取得時刻。",
           "サイトの技術ログ。IP アドレス、リクエスト時刻、閲覧ページ、参照元、ブラウザーと OS の種類、サイトの安全確保に必要なリクエストとエラーの情報。",
           "ダウンロード・更新情報。要求されたクライアントのバージョン、OS、ダウンロードや更新の時刻、必要なエラー診断情報。",
           "お客様が提供する情報。サポートへの連絡に使用したメールアドレス、メールの内容、ご自身で送信を選んだ問題の説明、ログ、添付ファイル。",
@@ -929,7 +932,7 @@ const ko: Record<LegalKind, LegalCopy> = {
           "지역과 표시 특성. 언어, 지역, 시간대, 화면 해상도, 창 크기, 색 심도, 글꼴 특성.",
           "하드웨어와 렌더링 특성. 기기 메모리, 논리 프로세서 수, Canvas, WebGL, 오디오 등 인터페이스에 나타나는 기술 특성.",
           "네트워크와 환경 설정. 이용자가 설정한 프록시, 출구 네트워크 관련 매개변수, WebRTC 설정, 로컬 환경을 구분하는 식별자.",
-          "이러한 정보는 먼저 기기에서 처리합니다. 해당 버전에서 제공하는 온라인 동기화, 백업 또는 진단 자료 업로드를 이용자가 직접 사용할 때에만 그 기능에 필요한 범위에서 설정을 전송합니다.",
+          "이용자가 브라우저 핑거프린트를 직접 만들거나 자동 생성을 켠 상태로 브라우저 인스턴스를 새로 만들면 브라우저 및 운영체제 버전, 화면, 하드웨어, 그래픽 기능 등 생성에 필요한 기기 특성을 수집하고 업로드합니다. 서버는 기기 샘플을 저장하고 유형별로 호환되는 매개변수를 추출하고 조합해 브라우저 핑거프린트를 생성합니다. 계정 설정에서 업로드한 기기 샘플을 삭제할 수 있습니다. 계정을 삭제하면 해당 계정과 연결된 기기 샘플 및 출처 기록도 삭제합니다.",
         ],
       },
       {
@@ -939,6 +942,7 @@ const ko: Record<LegalKind, LegalCopy> = {
           "온라인 서비스를 이용할 때 당사 또는 호스팅·보안 서비스 제공업체는 필요한 범위에서 다음 정보를 처리할 수 있습니다.",
         ],
         bullets: [
+          "핑거프린트 생성 데이터. 핑거프린트를 직접 만들거나 자동 생성을 켠 상태로 브라우저 인스턴스를 새로 만들 때 업로드하는 기기 샘플과 이를 관리하기 위한 계정, 설치 식별자 및 수집 시각.",
           "사이트 및 기술 로그. IP 주소, 요청 시각, 방문 페이지, 유입 페이지, 브라우저와 운영체제 유형, 사이트 보안에 필요한 요청 및 오류 정보.",
           "다운로드 및 업데이트 정보. 요청한 클라이언트 버전, 운영체제, 다운로드나 업데이트 시각, 필요한 오류 진단 정보.",
           "이용자가 직접 제공하는 정보. 고객 지원에 사용한 이메일 주소, 이메일 내용, 직접 제출하기로 한 문제 설명, 로그 또는 첨부 파일.",

@@ -4,6 +4,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatAssetSize } from "./releases";
 import { fetchChinaReleases, type ChinaReleaseConfig } from "./china-releases";
+import { GET as getChinaMacArchive } from "../app/api/china-mac-archive/route";
 import { fetchGithubReleases, parseGithubReleases, type GithubRelease } from "./github-releases";
 
 const BETA_090: GithubRelease = {
@@ -161,6 +162,16 @@ files:
   - url: ${macPath}
     size: 2048
 `;
+  const zipOnlyMacFeed = macFeed.replace(`  - url: ${macPath}\n    size: 2048\n`, "");
+  const macArchivePath = "versions/v1.3.0-beta/mac/manifest.json";
+  const macArchive = {
+    version: "1.3.0-beta",
+    platform: "mac",
+    files: [
+      { kind: "update-package", path: "mac/WebCross-arm64.zip", size: 1024 },
+      { kind: "installer", path: "mac/WebCross-arm64.dmg", size: 2048 },
+    ],
+  };
   const winFeed = `version: 1.2.0
 files:
   - url: ${winPath}
@@ -168,6 +179,7 @@ files:
 `;
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -208,6 +220,35 @@ files:
     ]);
   });
 
+  it("resolves a DMG from the same COS release when its feed lists only the updater ZIP", async () => {
+    const route = "/api/china-mac-archive?version=1.3.0-beta";
+    const fetch = vi.fn(async (url: URL | string) => {
+      if (url === route) return getChinaMacArchive(new Request(`https://webcrossai.cn${route}`));
+      if (String(url) === `${base}latest-mac.yml`) return new Response(zipOnlyMacFeed);
+      if (String(url) === `${base}latest.yml`) return new Response(winFeed);
+      if (String(url) === `${base}${macArchivePath}`) return Response.json(macArchive);
+      return new Response(null, { status: 404 });
+    });
+    vi.stubEnv("WEBCROSS_COS_URL_CN", base);
+    vi.stubGlobal("fetch", fetch);
+
+    expect((await loadChina()).macos).toEqual({
+      url: `${base}${macPath}`, version: "v1.3.0-beta", size: "2 KB",
+    });
+    expect(fetch.mock.calls.map(([url]) => String(url))).toEqual([
+      `${base}latest-mac.yml`, `${base}latest.yml`, route, `${base}${macArchivePath}`,
+    ]);
+  });
+
+  it("rejects invalid versions at the COS archive route", async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+
+    const request = new Request("https://webcrossai.cn/api/china-mac-archive?version=../latest-mac.yml");
+    expect((await getChinaMacArchive(request)).status).toBe(400);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("keeps macOS available when the Windows feed has not been published", async () => {
     mockFeeds(new Response(macFeed), new Response(null, { status: 404 }));
 
@@ -229,13 +270,16 @@ files:
     const releases = await loadChina();
     expect(releases.macos).toEqual({ url: "", version: "", size: "" });
     expect(releases.windows.url).toBe(`${base}${winPath}`);
-    expect(fetch).toHaveBeenCalledTimes(3);
+    const urls = fetch.mock.calls.map(([url]) => String(url));
+    expect(urls).not.toContain(`${base}${macPath}`);
+    expect(urls).toContain("https://dl-cn.webcross.ai/installers/latest-mac.yml");
   });
 
   it("prefers R2 when configured and falls back to COS for the failing platform", async () => {
     const r2 = "https://mirror.example.test/installers/";
     const fetch = vi.fn(async (url: URL) => {
-      if (url.href === `${r2}latest-mac.yml`) return new Response(macFeed);
+      if (url.href === `${r2}latest-mac.yml`) return new Response(zipOnlyMacFeed);
+      if (url.href === `${r2}${macArchivePath}`) return Response.json(macArchive);
       if (url.href === `${base}latest.yml`) return new Response(winFeed);
       return new Response(null, { status: 404 });
     });
@@ -244,9 +288,10 @@ files:
     const releases = await loadChina({ primary: "r2", r2Url: r2 });
     expect(releases.macos.url).toBe(`${r2}${macPath}`);
     expect(releases.windows.url).toBe(`${base}${winPath}`);
-    expect(fetch.mock.calls.map(([url]) => url.href)).toEqual([
-      `${r2}latest-mac.yml`, `${r2}latest.yml`, `${base}latest.yml`,
-    ]);
+    expect(fetch.mock.calls.map(([url]) => url.href)).toEqual(expect.arrayContaining([
+      `${r2}latest-mac.yml`, `${r2}latest.yml`, `${base}latest.yml`, `${r2}${macArchivePath}`,
+    ]));
+    expect(fetch).toHaveBeenCalledTimes(4);
   });
 
   it("stops both checks without falling back when the page request is cancelled", async () => {

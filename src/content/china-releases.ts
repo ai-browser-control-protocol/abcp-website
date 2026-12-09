@@ -1,4 +1,4 @@
-/** Resolves China installers from the COS and R2 update feeds. */
+/** Resolves China installers from the COS and R2 release metadata. */
 import { load } from "js-yaml";
 import { EMPTY_DESKTOP_RELEASE, formatAssetSize, type DesktopRelease, type DesktopReleases } from "./releases";
 
@@ -12,23 +12,49 @@ const CHINA_FEED_TIMEOUT_MS = 2000;
 const RELEASE_VERSION = /^\d+\.\d+\.\d+(?:-beta)?$/;
 const ASSET_NAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 
+type ChinaSource = { kind: "cos" | "r2"; base: URL };
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+/** Builds the path only for supported release versions. */
+export function macArchivePath(version: string): string | undefined {
+  if (RELEASE_VERSION.test(version)) return `versions/v${version}/mac/manifest.json`;
+}
+
+function findInstaller(
+  files: unknown[],
+  prefix: string,
+  extension: ".dmg" | ".exe",
+  field: "url" | "path",
+) {
+  for (const asset of files) {
+    if (!isRecord(asset)) continue;
+    const location = asset[field];
+    if (typeof location !== "string" || !location.startsWith(prefix)) continue;
+    const name = location.slice(prefix.length);
+    if (!ASSET_NAME.test(name) || !name.endsWith(extension)) continue;
+    if (typeof asset.size !== "number" || !Number.isSafeInteger(asset.size) || asset.size <= 0) continue;
+    return { name, size: asset.size };
+  }
+}
+
 async function fetchChinaInstaller(
-  base: URL,
+  { kind, base }: ChinaSource,
   platform: "mac" | "win",
   feed: "latest-mac.yml" | "latest.yml",
   extension: ".dmg" | ".exe",
   signal: AbortSignal,
 ): Promise<DesktopRelease> {
+  const fetchMetadata = (url: URL | string) => fetch(url, {
+    redirect: "error",
+    credentials: "omit",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(CHINA_FEED_TIMEOUT_MS)]),
+  });
+  const feedUrl = new URL(feed, base);
   try {
-    const response = await fetch(new URL(feed, base), {
-      redirect: "error",
-      credentials: "omit",
-      signal: AbortSignal.any([signal, AbortSignal.timeout(CHINA_FEED_TIMEOUT_MS)]),
-    });
+    const response = await fetchMetadata(feedUrl);
     if (response.status === 404) return EMPTY_DESKTOP_RELEASE;
     if (!response.ok) throw new Error(`Update feed returned ${response.status}`);
 
@@ -40,22 +66,31 @@ async function fetchChinaInstaller(
 
     const { version } = metadata;
     const prefix = `versions/v${version}/${platform}/`;
-    // The macOS top-level path targets the ZIP used by the updater.
-    for (const asset of metadata.files as unknown[]) {
-      if (!isRecord(asset) || typeof asset.url !== "string" || !asset.url.startsWith(prefix)) continue;
-      const name = asset.url.slice(prefix.length);
-      if (!ASSET_NAME.test(name) || !name.endsWith(extension)) continue;
-      if (typeof asset.size !== "number" || !Number.isSafeInteger(asset.size) || asset.size <= 0) continue;
+    let installer = findInstaller(metadata.files, prefix, extension, "url");
+    if (!installer && platform === "mac") {
+      // COS serves the archive manifest without CORS headers.
+      const url = kind === "cos"
+        ? `/api/china-mac-archive?version=${version}`
+        : new URL(`${prefix}manifest.json`, base);
+      const archive = await fetchMetadata(url);
+      if (!archive.ok) throw new Error(`macOS archive manifest returned ${archive.status}`);
 
-      return {
-        url: new URL(asset.url, base).href,
-        version: `v${version}`,
-        size: formatAssetSize(asset.size),
-      };
+      const manifest: unknown = await archive.json();
+      if (!isRecord(manifest) || manifest.version !== version
+        || manifest.platform !== "mac" || !Array.isArray(manifest.files)) {
+        throw new Error("Invalid macOS archive manifest");
+      }
+      const installers = manifest.files.filter((asset: unknown) => isRecord(asset) && asset.kind === "installer");
+      installer = findInstaller(installers, "mac/", extension, "path");
     }
-    throw new Error("Missing installer in update feed");
+    if (!installer) throw new Error("Missing installer in release metadata");
+    return {
+      url: new URL(prefix + installer.name, base).href,
+      version: `v${version}`,
+      size: formatAssetSize(installer.size),
+    };
   } catch (error) {
-    if (!signal.aborted) console.error(`Failed to load China desktop release from ${new URL(feed, base).href}`, error);
+    if (!signal.aborted) console.error(`Failed to load China desktop release from ${feedUrl.href}`, error);
     return EMPTY_DESKTOP_RELEASE;
   }
 }
@@ -71,6 +106,11 @@ function chinaBase(raw: string, name: string): URL {
   return base;
 }
 
+/** Resolves the public COS base for both the download page and its metadata route. */
+export function chinaCosBase(override?: string): URL {
+  return chinaBase(override?.trim() || DEFAULT_CHINA_COS_URL, "WEBCROSS_COS_URL_CN");
+}
+
 /** Reads China update feeds and falls back to the secondary source per platform. */
 export async function fetchChinaReleases(
   config: ChinaReleaseConfig,
@@ -80,9 +120,12 @@ export async function fetchChinaReleases(
   if (preferred !== "cos" && preferred !== "r2") {
     throw new Error("WEBCROSS_CDN_CN must be cos or r2");
   }
-  const cos = chinaBase(config.cosUrl?.trim() || DEFAULT_CHINA_COS_URL, "WEBCROSS_COS_URL_CN");
-  const r2 = chinaBase(config.r2Url?.trim() || DEFAULT_CHINA_R2_URL, "WEBCROSS_R2_URL_CN");
-  if (cos.href === r2.href) throw new Error("China COS and R2 require separate public URLs");
+  const cos: ChinaSource = { kind: "cos", base: chinaCosBase(config.cosUrl) };
+  const r2: ChinaSource = {
+    kind: "r2",
+    base: chinaBase(config.r2Url?.trim() || DEFAULT_CHINA_R2_URL, "WEBCROSS_R2_URL_CN"),
+  };
+  if (cos.base.href === r2.base.href) throw new Error("China COS and R2 require separate public URLs");
   const [primary, backup] = preferred === "cos" ? [cos, r2] : [r2, cos];
 
   async function installer(

@@ -1,10 +1,10 @@
-/** Site footer: brand statement, sitemap columns, and copyright row. */
+/** Site footer: brand statement, sitemap columns, and copyright row with the operating company. */
 "use client";
 
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { chapterPath } from "@/content/chapters";
-import { site } from "@/content/site";
+import { companyFor, site } from "@/content/site";
 import { categories } from "@/content/use-cases";
 import type { ChromeCopy, GithubNavDisplay } from "@/content/models";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -55,6 +55,11 @@ export function Footer({
               </a>
               <Link href={chapterPath("guide")}>{chrome.footer.docs}</Link>
             </div>
+            <div className="footer-link-col">
+              <h4 className="footer-col-title">{chrome.footer.companyColumn}</h4>
+              <Link href="/about">{chrome.footer.about}</Link>
+              <Link href="/about#contact">{chrome.footer.contact}</Link>
+            </div>
             <div className="footer-link-col footer-cases">
               <h4 className="footer-col-title">{chrome.nav.useCases}</h4>
               {categories.map((category) => (
@@ -78,6 +83,7 @@ export function Footer({
             />
             © {site.copyrightYear} {chrome.brandName}. All rights reserved.
           </span>
+          <span className="footer-company">{companyFor(chrome.locale).name}</span>
           {legal}
         </div>
       </div>

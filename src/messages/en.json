@@ -333,6 +333,9 @@
     "pricing": "Pricing",
     "devColumn": "Developers",
     "docs": "Docs",
+    "companyColumn": "Company",
+    "about": "About us",
+    "contact": "Contact",
     "privacy": "Privacy Policy",
     "agreement": "Terms of Service"
   },

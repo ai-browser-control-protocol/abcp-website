@@ -18,6 +18,22 @@ export const site = {
   copyrightYear: 2026,
   email: "service@webcross.ai",
   chinaEmail: "service@webcrossai.cn",
+  /**
+   * Operating company. Chinese pages show the registered Chinese name and
+   * address; every other locale shows the English ones. Read through
+   * `companyFor(locale)` rather than picking a variant by hand.
+   */
+  company: {
+    zh: {
+      name: "深圳一页知行科技有限公司",
+      address: "深圳市南山区桃园街道平山社区留仙大道4093号南山云谷创新产业园综合服务楼116",
+    },
+    en: {
+      name: "Aitheris Ltd.",
+      address:
+        "Room 116, Comprehensive Service Building, Nanshan Cloud Valley Innovation Industrial Park, 4093 Liuxian Avenue, Pingshan Community, Taoyuan Subdistrict, Nanshan District, Shenzhen, Guangdong, China",
+    },
+  },
   icp: "粤ICP备2026196791号-1",
   icpUrl: "https://beian.miit.gov.cn/",
   /** Filed mainland-China domains (without www prefix); China-only compliance content renders only on these. */
@@ -38,6 +54,11 @@ export const site = {
     repo: process.env.GITHUB_REPO_NAME ?? "webcross-releases",
   },
 };
+
+/** The operating company's name and address in the form shown to this locale. */
+export function companyFor(locale: Locale): { name: string; address: string } {
+  return locale === "zh" ? site.company.zh : site.company.en;
+}
 
 /** Whether the current host is a filed mainland-China site (gates ICP filing and other compliance content). */
 export function isChinaHost(host: string): boolean {

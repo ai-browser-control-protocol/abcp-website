@@ -75,6 +75,14 @@ export const FILES = [
     fallbacks: {},
   },
   {
+    id: "content-about",
+    kind: "ts",
+    label: "关于我们页文案",
+    path: "src/content/about.ts",
+    locales: ["zh", "en", "ja", "ko"],
+    fallbacks: {},
+  },
+  {
     id: "content-use-cases",
     kind: "ts",
     shape: "use-cases",
@@ -128,6 +136,12 @@ const GROUP_LABELS = {
   "content-legal": {
     privacy: "隐私政策",
     agreement: "用户协议",
+  },
+  "content-about": {
+    seo: "SEO 元信息",
+    intro: "关于 WebCross",
+    story: "我们的故事",
+    contact: "联系我们",
   },
 };
 

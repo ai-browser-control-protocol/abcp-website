@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { chapterHref } from "@/content/chapters";
 import { getHomeCopy } from "@/content/home";
 import { getChapterModel, type ChapterViewModel } from "@/content/models";
-import { site, siteUrl, localeUrl } from "@/content/site";
+import { companyFor, site, siteUrl, localeUrl } from "@/content/site";
 import {
   DEFAULT_LOCALE,
   HTML_LANG,
@@ -78,6 +78,7 @@ export function jsonLd(model: ChapterViewModel) {
       "@type": "Organization",
       "@id": organizationId,
       name: site.name,
+      legalName: companyFor(model.locale).name,
       url: site.url,
       logo: {
         "@type": "ImageObject",

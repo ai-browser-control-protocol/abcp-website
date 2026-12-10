@@ -17,10 +17,11 @@ export function TopNav({ chrome, github }: { chrome: ChromeCopy; github: GithubN
   const chapter = chapterFromSegment(useSelectedLayoutSegment());
   const pathname = usePathname();
   const solutionsActive = pathname.includes("/solutions");
-  const legalPath = pathname.match(/\/(privacy|agreement)\/?$/)?.[0];
+  /** Footer-linked standalone pages: no nav item is current, and the language menu stays on them. */
+  const standalonePath = pathname.match(/\/(privacy|agreement|about)\/?$/)?.[0];
   const useCasesActive = pathname.split("/").includes("use-cases");
-  const productActive = chapter === "product" && !solutionsActive && !useCasesActive && !legalPath;
-  const localizedChapterPath = useCasesActive ? "/use-cases" : solutionsActive ? "/solutions" : (legalPath ?? chapterPath(chapter));
+  const productActive = chapter === "product" && !solutionsActive && !useCasesActive && !standalonePath;
+  const localizedChapterPath = useCasesActive ? "/use-cases" : solutionsActive ? "/solutions" : (standalonePath ?? chapterPath(chapter));
   const [navOpen, setNavOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

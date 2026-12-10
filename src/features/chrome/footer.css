@@ -124,6 +124,12 @@
   gap: 8px;
 }
 
+/* Operating company, shown on every page next to the copyright. */
+.footer-company {
+  color: var(--muted-slate);
+  letter-spacing: 0.02em;
+}
+
 .footer-mark {
   width: 18px;
   height: 18px;
@@ -134,8 +140,12 @@
 /* ===== Responsive Footer ===== */
 @media (min-width: 561px) {
   .footer-columns {
-    /* Keep the cases column in its original third of the navigation. */
-    grid-template-columns: repeat(2, minmax(max-content, 5.75rem)) calc((100% - 2 * var(--footer-column-gap)) / 3);
+    /* Three short link columns, then the cases column in its original third of
+       the navigation. The cases track may give up width (min 0) so a fourth
+       column never pushes the grid past the container at tablet widths. */
+    grid-template-columns:
+      repeat(3, minmax(max-content, 5.75rem))
+      minmax(0, calc((100% - 2 * var(--footer-column-gap)) / 3));
     justify-content: end;
   }
 }
@@ -152,7 +162,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
   }
-  .footer-cases { grid-column: 1 / -1; }
+  /* Four columns fold into a 2 × 2 grid: product | developers, company | cases. */
 }
 
 @media (max-width: 560px) {

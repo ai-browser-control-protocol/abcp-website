@@ -333,6 +333,9 @@
     "pricing": "料金",
     "devColumn": "開発者",
     "docs": "ドキュメント",
+    "companyColumn": "会社",
+    "about": "会社概要",
+    "contact": "お問い合わせ",
     "privacy": "プライバシーポリシー",
     "agreement": "利用規約"
   },

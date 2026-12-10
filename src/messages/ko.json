@@ -333,6 +333,9 @@
     "pricing": "가격",
     "devColumn": "개발자",
     "docs": "문서",
+    "companyColumn": "회사",
+    "about": "회사 소개",
+    "contact": "문의하기",
     "privacy": "개인정보 처리방침",
     "agreement": "서비스 이용약관"
   },

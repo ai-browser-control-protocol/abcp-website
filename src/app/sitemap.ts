@@ -19,6 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
+  const aboutPages = LOCALES.map((locale) => ({
+    url: localeUrl(locale, locale, "about"),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
   const legalPages = LOCALES.flatMap((locale) =>
     ["privacy", "agreement"].map((page) => ({
       url: localeUrl(locale, page),
@@ -31,5 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
-  return [...chapters, ...caseDirectories, ...technicalPages, ...legalPages];
+  return [...chapters, ...caseDirectories, ...technicalPages, ...aboutPages, ...legalPages];
 }

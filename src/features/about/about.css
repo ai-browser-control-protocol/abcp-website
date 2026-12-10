@@ -1,0 +1,407 @@
+/* ==========================================================================
+   About us — an all-white editorial page. Type and whitespace carry the
+   structure; lines appear only where they mean something (the intro floor,
+   the story timeline, rows of a list). The playful moment is the story card
+   (about-scenes.css), coloured from the site's accent palette.
+
+   Every text role uses the shared type ladder in tokens.css, so headings and
+   body copy match the homepage, guide and solutions pages at every width.
+   ========================================================================== */
+
+.page-stage-body:has(.about-page) { max-width: none; padding: 0; }
+
+.about-page.chapter {
+  --about-ink: var(--ink-slate);
+  --about-body: #394b54;
+  --about-muted: var(--muted-slate);
+  --about-dim: #8b989f;
+  --about-rule: #e3e9eb;
+  display: block;
+  min-width: 0;
+  color: var(--about-ink);
+  background: #fff;
+}
+
+/* Story card colours: the soft pastel grounds, not the saturated accents —
+   across the site the accents only ever appear as small touches (badges,
+   dots), and at card size they would outshout the brand orange. */
+.about-page [data-tone="yellow"] { --tone: var(--pastel-yellow); }
+.about-page [data-tone="sky"] { --tone: var(--pastel-sky); }
+.about-page [data-tone="green"] { --tone: var(--pastel-green); }
+.about-page [data-tone="purple"] { --tone: var(--pastel-lilac); }
+
+.about-container {
+  width: min(1120px, calc(100% - clamp(40px, 9vw, 136px)));
+  margin-inline: auto;
+}
+
+/* Heading in a narrow left column, content in the wide right one. */
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(24px, 5vw, 88px);
+  align-items: baseline;
+}
+
+.about-section {
+  padding-block: clamp(56px, 7vw, 104px);
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Centred heading with its lead underneath, as on the other pages. */
+.about-section-head {
+  max-width: 810px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-section-head .about-lead {
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.about-heading {
+  margin: 0;
+  color: var(--about-ink);
+  font: var(--fw-h2) var(--fs-h2)/var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.about-lead {
+  max-width: 36em;
+  color: var(--about-muted);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  text-wrap: pretty;
+}
+
+.about-heading + .about-lead { margin-top: 14px; }
+
+.about-body {
+  max-width: 36em;
+  color: var(--about-body);
+  font-size: var(--fs-hero-lead);
+  line-height: var(--lh-lead);
+  text-wrap: pretty;
+}
+
+.about-body + .about-body { margin-top: 1em; }
+
+/* ---------- About WebCross (top of the page) ---------- */
+.about-intro {
+  padding-bottom: 0;
+}
+
+.about-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  /* The floor the two colleagues' desks stand on. */
+  border-bottom: 1px solid var(--about-rule);
+}
+
+.about-intro-copy {
+  padding-bottom: clamp(48px, 6.5vw, 96px);
+}
+
+.about-title {
+  margin: 0;
+  color: var(--about-ink);
+  font: var(--fw-hero) var(--fs-hero)/var(--lh-hero) var(--font-display);
+  letter-spacing: var(--ls-hero);
+  text-wrap: balance;
+}
+
+.about-title + .about-body { margin-top: 24px; }
+
+/* Two figures side by side; every still of one figure is stacked and only
+   the current one is visible (a hard cut, as on the homepage relay). */
+.about-folk {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.about-folk-fig {
+  position: relative;
+  width: 47%;
+}
+
+.about-folk-w1 { aspect-ratio: 824 / 809; }
+.about-folk-w2 { aspect-ratio: 770 / 793; }
+
+.about-folk-fig img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+}
+
+.about-folk-fig img.is-on { opacity: 1; }
+
+/* ---------- Our story ---------- */
+.about-story-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* The card: an accent-coloured frame around a white stage, caption below.
+   It stays in view and takes the colour of the chapter being read. */
+.about-stage {
+  position: sticky;
+  top: calc(var(--nav-h) + 40px);
+  align-self: start;
+  margin: 0;
+  padding: clamp(12px, 1.3vw, 16px);
+  background: var(--tone);
+  border-radius: var(--radius-2xl);
+  transition: background-color var(--dur-panel) var(--ease-expo);
+}
+
+.about-stage-panel {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  /* White stage with a soft floor in the card's colour. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--tone) 75%, #fff) 0 15%, #fff 15%);
+  border-radius: 18px;
+}
+
+.about-stage-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-enter) var(--ease-expo), visibility 0s linear var(--dur-enter);
+}
+
+.about-stage-scene.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.about-stage-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 6px 2px;
+  color: var(--about-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: 1.4;
+}
+
+.about-stage-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.about-stage-dots i {
+  width: 7px;
+  height: 7px;
+  background: rgba(39, 52, 61, .28);
+  border-radius: var(--radius-full);
+  transition: width var(--dur-hover) var(--ease-expo), background-color var(--dur-hover) ease;
+}
+
+.about-stage-dots i.is-on {
+  width: 20px;
+  background: var(--about-ink);
+}
+
+.about-chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One continuous line down the left of the chapters: the timeline. The
+   chapter being read takes the brand colour. */
+.about-chapter {
+  padding: 4px 0 48px 28px;
+  border-left: 2px solid #d9e1e4;
+  transition: border-color var(--dur-enter) var(--ease-expo);
+}
+
+.about-chapter:last-child { padding-bottom: 4px; }
+.about-chapter.is-current { border-left-color: var(--oxide); }
+
+/* Wide screens use the sticky card; each chapter's own card is for narrow ones. */
+.about-chapter-art { display: none; }
+
+.about-chapter-stage {
+  color: var(--oxide-text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.about-chapter-stage span {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  color: var(--about-ink);
+  background: var(--pastel-lilac);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-note);
+  font-weight: 700;
+}
+
+.about-chapter h3 {
+  margin-top: 6px;
+  color: var(--about-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-h3);
+  line-height: 1.45;
+  letter-spacing: var(--ls-h3);
+  transition: color var(--dur-enter) var(--ease-expo);
+}
+
+.about-chapter-text {
+  max-width: 36em;
+  margin-top: 10px;
+  color: var(--about-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+/* Once the card follows the reader, chapters not being read step back. */
+.about-story-body.is-tracking .about-chapter:not(.is-current) h3 { color: var(--about-dim); }
+
+.about-story-closing {
+  max-width: 30em;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+  color: var(--about-ink);
+  font-size: var(--fs-hero-lead);
+  font-weight: 700;
+  line-height: var(--lh-lead);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Contact ---------- */
+.about-contact { border-top: 1px solid var(--about-rule); }
+
+.about-contact-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.about-contact-list { margin: 0; }
+
+.about-contact-list > div { padding-block: 16px; }
+.about-contact-list > div:first-child { padding-top: 0; }
+.about-contact-list > div + div { border-top: 1px solid var(--about-rule); }
+
+.about-contact-list dt {
+  color: var(--about-muted);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.about-contact-list dd {
+  margin: 6px 0 0;
+  color: var(--about-ink);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.about-contact-list address {
+  max-width: 26em;
+  font-style: normal;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.about-contact-email {
+  color: var(--about-ink);
+  font-size: var(--fs-hero-lead);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 53, .5);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-hover) ease, text-decoration-color var(--dur-hover) ease;
+}
+
+.about-contact-email:hover {
+  color: var(--oxide-text);
+  text-decoration-color: currentColor;
+}
+
+.about-wechat {
+  width: 156px;
+  margin: 0;
+}
+
+.about-wechat img {
+  display: block;
+  width: 156px;
+  height: 156px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--edge-mist);
+  border-radius: 12px;
+}
+
+.about-wechat figcaption {
+  margin-top: 12px;
+  color: var(--about-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.about-wechat strong {
+  display: block;
+  color: var(--about-ink);
+  font-size: var(--fs-body);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .about-split { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+
+  .about-intro-inner { grid-template-columns: minmax(0, 1fr); }
+  .about-intro-copy { padding-bottom: 32px; }
+  .about-folk { width: min(100%, 400px); }
+
+  .about-story-body { grid-template-columns: minmax(0, 1fr); }
+  .about-stage { display: none; }
+
+  .about-chapter-art {
+    display: block;
+    max-width: 440px;
+    margin-bottom: 18px;
+    padding: 10px;
+    background: var(--tone);
+    border-radius: 22px;
+  }
+
+  .about-chapter-art .about-stage-panel { border-radius: 14px; }
+}
+
+@media (max-width: 600px) {
+  .about-chapter { padding-left: 18px; padding-bottom: 40px; }
+  .about-contact-body { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .about-wechat { display: flex; align-items: center; gap: 16px; width: auto; }
+  .about-wechat img { width: 120px; height: 120px; }
+  .about-wechat figcaption { margin-top: 0; }
+}

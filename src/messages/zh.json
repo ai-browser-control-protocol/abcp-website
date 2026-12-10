@@ -327,6 +327,9 @@
     "pricing": "价格",
     "devColumn": "开发者",
     "docs": "文档",
+    "companyColumn": "公司",
+    "about": "关于我们",
+    "contact": "联系我们",
     "privacy": "隐私政策",
     "agreement": "用户服务协议"
   },

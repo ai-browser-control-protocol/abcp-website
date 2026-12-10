@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Story scenes — the four illustrated moments inside the About story card.
+
+   Each scene fills its white stage (a size container, so props can be placed
+   and moved in cqw/cqh and scale with the card on every screen). Figures are
+   two stills cut between on a loop: both stills animate, one fading out on the
+   exact step the other fades in, so the two never show at once.
+
+   Props use a "sticker" style: ink outline plus a hard offset shadow, so they
+   read as part of the same toy world as the voxel figures.
+   ========================================================================== */
+
+.scene {
+  --scene-ink: var(--ink-slate, #27343d);
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* ---- figures: hard cut between two stills ------------------------------- */
+
+.scene-frames {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.scene-frames img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.scene-cut-a { animation: scene-cut-a var(--cut, 1.2s) steps(1, end) infinite; }
+.scene-cut-b { opacity: 0; animation: scene-cut-b var(--cut, 1.2s) steps(1, end) infinite; }
+
+@keyframes scene-cut-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes scene-cut-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* ---- shared sticker chip ------------------------------------------------ */
+
+.scene-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  color: var(--scene-ink);
+  background: #fff;
+  border: 1.5px solid var(--scene-ink);
+  border-radius: var(--radius-full, 999px);
+  box-shadow: 0 3px 0 var(--scene-ink);
+  font-size: var(--fs-small, 13px);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---- 0 · rerun: typing the same job again ------------------------------- */
+
+.scene-rerun { --cut: .64s; }
+
+.scene-w1 {
+  height: 64%;
+  aspect-ratio: 346 / 340;
+}
+
+.scene-rerun-chip {
+  top: 9%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.scene-rerun-chip b {
+  display: inline-block;
+  color: var(--oxide-text, #c2410c);
+  font-variant-numeric: tabular-nums;
+  animation: scene-pop 380ms var(--ease-back, ease-out);
+}
+
+/* A circular arrow that never stops turning. */
+.scene-rerun-icon {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--scene-ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: scene-spin 1.1s linear infinite;
+}
+
+/* "…" bubble over his head: thinking it all through again. */
+.scene-think {
+  position: absolute;
+  top: 25%;
+  left: 60%;
+  width: 40px;
+  height: 22px;
+  background:
+    radial-gradient(circle, var(--scene-ink) 2.2px, transparent 2.6px) 9px 50% / 11px 100% repeat-x,
+    #fff;
+  border: 1.5px solid var(--scene-ink);
+  border-radius: 12px;
+  animation: scene-think 1.8s ease-in-out infinite;
+}
+
+/* ---- 1 · banned: the storefront gets stamped ---------------------------- */
+
+.scene-banned { --cut: 2.4s; }
+
+.scene-w2 {
+  left: 3%;
+  height: 62%;
+  aspect-ratio: 330 / 340;
+  translate: none;
+}
+
+.scene-window {
+  position: absolute;
+  top: 9%;
+  right: 5%;
+  width: 46%;
+  background: #fff;
+  border: 1.5px solid var(--scene-ink);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--scene-ink);
+}
+
+.scene-window-bar {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1.5px solid var(--scene-ink);
+}
+
+.scene-window-bar i {
+  width: 6px;
+  height: 6px;
+  background: #d5dde0;
+  border-radius: 50%;
+}
+
+.scene-window-body {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px;
+}
+
+.scene-window-thumb {
+  aspect-ratio: 1;
+  background: var(--pastel-sky, #c9ebff);
+  border-radius: 6px;
+}
+
+.scene-window-lines {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+}
+
+.scene-window-lines i {
+  height: 6px;
+  background: #e6ecef;
+  border-radius: 3px;
+}
+
+.scene-window-lines i:nth-child(2) { width: 72%; }
+.scene-window-lines i:nth-child(3) { width: 48%; background: var(--apricot, #ffe4d3); }
+
+.scene-stamp {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  padding: 3px 10px;
+  color: #d92d20;
+  background: rgba(255, 255, 255, .9);
+  border: 2.5px solid #d92d20;
+  border-radius: 6px;
+  font-size: var(--fs-small, 13px);
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  animation: scene-stamp 3.6s var(--ease-expo, ease-out) infinite;
+}
+
+/* ---- 2 · launch: the WebCross present, confetti falling ----------------- */
+
+.scene-gift {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 70%;
+  translate: -50% 0;
+}
+
+.scene-launch-chip {
+  top: 9%;
+  left: 50%;
+  z-index: 1;
+  color: var(--on-oxide, #fff);
+  background: var(--oxide, #ff6b35);
+  translate: -50% 0;
+  animation: scene-bob 2.4s ease-in-out infinite;
+}
+
+.scene-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene-confetti i {
+  position: absolute;
+  top: -6%;
+  width: 7px;
+  height: 12px;
+  background: var(--oxide, #ff6b35);
+  border-radius: 2px;
+  animation: scene-fall 3.4s linear infinite;
+}
+
+.scene-confetti i:nth-child(1) { left: 8%; animation-delay: -.2s; }
+.scene-confetti i:nth-child(2) { left: 18%; background: var(--accent-sky, #8fd3ff); animation-delay: -1.6s; animation-duration: 3.9s; }
+.scene-confetti i:nth-child(3) { left: 29%; background: var(--accent-yellow, #ffe45c); animation-delay: -2.7s; }
+.scene-confetti i:nth-child(4) { left: 38%; background: var(--accent-purple, #9b8cff); animation-delay: -.9s; animation-duration: 3s; }
+.scene-confetti i:nth-child(5) { left: 47%; background: var(--accent-green, #7ee8b5); animation-delay: -2.1s; animation-duration: 4.2s; }
+.scene-confetti i:nth-child(6) { left: 58%; animation-delay: -3.1s; }
+.scene-confetti i:nth-child(7) { left: 67%; background: var(--accent-sky, #8fd3ff); animation-delay: -.5s; animation-duration: 3.7s; }
+.scene-confetti i:nth-child(8) { left: 76%; background: var(--accent-purple, #9b8cff); animation-delay: -1.3s; }
+.scene-confetti i:nth-child(9) { left: 85%; background: var(--accent-yellow, #ffe45c); animation-delay: -2.4s; animation-duration: 3.2s; }
+.scene-confetti i:nth-child(10) { left: 93%; background: var(--accent-green, #7ee8b5); animation-delay: -.1s; animation-duration: 4s; }
+
+/* ---- 3 · beyond: apps floating around the approving boss ---------------- */
+
+.scene-beyond { --cut: 2.8s; }
+
+.scene-w3 {
+  height: 70%;
+  aspect-ratio: 185 / 340;
+}
+
+.scene-apps {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene-apps li { animation: scene-bob 3.2s ease-in-out infinite; }
+.scene-apps li:nth-child(1) { top: 10%; left: 6%; }
+.scene-apps li:nth-child(2) { top: 18%; right: 6%; animation-delay: -.8s; }
+.scene-apps li:nth-child(3) { top: 46%; left: 4%; animation-delay: -1.6s; }
+.scene-apps li:nth-child(4) { top: 54%; right: 4%; animation-delay: -2.4s; }
+
+.scene-app-icon {
+  width: 13px;
+  height: 13px;
+  background: var(--accent-sky, #8fd3ff);
+  border: 1.5px solid var(--scene-ink);
+  border-radius: 4px;
+}
+
+.scene-apps li:nth-child(2) .scene-app-icon { background: var(--accent-green, #7ee8b5); }
+.scene-apps li:nth-child(3) .scene-app-icon { background: var(--accent-yellow, #ffe45c); }
+.scene-apps li:nth-child(4) .scene-app-icon { background: var(--oxide, #ff6b35); }
+
+/* ---- keyframes ---------------------------------------------------------- */
+
+@keyframes scene-spin { to { rotate: 360deg; } }
+
+@keyframes scene-pop {
+  from { scale: 1.5; }
+  to { scale: 1; }
+}
+
+@keyframes scene-think {
+  0%, 100% { translate: 0 0; opacity: .85; }
+  50% { translate: 0 -4px; opacity: 1; }
+}
+
+@keyframes scene-bob {
+  0%, 100% { translate: var(--bob-x, 0) 0; }
+  50% { translate: var(--bob-x, 0) -5px; }
+}
+
+.scene-launch-chip { --bob-x: -50%; }
+
+/* Thud in, hold, fade — then the next ban lands. */
+@keyframes scene-stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(1.8); }
+  12% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(.94); }
+  18% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+}
+
+@keyframes scene-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(112cqh) rotate(540deg); }
+}
+
+/* ==========================================================================
+   Overrides — below the base rules, since a media query adds no specificity
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .scene-chip,
+  .scene-stamp { font-size: var(--fs-note, 11.5px); }
+  .scene-chip { padding: 4px 9px; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before { animation: none !important; }
+  .scene-cut-b { opacity: 0; }
+}

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { getAboutCopy } from "@/content/about";
-import { site, siteUrl, localeUrl } from "@/content/site";
+import { site, siteUrl, localeUrl, type SiteRegion } from "@/content/site";
 import { HTML_LANG, LOCALES, type Locale } from "@/content/types";
 import { AboutChapter } from "@/features/about/AboutChapter";
 
@@ -26,9 +26,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ region: string; locale: string }>;
+}) {
+  const { region, locale } = await params;
   setRequestLocale(locale);
   const typed = locale as Locale;
-  return <AboutChapter locale={typed} copy={getAboutCopy(typed)} />;
+  return <AboutChapter locale={typed} region={region as SiteRegion} copy={getAboutCopy(typed)} />;
 }

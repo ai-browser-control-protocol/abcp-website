@@ -6,15 +6,26 @@
  */
 import Image from "next/image";
 import type { AboutCopy } from "@/content/about";
-import { companyFor, site } from "@/content/site";
+import { companyFor, site, type SiteRegion } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { AboutFolk } from "./AboutFolk";
 import { AboutStory } from "./AboutStory";
 import "./about.css";
 
-export function AboutChapter({ locale, copy }: { locale: Locale; copy: AboutCopy }) {
+export function AboutChapter({
+  locale,
+  region,
+  copy,
+}: {
+  locale: Locale;
+  region: SiteRegion;
+  copy: AboutCopy;
+}) {
   const { intro, story, contact } = copy;
   const company = companyFor(locale);
+  // The .cn site serves the mainland audience and shows the China mailbox;
+  // the global site shows the .ai one.
+  const email = region === "cn" ? site.chinaEmail : site.email;
   return (
     <article className={`chapter about-page locale-${locale}`}>
       <section className="about-section about-intro" aria-labelledby="about-intro-title">
@@ -52,18 +63,18 @@ export function AboutChapter({ locale, copy }: { locale: Locale; copy: AboutCopy
               <div>
                 <dt>{contact.emailLabel}</dt>
                 <dd>
-                  <a className="about-contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+                  <a className="about-contact-email" href={`mailto:${email}`}>{email}</a>
                 </dd>
+              </div>
+              <div>
+                <dt>{contact.companyLabel}</dt>
+                <dd>{company.name}</dd>
               </div>
               <div>
                 <dt>{contact.addressLabel}</dt>
                 <dd>
                   <address>{company.address}</address>
                 </dd>
-              </div>
-              <div>
-                <dt>{contact.companyLabel}</dt>
-                <dd>{company.name}</dd>
               </div>
             </dl>
             <figure className="about-wechat">

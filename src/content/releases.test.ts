@@ -149,7 +149,7 @@ describe("parseGithubReleases", () => {
 
 describe("China COS releases", () => {
   function loadChina(config: ChinaReleaseConfig = {}, signal = new AbortController().signal) {
-    return fetchChinaReleases({ primary: "cos", ...config }, signal);
+    return fetchChinaReleases(config, signal);
   }
   const base = "https://storage.webcrossai.cn/installers/";
   const macPath = "versions/v1.3.0-beta/mac/WebCross-arm64.dmg";

@@ -7,7 +7,7 @@ export type ChinaReleaseConfig = { cosUrl?: string; r2Url?: string; primary?: st
 
 const DEFAULT_CHINA_COS_URL = "https://storage.webcrossai.cn/installers/";
 const DEFAULT_CHINA_R2_URL = "https://dl-cn.webcross.ai/installers/";
-const DEFAULT_CHINA_PREFERRED: "cos" | "r2" = "r2";
+const DEFAULT_CHINA_PREFERRED: "cos" | "r2" = "cos";
 const CHINA_FEED_TIMEOUT_MS = 2000;
 const RELEASE_VERSION = /^\d+\.\d+\.\d+(?:-beta)?$/;
 const ASSET_NAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;

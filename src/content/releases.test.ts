@@ -6,6 +6,65 @@ import { formatAssetSize } from "./releases";
 import { fetchChinaReleases, type ChinaReleaseConfig } from "./china-releases";
 import { GET as getChinaMacArchive } from "../app/api/china-mac-archive/route";
 import { fetchGithubReleases, parseGithubReleases, type GithubRelease } from "./github-releases";
+import { fetchInvitationReleases } from "./invite-releases";
+
+describe("fetchInvitationReleases", () => {
+  const cosUrl = "https://cos.example/installers/";
+  const r2Url = "https://r2.example/installers/";
+  const version = "1.3.0-beta";
+  const windowsVersion = "1.2.0";
+  const prefix = `channels/invite/cn/versions/v${version}/`;
+  const windowsPrefix = `channels/invite/cn/versions/v${windowsVersion}/`;
+  const record = {
+    schemaVersion: 1, variant: "invite", region: "cn", version,
+    size: 100 * 1024 * 1024, sha512: "A".repeat(86) + "==",
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  function feed(version: string) {
+    return Promise.resolve(new Response(`version: ${version}\nfiles: []\n`));
+  }
+
+  it("matches each platform's ordinary version across beta and stable releases", async () => {
+    const fetch = vi.fn((url: URL) => {
+      if (url.href === `${cosUrl}latest-mac.yml`) return feed(version);
+      if (url.href === `${r2Url}latest.yml`) return feed(windowsVersion);
+      if (url.href === `${cosUrl}${prefix}mac/manifest.json`) {
+        return Promise.resolve(Response.json({ ...record, platform: "mac", name: "WebCross.dmg" }));
+      }
+      if (url.href === `${r2Url}${windowsPrefix}win/manifest.json`) {
+        return Promise.resolve(Response.json({ ...record, version: windowsVersion, platform: "win", name: "WebCross.exe" }));
+      }
+      return Promise.resolve(new Response(null, { status: 404 }));
+    });
+    vi.stubGlobal("fetch", fetch);
+    const result = await fetchInvitationReleases({ cosUrl, r2Url });
+    expect(result.macos).toEqual({ url: `${cosUrl}${prefix}mac/WebCross.dmg`, version: `v${version}`, size: "100 MB" });
+    expect(result.windows.url).toBe(`${r2Url}${windowsPrefix}win/WebCross.exe`);
+    expect(fetch.mock.calls.map(([url]) => url.href)).toContain(`${cosUrl}${windowsPrefix}win/manifest.json`);
+  });
+
+  it("keeps the selected version when looking for the matching installer on the backup", async () => {
+    const fetch = vi.fn((url: URL) => {
+      if (url.href === `${r2Url}latest-mac.yml` || url.href === `${r2Url}latest.yml`) return feed(version);
+      if (url.href === `${cosUrl}latest.yml`) return feed(windowsVersion);
+      if (url.href === `${r2Url}${prefix}mac/manifest.json`) {
+        return Promise.resolve(Response.json({ ...record, platform: "mac", name: "WebCross.dmg" }));
+      }
+      if (url.href === `${r2Url}${prefix}win/manifest.json`) {
+        return Promise.resolve(Response.json({ ...record, platform: "win", name: "../WebCross.exe" }));
+      }
+      return Promise.resolve(Response.json({ ...record, version: "1.2.0", platform: "win", name: "WebCross.exe" }));
+    });
+    vi.stubGlobal("fetch", fetch);
+    const result = await fetchInvitationReleases({ cosUrl, r2Url, primary: "r2" });
+    expect(result.macos.url).toBe(`${r2Url}${prefix}mac/WebCross.dmg`);
+    expect(result.windows.url).toBe("");
+    expect(fetch.mock.calls.map(([url]) => url.href)).not.toContain(`${cosUrl}latest.yml`);
+    expect(fetch.mock.calls.map(([url]) => url.href)).toContain(`${cosUrl}${prefix}win/manifest.json`);
+  });
+});
 
 const BETA_090: GithubRelease = {
   tag_name: "v0.9.0-beta",

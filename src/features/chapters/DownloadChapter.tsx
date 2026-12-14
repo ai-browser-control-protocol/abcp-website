@@ -4,9 +4,10 @@
  */
 import type { SiteRegion } from "@/content/site";
 import { getCases } from "@/content/use-cases";
+import type { DesktopReleases } from "@/content/releases";
 import type { Locale } from "@/content/types";
 import { getMessages, type Messages } from "@/i18n/messages";
-import { ChinaDownload } from "./ChinaDownload";
+import { ChinaDownload, ChinaDownloadBoard } from "./ChinaDownload";
 import { GlobalDownload } from "./GlobalDownload";
 import "@/components/ui/faq-section.css";
 import "@/features/use-cases/use-cases.css";
@@ -16,15 +17,18 @@ type DownloadChapterProps = {
   region: SiteRegion;
   locale: Locale;
   copy: Messages["download"];
+  releases?: DesktopReleases | null;
 };
 
-export function DownloadChapter({ region, locale, copy }: DownloadChapterProps) {
+export function DownloadChapter({ region, locale, copy, releases }: DownloadChapterProps) {
   const view = {
     locale,
     copy,
     cases: getCases(locale),
     caseCategories: getMessages(locale).caseLibrary.categories,
   };
+
+  if (releases !== undefined) return <ChinaDownloadBoard {...view} releases={releases} />;
 
   if (region === "cn") {
     return (

@@ -24,6 +24,17 @@ describe("regional page routing", () => {
     );
   });
 
+  it.each(["zh", "en", "ja", "ko"])("serves the %s invitation page on the China domain", (locale) => {
+    const host = "webcrossai.cn";
+    const response = middleware(new NextRequest(`https://${host}/${locale}/download/invite`, {
+      headers: { host, "accept-language": "zh" },
+    }));
+
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.headers.get("x-middleware-request-x-next-intl-locale")).toBe(locale);
+    expect(response.headers.get("x-middleware-rewrite")).toBe(`https://${host}/cn/${locale}/download/invite`);
+  });
+
   it("preserves the country redirect before selecting a static page", () => {
     const response = middleware(new NextRequest("https://webcross.ai/en/download", {
       headers: { host: "webcross.ai", "x-vercel-ip-country": "CN" },

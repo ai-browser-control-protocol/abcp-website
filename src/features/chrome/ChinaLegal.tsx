@@ -20,6 +20,16 @@ export function ChinaLegal({ chrome }: { chrome: ChromeCopy }) {
       >
         {site.icp}
       </a>
+      <a
+        className="footer-icp footer-police-filing"
+        href={site.policeFilingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- static badge asset, no optimization needed */}
+        <img src="/police-filing-badge.png" alt="" width={20} height={22} />
+        {site.policeFiling}
+      </a>
       <Link href="/privacy">{privacy}</Link>
       <Link href="/agreement">{agreement}</Link>
     </div>

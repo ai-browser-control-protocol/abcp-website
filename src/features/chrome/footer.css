@@ -118,6 +118,8 @@
 
 .footer-icp { font-family: var(--font-mono, monospace); letter-spacing: 0.01em; }
 
+.footer-police-filing img { margin-right: 6px; border-radius: 2px; }
+
 .footer-copyright {
   display: inline-flex;
   align-items: center;

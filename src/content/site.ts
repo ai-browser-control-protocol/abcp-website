@@ -36,6 +36,9 @@ export const site = {
   },
   icp: "粤ICP备2026196791号-1",
   icpUrl: "https://beian.miit.gov.cn/",
+  /** Public-security (police) network filing; links to the MPS query page for this filing code. */
+  policeFiling: "粤公网安备44030002021191号",
+  policeFilingUrl: "https://beian.mps.gov.cn/#/query/webSearch?code=44030002021191",
   /** Filed mainland-China domains (without www prefix); China-only compliance content renders only on these. */
   chinaHosts: ["webcrossai.cn"],
   chinaOriginHost: "cn-origin.webcross.ai",

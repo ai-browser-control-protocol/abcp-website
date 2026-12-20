@@ -1,12 +1,13 @@
 /** Loads a client release source for the lifetime of the download section. */
 import { useEffect, useState } from "react";
-import { EMPTY_DESKTOP_RELEASES, type DesktopReleases } from "@/content/releases";
 
-export function useDownloadReleases<Config>(
-  load: (config: Config, signal: AbortSignal) => Promise<DesktopReleases>,
+
+export function useDownloadReleases<Config, Releases>(
+  load: (config: Config, signal: AbortSignal) => Promise<Releases>,
   config: Config,
-): DesktopReleases | null {
-  const [releases, setReleases] = useState<DesktopReleases | null>(null);
+  fallback: Releases,
+): Releases | null {
+  const [releases, setReleases] = useState<Releases | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -16,12 +17,12 @@ export function useDownloadReleases<Config>(
       },
       (error: unknown) => {
         if (controller.signal.aborted) return;
-        console.error("Failed to load desktop releases", error);
-        setReleases(EMPTY_DESKTOP_RELEASES);
+        console.error("Failed to load releases", error);
+        setReleases(fallback);
       },
     );
     return () => controller.abort();
-  }, [config, load]);
+  }, [config, load, fallback]);
 
   return releases;
 }

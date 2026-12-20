@@ -1186,3 +1186,24 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.download-group-title {
+  margin: 18px 0 0;
+  color: var(--download-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.download-group-title + .download-modern-platform-list {
+  padding-top: 10px;
+}
+
+.download-backup {
+  color: var(--download-orange-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.download-modern-platform-download {
+  text-decoration: none;
+}

@@ -8,13 +8,13 @@
 }
 
 .solutions-page {
-  --sol-cyan: #edf6fa;
-  --sol-yellow: #f7f6d5;
-  --sol-ink: #132532;
-  --sol-body: #2f4352;
-  --sol-muted: #52626f;
-  --sol-line: rgba(19, 37, 50, 0.1);
-  --sol-line-strong: rgba(19, 37, 50, 0.18);
+  --sol-cyan: #fff5ee;
+  --sol-yellow: #ffeadb;
+  --sol-ink: #141518;
+  --sol-body: #4a4d54;
+  --sol-muted: #6c7078;
+  --sol-line: rgba(20, 21, 24, 0.1);
+  --sol-line-strong: rgba(20, 21, 24, 0.18);
   --sol-gutter: max(22px, calc((100% - 1160px) / 2));
   display: block;
   min-width: 0;
@@ -104,8 +104,8 @@
 .sol-hero-title {
   margin: 0;
   color: var(--sol-ink);
-  font: 780 clamp(34px, 3.6vw, 54px)/1.18 var(--font-display);
-  letter-spacing: -0.042em;
+  font: 700 clamp(34px, 3.6vw, 54px)/1.18 var(--font-display);
+  letter-spacing: var(--ls-display);
   white-space: pre-line;
   text-wrap: balance;
 }
@@ -130,9 +130,9 @@
 
 .sol-section#engine,
 .sol-section#evidence {
-  background: #faf9f5;
-  border-top: 1px solid rgba(19, 37, 50, 0.06);
-  border-bottom: 1px solid rgba(19, 37, 50, 0.06);
+  background: #faf8f5;
+  border-top: 1px solid rgba(20, 21, 24, 0.06);
+  border-bottom: 1px solid rgba(20, 21, 24, 0.06);
 }
 
 .sol-section-head {
@@ -141,28 +141,37 @@
   text-align: center;
 }
 
-/* Dual-voice italic serif section kicker with orange dot */
+/* Brand Orange eyebrow pill (matches Homepage) */
 .sol-kicker {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #101114;
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-size: clamp(22px, 2.3vw, 32px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  color: var(--oxide-text);
+  background: rgba(255, 93, 34, 0.08);
+  border: 1px solid rgba(255, 93, 34, 0.18);
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sol-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--oxide);
 }
 
 .sol-kicker::after {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-left: 7px;
-  vertical-align: 0.12em;
-  background: var(--oxide);
-  border-radius: 50%;
-  content: "";
+  display: none;
 }
 
 .sol-kicker:empty {
@@ -171,8 +180,8 @@
 
 .sol-heading {
   margin: 0;
-  font: 780 clamp(28px, 3.1vw, 42px)/1.18 var(--font-display);
-  letter-spacing: -0.038em;
+  font: 700 clamp(28px, 3.1vw, 42px)/1.22 var(--font-display);
+  letter-spacing: var(--ls-display);
   color: var(--sol-ink);
   text-wrap: balance;
 }

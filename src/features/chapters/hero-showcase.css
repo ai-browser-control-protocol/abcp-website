@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero Showcase — Signature Blue Silk Swell + Classic Yellow Highlight + 4 Cards
+   Hero Showcase — Warm White + Brand Orange Atmosphere + 4 Live Cards
    ========================================================================== */
 
 .hero-v3 {
@@ -49,13 +49,13 @@
   align-items: center;
   gap: 9px;
   padding: 7px 17px;
-  color: #20313c;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(23, 40, 51, 0.13);
+  color: #141518;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 93, 34, 0.2);
   border-radius: 999px;
-  box-shadow: 0 8px 22px -12px rgba(23, 40, 51, 0.24);
-  font-size: clamp(14px, 1.05vw, 16px);
-  font-weight: 600;
+  box-shadow: 0 8px 22px -12px rgba(255, 93, 34, 0.24);
+  font-size: clamp(13.5px, 1vw, 15px);
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -73,7 +73,7 @@
   50% { transform: scale(0.8); opacity: 0.6; }
 }
 
-/* Giant Sculpted Editorial Italic Serif Wordmark (Dreamina-class scale & taste) */
+/* Giant Sculpted Editorial Italic Serif Wordmark (single reserved serif mark) */
 .hero-v3-brand-giant {
   margin-top: clamp(12px, 1.8vh, 22px);
   padding: 0 0.08em;
@@ -100,11 +100,11 @@
   gap: 0.08em;
   margin-top: clamp(16px, 2.2vh, 26px);
   max-width: 1060px;
-  color: #132532;
+  color: #141518;
   font-size: clamp(23px, 2.65vw, 39px);
-  font-weight: 780;
+  font-weight: 700;
   line-height: 1.36;
-  letter-spacing: -0.032em;
+  letter-spacing: var(--ls-display);
   text-wrap: balance;
 }
 
@@ -118,22 +118,15 @@
   align-items: baseline;
 }
 
-/* Classic signature yellow highlight restored */
+/* Signature warm apricot-orange highlight with orange underline */
 .hero-v3-highlight {
   display: inline-block;
   padding: 0.03em 0.2em 0.06em;
-  color: #13232e;
-  background: var(--accent-yellow);
+  color: var(--highlight-ink);
+  background: var(--highlight-bg);
   border-radius: 0.22em;
   line-height: 1.15;
-  box-shadow: 0 10px 26px -16px rgba(180, 140, 10, 0.62);
-}
-
-.locale-en .hero-v3-highlight {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  box-shadow: inset 0 -2px 0 var(--highlight-underline), 0 8px 20px -14px rgba(255, 93, 34, 0.42);
 }
 
 .hero-v3-caret {
@@ -196,12 +189,12 @@
   border-radius: 999px;
   background: conic-gradient(
     from var(--cta-angle),
-    #ff6b35 0deg,
-    #ffe45c 70deg,
+    #ff5722 0deg,
+    #ff9e5e 70deg,
     #ffffff 125deg,
-    #ff8b4a 190deg,
-    #2ae8ff 260deg,
-    #ff6b35 360deg
+    #ff7a3d 190deg,
+    #ffb884 260deg,
+    #ff5722 360deg
   );
   opacity: 0;
   transition: opacity 280ms ease;
@@ -275,7 +268,7 @@
 
 .hero-cta-sparks i:nth-child(1) { top: 26%; left: 16%; }
 .hero-cta-sparks i:nth-child(2) { top: 14%; right: 22%; background: #ffffff; }
-.hero-cta-sparks i:nth-child(3) { bottom: 16%; left: 32%; background: #7bf4ff; box-shadow: 0 0 8px #2ae8ff; }
+.hero-cta-sparks i:nth-child(3) { bottom: 16%; left: 32%; background: #ffb380; box-shadow: 0 0 8px #ff6b35; }
 .hero-cta-sparks i:nth-child(4) { bottom: 20%; right: 14%; }
 
 .hero-cta-content {
@@ -365,9 +358,11 @@
   min-height: 56px;
   padding: 0 28px;
   font-size: 16px;
+  font-weight: 500;
+  color: #141518;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(23, 40, 51, 0.16);
+  border-color: rgba(20, 21, 24, 0.14);
 }
 
 /* ==========================================================================
@@ -432,19 +427,19 @@
 .hero-fan-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  color: #3c3631;
-  background: #f5f3ee;
+  padding: 3px 10px;
+  color: var(--oxide-text);
+  background: #fff3eb;
   border-radius: 999px;
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-size: 12px;
-  font-weight: 700;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .hero-fan-card.is-seedance .hero-fan-badge {
-  color: #8eeeff;
-  background: rgba(42, 232, 255, 0.12);
+  color: #ffa278;
+  background: rgba(255, 107, 53, 0.18);
 }
 
 .hero-fan-cta {
@@ -453,7 +448,7 @@
   gap: 3px;
   color: var(--oxide-text);
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 500;
   opacity: 0;
   transform: translateY(3px);
   transition: opacity 200ms ease, transform 200ms ease;
@@ -800,7 +795,7 @@
 
 .hero-fan-card-foot strong {
   display: block;
-  color: #121211;
+  color: #141518;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.02em;

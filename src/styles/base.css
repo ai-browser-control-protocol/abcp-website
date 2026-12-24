@@ -22,6 +22,10 @@ body {
 /* `--font-ui` already puts the Chinese faces ahead of the generic, so zh needs
    no override. Japanese and Korean do: their kanji/hanja must come from their
    own faces, never from the Chinese ones. */
+html:lang(en) {
+  --ls-display: -0.032em;
+}
+
 html:lang(ja) {
   font-family: var(--font-latin), "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
 }

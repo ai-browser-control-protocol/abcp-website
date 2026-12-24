@@ -8,8 +8,8 @@
 }
 
 .use-cases-page {
-  --case-ink: #132532;
-  --case-muted: #4a5b68;
+  --case-ink: #141518;
+  --case-muted: #4a4d54;
   overflow-x: clip;
   background: #ffffff;
   color: var(--case-ink);
@@ -87,8 +87,8 @@
 .cases-hero-copy h1 {
   margin: 0;
   color: var(--case-ink);
-  font: 780 clamp(36px, 4.2vw, 60px)/1.14 var(--font-display);
-  letter-spacing: -0.045em;
+  font: 700 clamp(36px, 4.2vw, 60px)/1.14 var(--font-display);
+  letter-spacing: var(--ls-display);
   text-wrap: balance;
 }
 

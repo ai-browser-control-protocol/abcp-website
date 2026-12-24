@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Section 03 — the Chromium fork and the direct engine path.
+ * Section 03 — custom Chromium engine and native execution path.
  *
  * Two lanes make the architectural difference visible in motion: WebCross
- * binds Agent straight to Kernel, so a single glowing pulse drops down the
- * wire and lands almost immediately; a vanilla browser has to cross a JS
- * adapter and a CDP/RPC boundary, so the same pulse is handed off wire by
- * wire and each serialization bead visibly holds it back. Under the lanes the
- * execution-time chart fills on first view (1.0× vs 3.2×).
+ * runs actions natively inside its custom Chromium engine, so a single glowing
+ * pulse drops down the wire and lands quickly; a standard browser with an
+ * external plugin or automation tool has to cross extra translation layers and
+ * round trips, so each handoff visibly holds it back. Under the lanes the
+ * relative execution-time illustration fills on first view.
  *
  * All animation is CSS. The component only flips `data-motion` on the section
  * via IntersectionObserver — it never sets React state from an effect, so the
@@ -47,7 +47,7 @@ export function EngineSection({ copy }: { copy: SolutionsCopy["engine"] }) {
                 <span className="eng-lane-sub">{copy.direct.sub}</span>
               </header>
               <div className="eng-flow eng-flow--direct">
-                <span className="eng-node">{copy.direct.agent}</span>
+                <span className="eng-node eng-node--root">{copy.direct.agent}</span>
                 <span className="eng-bridge">
                   <span className="eng-hop">
                     {copy.direct.hop}
@@ -63,6 +63,7 @@ export function EngineSection({ copy }: { copy: SolutionsCopy["engine"] }) {
                 <span className="eng-note-dot eng-note-dot--mint" aria-hidden="true" />
                 {copy.direct.note}
               </p>
+              <span className="eng-lane-sweep" aria-hidden="true" />
             </article>
 
             <article className="eng-lane eng-lane--shim">
@@ -71,17 +72,17 @@ export function EngineSection({ copy }: { copy: SolutionsCopy["engine"] }) {
                 <span className="eng-lane-sub">{copy.shim.sub}</span>
               </header>
               <div className="eng-flow">
-                <span className="eng-node">{copy.shim.agent}</span>
+                <span className="eng-node eng-node--root">{copy.shim.agent}</span>
                 <span className="eng-wire" aria-hidden="true">
                   <span className="eng-pulse eng-pulse--1" />
                   <span className="eng-bead eng-bead--1" />
                 </span>
-                <span className="eng-node">{copy.shim.adapter}</span>
+                <span className="eng-node eng-node--step">{copy.shim.adapter}</span>
                 <span className="eng-wire" aria-hidden="true">
                   <span className="eng-pulse eng-pulse--2" />
                   <span className="eng-bead eng-bead--2" />
                 </span>
-                <span className="eng-node">{copy.shim.protocol}</span>
+                <span className="eng-node eng-node--step">{copy.shim.protocol}</span>
                 <span className="eng-wire" aria-hidden="true">
                   <span className="eng-pulse eng-pulse--3" />
                   <span className="eng-bead eng-bead--3" />
@@ -103,14 +104,14 @@ export function EngineSection({ copy }: { copy: SolutionsCopy["engine"] }) {
                 <span className="eng-bar-track" aria-hidden="true">
                   <span className="eng-bar-fill" />
                 </span>
-                <span className="eng-bar-value">1.0×</span>
+                <span className="eng-bar-value">{copy.speedValues.webcross}</span>
               </div>
               <div className="eng-bar-row eng-bar-row--legacy">
                 <span className="eng-bar-name">{copy.speedRows.legacy}</span>
                 <span className="eng-bar-track" aria-hidden="true">
                   <span className="eng-bar-fill" />
                 </span>
-                <span className="eng-bar-value">3.2×</span>
+                <span className="eng-bar-value">{copy.speedValues.legacy}</span>
               </div>
             </div>
             <p className="sol-fineprint">{copy.speedNote}</p>

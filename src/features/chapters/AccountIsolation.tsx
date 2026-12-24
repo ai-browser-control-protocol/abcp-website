@@ -239,7 +239,7 @@ export function AccountIsolation({ copy }: { copy: HomeCopy }) {
 
                     <div className="ai-pod-meta">
                       <span>{profile.regionIp}</span>
-                      <span>{profile.fingerprint}</span>
+                      <span>{profile.environment}</span>
                     </div>
 
                     <p className="ai-pod-task">{profile.task}</p>

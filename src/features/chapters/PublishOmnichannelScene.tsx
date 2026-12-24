@@ -160,28 +160,28 @@ const PUBLISH_PROFILE: Record<Locale, WorkflowProfileMeta> = {
     store: "五端社媒矩阵",
     account: "@harbor.studio",
     regionIp: "5 独立 IP 环境",
-    fingerprint: "5 Profiles",
+    environment: "5 Profiles",
     badge: "独立环境",
   },
   en: {
     store: "5-Channel Matrix",
     account: "@harbor.studio",
     regionIp: "5 Isolated IPs",
-    fingerprint: "5 Profiles",
+    environment: "5 Profiles",
     badge: "Isolated",
   },
   ja: {
     store: "5媒体アカウント群",
     account: "@harbor.studio",
     regionIp: "5 独立 IP 環境",
-    fingerprint: "5 Profiles",
+    environment: "5 Profiles",
     badge: "独立環境",
   },
   ko: {
     store: "5채널 소셜 매트릭스",
     account: "@harbor.studio",
     regionIp: "5개 독립 IP",
-    fingerprint: "5 Profiles",
+    environment: "5 Profiles",
     badge: "독립 환경",
   },
 };
@@ -406,7 +406,7 @@ function RealMultiTabSocialBrowser({
             <span>{profile.regionIp}</span>
           </>
         )}
-        <small>{profile.fingerprint}</small>
+        <small>{profile.environment}</small>
       </div>
 
       {/* Native Single-Platform Post Composer for the Currently Active Tab */}

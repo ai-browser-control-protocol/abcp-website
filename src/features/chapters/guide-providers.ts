@@ -1,3 +1,5 @@
+import type { SiteRegion } from "@/content/site";
+
 // Display names used in the guide's configuration demo.
 const gpt = "GPT-6.2 Sol";
 const claude = "Claude Opus 5.5";
@@ -6,6 +8,11 @@ const kimi = "Kimi K3.1-pro";
 const qwen = "Qwen4-Max";
 const gemini = "gemini-4-carbon";
 const glm = "GLM-5.3";
+const minimax = "MiniMax-M4";
+
+// China region example catalog shows only GLM, DeepSeek, MiniMax, and Kimi.
+const CN_EXAMPLE_MODELS = [glm, deepseek, minimax, kimi] as const;
+const CN_ALLOWED_SET = new Set<string>(CN_EXAMPLE_MODELS);
 
 // Desktop provider presets and the model families illustrated for each.
 export const guideProviders: Record<string, readonly string[]> = {
@@ -26,8 +33,8 @@ export const guideProviders: Record<string, readonly string[]> = {
   "huggingface": [deepseek, glm],
   "kimi-coding": [kimi],
   "meta": [],
-  "minimax-cn": [],
-  "minimax": [],
+  "minimax-cn": [minimax],
+  "minimax": [minimax],
   "mistral": [glm],
   "moonshotai-cn": [kimi],
   "moonshotai": [kimi],
@@ -51,3 +58,19 @@ export const guideProviders: Record<string, readonly string[]> = {
   "zai-coding-cn": [glm],
   "zai": [glm],
 };
+
+/**
+ * Returns the provider-to-example-model map for the active site region.
+ * In China (`cn`), only GLM, DeepSeek, MiniMax, and Kimi are illustrated.
+ */
+export function getGuideProviders(region: SiteRegion): Record<string, readonly string[]> {
+  if (region !== "cn") return guideProviders;
+  return Object.fromEntries(
+    Object.entries(guideProviders).map(([provider, models]) => [
+      provider,
+      provider === "openrouter"
+        ? CN_EXAMPLE_MODELS
+        : models.filter((model) => CN_ALLOWED_SET.has(model)),
+    ]),
+  );
+}

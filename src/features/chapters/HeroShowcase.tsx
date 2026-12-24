@@ -350,7 +350,7 @@ export function FloatingCommandPill({ copy, locale = "zh" }: { copy: HomeCopy; l
 
       const sRect = seedanceEl.getBoundingClientRect();
       const darkBands = Array.from(
-        document.querySelectorAll<HTMLElement>(".cinema-dark-stage, .is-dark-ecosystem"),
+        document.querySelectorAll<HTMLElement>(".cinema-dark-stage, .is-dark-ecosystem, .site-footer"),
       );
       const navInDark = darkBands.some((band) => {
         const r = band.getBoundingClientRect();

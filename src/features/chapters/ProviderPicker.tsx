@@ -1,12 +1,13 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { guideProviders } from "./guide-providers";
 
-const providers = Object.keys(guideProviders);
+const defaultProviders = Object.keys(guideProviders);
 
-export function ProviderPicker({ value, onChange, label }: {
+export function ProviderPicker({ value, onChange, label, providers = defaultProviders }: {
   value: string;
   onChange: (provider: string) => void;
   label: string;
+  providers?: readonly string[];
 }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);

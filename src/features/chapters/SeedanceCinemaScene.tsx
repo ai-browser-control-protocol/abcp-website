@@ -340,7 +340,7 @@ function SeedanceDualTabBrowser({
             <span>{scenario.profile.regionIp}</span>
           </>
         )}
-        <small>{scenario.profile.fingerprint}</small>
+        <small>{scenario.profile.environment}</small>
       </div>
 
       {/* Tab 1: High-Fidelity Dark Dreamina AI / Seedance2.5 Studio */}

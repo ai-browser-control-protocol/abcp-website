@@ -141,7 +141,7 @@ function Environments({ copy }: { copy: HomeCopy }) {
               <div><dt>{labels.login}</dt><dd key={account.account}>{account.account}</dd></div>
               <div><dt>{labels.session}</dt><dd key={account.session}>{account.session}</dd></div>
               <div><dt>{labels.network}</dt><dd key={account.name}>{account.ip}<small>{account.region}</small></dd></div>
-              <div><dt>{labels.fingerprint}</dt><dd key={account.fingerprint}>{account.fingerprint}</dd></div>
+              <div><dt>{labels.environment}</dt><dd key={account.environment}>{account.environment}</dd></div>
             </dl>
           </article>
 
@@ -310,7 +310,7 @@ const featureIcons: Record<ComparisonFeature, { path: string; color: string }> =
   tokens: { color: "#ba6b09", path: "M4 7a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v5c0 4 16 4 16 0V7M4 12v5c0 4 16 4 16 0v-5" },
   agents: { color: "#7943cc", path: "M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4" },
   accounts: { color: "#1674b9", path: "M4 20v-2a5 5 0 0 1 10 0v2m2-7a5 5 0 0 1 5 5v2M5.5 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0Zm10-3a3.5 3.5 0 0 1 0 7" },
-  fingerprint: { color: "#c03d89", path: "M4 12a8 8 0 0 1 16 0M6 17c1-2 1-3 1-5a5 5 0 0 1 10 0c0 4-1 7-2 9M9 20c2-3 3-6 3-8m8 3-1 4" },
+  environment: { color: "#c03d89", path: "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" },
   parallel: { color: "#3869c7", path: "M4 12h4c4 0 3-6 7-6h5m-3-3 3 3-3 3M8 12c4 0 3 6 7 6h5m-3-3 3 3-3 3" },
   foreground: { color: "#008378", path: "M3 4h18v13H3zM8 21h8m-4-4v4M4 8h16" },
   code: { color: "#9347b9", path: "m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18" },

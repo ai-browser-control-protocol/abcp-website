@@ -1,0 +1,104 @@
+/* Interactive region preview in the opening. */
+.env-preview {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.env-window {
+  overflow: hidden;
+  color: var(--sol-ink);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  box-shadow: 0 28px 64px -30px rgba(19, 37, 50, 0.3), 0 4px 14px -4px rgba(19, 37, 50, 0.08);
+}
+.env-browser-chrome { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 18px; background: #f6f9fb; border-bottom: 1px solid rgba(19, 37, 50, 0.07); }
+.env-browser-chrome img { width: 29px; height: auto; }
+.env-url { font: 12px var(--font-mono); color: #465a68; }
+.env-cc { min-width: 28px; color: #3d637a; text-align: right; font: 650 11px var(--font-mono); }
+.env-browser-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.env-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 220px;
+  padding: clamp(16px, 2vw, 26px);
+  color: #132532;
+  background:
+    radial-gradient(ellipse at 6% 8%, #e4f4ff, transparent 62%),
+    linear-gradient(145deg, #edf6fc, #d8ecf6 58%, #c2e2ef);
+}
+.env-globe { position: absolute; z-index: -1; right: -23%; top: -24%; width: 98%; min-width: 195px; height: auto; color: #4b87a6; opacity: 0.48; transform: rotate(-22deg); }
+.env-preview .env-globe { stroke-width: .8; }
+.env-geo-title { font-size: 13px; font-weight: 620; line-height: 1.4; color: #2a4d63; }
+.env-greeting { margin: 0; font: 700 clamp(25px, 2.35vw, 36px)/1.12 var(--font-display); letter-spacing: -.04em; color: #132532; }
+.env-sees-list { display: grid; align-content: center; gap: 12px; min-width: 0; margin: 0; padding: 18px clamp(16px, 1.9vw, 25px); }
+.env-sees-list div { display: grid; gap: 2px; }
+.env-sees-list dt { color: #566775; font-size: 11px; line-height: 1.3; }
+.env-sees-list dd { margin: 0; color: #1c3140; font: 600 12px/1.45 var(--font-mono); overflow-wrap: anywhere; }
+.env-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 10px 12px; background: #f6f9fb; border-top: 1px solid rgba(19, 37, 50, 0.06); }
+.env-country { flex: 1 0 auto; min-height: 36px; padding: 5px 12px; border: 0; border-radius: 999px; color: #435664; background: transparent; font: 600 13px/1.4 var(--font-ui); cursor: pointer; }
+.env-country[aria-pressed="true"] { color: var(--apricot-ink); background: var(--apricot); }
+.env-country:hover, .env-country:focus-visible { color: var(--apricot-ink); }
+.env-country:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.env-swap { animation: envSwap 240ms var(--ease-expo) both; }
+@keyframes envSwap { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.env-section { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(26px, 5vw, 76px); }
+.env-section .sol-section-head { margin: 0; text-align: left; }
+.env-section .env-bullets { margin: 22px 0 0; }
+.env-bullets li { display: flex; align-items: baseline; gap: 9px; font-size: 14px; line-height: 1.6; color: var(--sol-body); }
+.env-bullets li::before { content: "✓"; color: var(--oxide-text); font-weight: 700; }
+.env-section .env-chart { margin: 0; padding: clamp(18px, 2.5vw, 32px); }
+.env-chart-title { margin: 0 0 24px; color: var(--sol-ink); font-size: var(--fs-h3); }
+.env-plot, .env-axis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(12px, 2.2vw, 32px); text-align: center; }
+.env-plot { height: clamp(170px, 17vw, 224px); border-bottom: 1px solid var(--sol-line); background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #eff3f1 calc(25% - 1px) 25%); }
+.env-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.env-bar-value { margin-bottom: 5px; font: 700 clamp(23px, 2.4vw, 33px)/1.1 var(--font-display); letter-spacing: -.04em; color: #51665b; }
+.env-bar-value i { margin-left: 1px; font-size: .55em; font-style: normal; }
+.env-bar { width: min(76%, 98px); height: var(--env-height); border-radius: 8px 8px 0 0; background: #ded9ad; }
+.env-bar-col[data-tone="adapter"] .env-bar { background: #89bdb9; }
+.env-bar-col[data-tone="brand"] .env-bar { background: linear-gradient(#ff9362, var(--oxide)); }
+.env-bar-col[data-tone="brand"] .env-bar-value { color: var(--oxide-text); }
+.env-axis { margin-top: 9px; }
+.env-axis span { color: #45564c; font-size: 12px; line-height: 1.45; }
+.env-chart-note { margin: 14px 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .env-bar-col { --env-delay: calc(var(--env-index) * 320ms); }
+  .env-chart[data-motion="armed"] .env-bar { height: 0; }
+  .env-chart[data-motion="armed"] .env-bar-value { opacity: 0; }
+  .env-chart[data-motion="live"] .env-bar {
+    animation: envBarRise 520ms cubic-bezier(.22, .8, .25, 1) var(--env-delay) backwards;
+  }
+  .env-chart[data-motion="live"] .env-bar-value {
+    animation: envValueReveal 280ms ease-out calc(var(--env-delay) + 100ms) backwards;
+  }
+  @keyframes envBarRise {
+    from { height: 0; }
+    to { height: var(--env-height); }
+  }
+  @keyframes envValueReveal {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .env-swap { animation: none; } }
+@media (max-width: 880px) {
+  .env-preview { max-width: 630px; margin: 0 auto; }
+  .env-section { grid-template-columns: minmax(0, 1fr); }
+  .env-section .env-chart { margin: 0 auto; width: 100%; max-width: 670px; }
+}
+@media (max-width: 560px) {
+  .env-browser-chrome { padding: 9px 12px; }
+  .env-page { min-height: 195px; padding: 14px 10px; }
+  .env-greeting { font-size: clamp(18px, 5.4vw, 29px); }
+  .env-sees-list { padding: 12px; gap: 9px; }
+  .env-sees-list dd { font-size: 11px; }
+  .env-picker { gap: 2px; padding: 6px; }
+  .env-country { padding-inline: 6px; }
+}

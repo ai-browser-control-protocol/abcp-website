@@ -1814,102 +1814,119 @@
 .gs3-ai-nav {
   display: flex;
   flex-direction: column;
+  gap: 1.5px;
+}
+
+.gs3-ai-nav.has-divider {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #f0ece4;
 }
 
 .gs3-ai-nav-item {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 4px;
   height: 19px;
-  padding: 0 6px 0 8px;
+  padding: 0 5px;
   overflow: hidden;
   border-radius: 4px;
-  color: #3c3a35;
+  color: #4f4b44;
   font-size: 7.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.gs3-ai-nav-item .gs3-icon {
+  width: 8.5px;
+  height: 8.5px;
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
 .gs3-ai-nav-item.is-active {
-  color: #d95f1f;
+  color: #c2410c;
+  background: #fff1e8;
   font-weight: 700;
 }
 
-/* The orange rail on the active item, as in the client screenshot. */
-.gs3-ai-nav-item.is-active::before {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: -6px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--gs3-oxide);
-  content: "";
+.gs3-ai-nav-item.is-active .gs3-icon {
+  opacity: 1;
 }
 
 .gs3-ai-access {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 3px;
   margin-top: auto;
-  padding-top: 7px;
-  border-top: 1px solid #f3efe8;
+  padding: 5px;
+  background: #fafaf8;
+  border: 1px solid #ece8e1;
+  border-radius: 6px;
 }
 
 .gs3-ai-access-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px 2px;
-  color: #6c665c;
-  font-size: 6.5px;
+  gap: 3px;
+  color: #3c3a35;
+  font-size: 6px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.gs3-ai-access-head b {
-  color: #d95f1f;
-  font-size: 6px;
+.gs3-ai-access-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  color: #167c55;
+  font-size: 5.5px;
   font-weight: 600;
 }
 
-.gs3-ai-access-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 4px;
-  overflow: hidden;
-  color: #8f887c;
-  font-size: 6px;
-  white-space: nowrap;
-}
-
-.gs3-ai-access-row i {
-  width: 4px;
-  height: 4px;
+.gs3-ai-access-ready i,
+.gs3-ai-chip i {
+  width: 3.5px;
+  height: 3.5px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #c9c3b9;
+  background: #10b981;
 }
 
-.gs3-ai-access-row b {
-  margin-left: auto;
-  color: #8f887c;
+.gs3-ai-protocol-strip {
+  display: flex;
+  gap: 3px;
+}
+
+.gs3-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 1.5px 4px;
+  color: #167c55;
+  background: #eaf7f1;
+  border: 1px solid #bfe6d5;
+  border-radius: 999px;
   font-size: 5.5px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
-.gs3-ai-access-row.is-on {
-  color: #1f8a5b;
-}
-
-.gs3-ai-access-row.is-on i {
-  background: #1f9d68;
-}
-
-.gs3-ai-access-row.is-on b {
-  color: #1f8a5b;
-  font-weight: 600;
+.gs3-ai-invite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 4px;
+  color: #c2410c;
+  background: #fff1e8;
+  border: 1px solid #ffd5be;
+  border-radius: 4px;
+  font-size: 5.8px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .gs3-ai-main {

@@ -13,7 +13,7 @@ export function ChapterView({ model, region }: { model: ChapterViewModel; region
     model.id === "product" ? (
       <ProductChapter locale={model.locale} />
     ) : model.id === "guide" && model.guide ? (
-      <GuideChapter locale={model.locale} copy={model.guide} />
+      <GuideChapter region={region} locale={model.locale} copy={model.guide} />
     ) : model.id === "download" && model.download ? (
       <DownloadChapter region={region} locale={model.locale} copy={model.download} />
     ) : null;

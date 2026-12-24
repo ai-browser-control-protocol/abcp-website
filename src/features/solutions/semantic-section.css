@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Section 04 — AXTree compression.
+   Section 04 — Page engine compression.
 
    One calm panel for one claim: a wide full-page DOM block settles into a
-   small AXTree block, the 85% ratio counts up between them, the kept/dropped
+   small page view block, the 85% ratio counts up between them, the kept/dropped
    key sits directly under the diagram, and the two measurements close the
    panel. The palette is the homepage's warm glass family: cream panels, an
    orange hairline accent, and green only where the tree "keeps" something.
@@ -61,7 +61,7 @@
   text-wrap: balance;
 }
 
-/* ===== Stage: DOM block → ratio → AXTree block ===== */
+/* ===== Stage: DOM block → ratio → page view block ===== */
 .sem-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(148px, 0.34fr) minmax(0, 0.95fr);
@@ -120,7 +120,7 @@
 }
 
 /* The "nodes" of the full DOM: many quiet bars, a few tinted as the nodes the
-   AXTree keeps. */
+   page view keeps. */
 .sem-dom-lines {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -257,7 +257,7 @@
   content: counter(sem-ratio);
 }
 
-/* The AXTree: a handful of structured rows on a rail. */
+/* The page view: a handful of structured rows on a rail. */
 .sem-tree-vis {
   position: relative;
   display: grid;
@@ -688,7 +688,7 @@
 }
 
 /* Below 860 the three blocks stack: DOM on top, then the ratio as a horizontal
-   junction, then the AXTree. */
+   junction, then the page view. */
 @media (max-width: 860px) {
   .sem-stage {
     grid-template-columns: minmax(0, 1fr);

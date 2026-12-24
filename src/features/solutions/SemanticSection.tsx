@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Section 04 — AXTree compression.
+ * Section 04 — Page engine compression.
  *
  * One claim, one panel: a full-page DOM is hundreds of thousands of characters,
- * while the AXTree WebCross hands to the model keeps only structure, state and
+ * while the page view WebCross hands to the model keeps only structure, state and
  * actionable targets — 85% of the page's information is dropped, and what
  * survives (about 15%) is still enough to act on.
  *
- * The panel draws that as a wide "full DOM" block settling into a small AXTree
+ * The panel draws that as a wide "full DOM" block settling into a small page view
  * block, with the 85% ratio counting up in between, the two measurements and
  * the kept/dropped legend underneath. Motion is CSS only: the effect just flips
  * `data-motion` via IntersectionObserver (no state), and reduced motion / no JS
@@ -66,7 +66,7 @@ function splitRatio(value: string): { prefix: string; digits: string; suffix: st
 }
 
 /** A small, stable set of "DOM node" bars; every few are tinted as the nodes
- *  the AXTree keeps. Purely decorative. */
+ *  the page view keeps. Purely decorative. */
 const DOM_LINES = Array.from({ length: 24 }, (_, index) => ({
   width: 24 + ((index * 29) % 62),
   kept: index % 5 === 2,

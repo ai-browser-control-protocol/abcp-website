@@ -7,13 +7,13 @@ export interface ComparisonCell {
   mark?: "check" | "dash";
 }
 
-export type ComparisonFeature = "tokens" | "agents" | "accounts" | "fingerprint" | "parallel" | "foreground" | "code" | "local" | "setup";
+export type ComparisonFeature = "tokens" | "agents" | "accounts" | "environment" | "parallel" | "foreground" | "code" | "local" | "setup";
 
 export interface WorkflowProfileMeta {
   store: string;
   account: string;
   regionIp: string;
-  fingerprint: string;
+  environment: string;
   badge: string;
 }
 
@@ -329,7 +329,7 @@ export interface AccountIsolationStageCopy {
     name: string;
     account: string;
     regionIp: string;
-    fingerprint: string;
+    environment: string;
     task: string;
     result: string;
   }[];
@@ -435,8 +435,8 @@ export interface HomeCopy {
     agents: string[];
     accountsTitle: string;
     accountsText: string;
-    accountLabels: { login: string; session: string; network: string; fingerprint: string };
-    accounts: { name: string; account: string; session: string; region: string; ip: string; fingerprint: string }[];
+    accountLabels: { login: string; session: string; network: string; environment: string };
+    accounts: { name: string; account: string; session: string; region: string; ip: string; environment: string }[];
     localTitle: string;
     localNotice: string;
     localLines: string[];
@@ -628,7 +628,7 @@ const zh: HomeCopy = {
               store: "店铺 A · 美国站",
               account: "ops•••@harbor.com",
               regionIp: "US · 34.212.•••.128",
-              fingerprint: "Chrome 143 · macOS 15",
+              environment: "Chrome 143 · macOS 15",
               badge: "已隔离",
             },
             url: "sellercentral.amazon.com/catalog/add-product",
@@ -695,7 +695,7 @@ const zh: HomeCopy = {
               store: "店铺 B · 英国站",
               account: "uk•••@harbor.com",
               regionIp: "UK · 51.140.•••.42",
-              fingerprint: "Chrome 143 · Windows 11",
+              environment: "Chrome 143 · Windows 11",
               badge: "独立环境",
             },
             url: "sellercentral.amazon.co.uk/catalog/batch-upload",
@@ -708,7 +708,7 @@ const zh: HomeCopy = {
             complete: "3 款商品已全部提交 · 报告已导出",
             logLines: [
               "$ webcross run store-listing.js --profile=store-b-uk",
-              "› 环境：店铺 B · 英国住宅 IP 51.140.•••.42 · 会话免重登",
+              "› 环境：店铺 B · 英国区域网络 51.140.•••.42 · 会话免重登",
               "› 输入：next-batch-uk.csv (3 个待上架 SKU)",
             ],
             steps: [
@@ -775,7 +775,7 @@ const zh: HomeCopy = {
             store: "品牌官号 · @harbor.studio",
             account: "social•••@harbor.com",
             regionIp: "US · 34.212.•••.128",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "独立环境",
           },
           capture: {
@@ -935,7 +935,7 @@ const zh: HomeCopy = {
             store: "创意工作台 · Seedance2.5",
             account: "studio•••@harbor.com",
             regionIp: "CN · 独立创意会话",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "已登录",
           },
           generate: {
@@ -1158,7 +1158,7 @@ const zh: HomeCopy = {
             plan: [
               { title: "读取已验收视觉素材", note: "自动接收图片/短视频并按平台规格裁剪" },
               { title: "AI 分平台撰写标题正文", note: "按 FB / X / IG / Threads / Pin 语境独立成文" },
-              { title: "绑定 5 套独立账号环境", note: "各自沿用隔离登录态与住宅 IP，防关联" },
+              { title: "绑定 5 套独立账号环境", note: "各自沿用隔离登录态与区域网络，互不串号" },
               { title: "导出可复用分发 Skill", note: "下一次换新品图，一键五端自动上线" },
             ],
             businessAdvice: "一套已验收素材经过 AI 分语境改写，避免 5 个平台发一模一样的硬广文案被限流。",
@@ -1247,7 +1247,7 @@ const zh: HomeCopy = {
   },
   background: {
     title: "一台设备安全管理100+账号",
-    description: "WebCross AI Agent 可以调用各账号已有的独立环境，沿用对应的指纹、代理和登录状态，不用来回切换登录，省时省力。",
+    description: "WebCross AI Agent 可以调用各账号已有的独立环境，沿用对应的环境配置、代理和登录状态，不用来回切换登录，省时省力。",
     ordinaryTitle: "AI Agent + 普通浏览器",
     ordinaryItems: ["使用当前浏览器的页面和状态", "任务围绕当前账号进行", "切换账号时需要重新确认状态", "返回当前任务结果"],
     webcrossTitle: "WebCross AI Agent",
@@ -1255,7 +1255,7 @@ const zh: HomeCopy = {
     webcrossScope: "独立环境 · 多账号",
     comparisonRows: [
       { ordinary: "只能使用当前会话的浏览器环境", webcross: "调用每个账号已有的独立环境" },
-      { ordinary: "换号时需手动切换配置、确认登录", webcross: "沿用指纹、代理和登录状态" },
+      { ordinary: "换号时需手动切换配置、确认登录", webcross: "沿用环境配置、代理和登录状态" },
       { ordinary: "多个账号的任务需逐个委派", webcross: "按账号批量委派任务" },
       { ordinary: "只能查看当前账号的进度和结果", webcross: "分别记录每个账号的进度和结果" },
     ],
@@ -1273,7 +1273,7 @@ const zh: HomeCopy = {
       webcrossSyncedBadge: "状态独立已保存",
       beatCaptions: [
         "多账号独立容器就绪",
-        "免重登 · 沿用各自指纹与 IP",
+        "免重登 · 沿用各自环境与网络",
         "多账号任务并发推进",
         "各账号结果分别落盘",
       ],
@@ -1282,7 +1282,7 @@ const zh: HomeCopy = {
           name: "美国店铺 · A",
           account: "ops•••@harbor.com",
           regionIp: "US · 34.212.•••.128",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "上架商品并记录回执",
           result: "已完成 #AMZ-8421",
         },
@@ -1290,7 +1290,7 @@ const zh: HomeCopy = {
           name: "英国店铺 · B",
           account: "uk•••@harbor.com",
           regionIp: "UK · 51.140.•••.42",
-          fingerprint: "Win 11",
+          environment: "Win 11",
           task: "批量处理 3 款 SKU",
           result: "已提交 3/3 SKU",
         },
@@ -1298,7 +1298,7 @@ const zh: HomeCopy = {
           name: "品牌社媒 · C",
           account: "@harbor.studio",
           regionIp: "US · 104.28.•••.19",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "识别评论咨询与私信",
           result: "3 线索 · 2 私信",
         },
@@ -1316,16 +1316,16 @@ const zh: HomeCopy = {
   },
   environment: {
     title: "你的 Agent、账号与 IP 环境，分别管理",
-    description: "沿用熟悉的工作方式，让每个账号拥有独立会话、地区 IP 与浏览器指纹。",
+    description: "沿用熟悉的工作方式，让每个账号拥有独立会话、区域网络与独立环境。",
     agentsTitle: "接入熟悉的 Agent",
     agentsText: "通过适配的 Skill、CLI 或 MCP 控制浏览器。也可以选择使用 WebCross AI 协助你的工作。",
     agents: ["Claude Code", "Codex", "WebCross AI", "Skill / CLI / MCP"],
     accountsTitle: "多个账号，独立会话",
-    accountsText: "店铺 A 与店铺 B 各自使用独立 IP 和浏览器指纹，账号之间互不串用。",
-    accountLabels: { login: "已登录账号", session: "当前会话", network: "代理出口", fingerprint: "浏览器指纹" },
+    accountsText: "店铺 A 与店铺 B 各自使用独立网络与环境配置，账号之间互不串用。",
+    accountLabels: { login: "已登录账号", session: "当前会话", network: "代理出口", environment: "独立环境" },
     accounts: [
-      { name: "店铺 A", account: "店铺 A · ops•••@brand.com", session: "实例 A", region: "美国 · 住宅代理", ip: "34.212.•••.128", fingerprint: "Chrome 143 · macOS 15" },
-      { name: "店铺 B", account: "店铺 B · uk•••@brand.com", session: "实例 B", region: "英国 · 住宅代理", ip: "51.140.•••.42", fingerprint: "Chrome 143 · Windows 11" },
+      { name: "店铺 A", account: "店铺 A · ops•••@brand.com", session: "实例 A", region: "美国 · 区域网络", ip: "34.212.•••.128", environment: "Chrome 143 · macOS 15" },
+      { name: "店铺 B", account: "店铺 B · uk•••@brand.com", session: "实例 B", region: "英国 · 区域网络", ip: "51.140.•••.42", environment: "Chrome 143 · Windows 11" },
     ],
     localNotice: "WebCross 不接触你的数据",
     localTitle: "数据本地存放，你的数据你做主",
@@ -1581,8 +1581,8 @@ const zh: HomeCopy = {
         ],
       },
       {
-        feature: "fingerprint",
-        label: "指纹与独立代理 IP",
+        feature: "environment",
+        label: "独立环境与网络配置",
         webcross: { value: "支持", mark: "check", tone: "good" },
         values: [
           { value: "", mark: "dash", tone: "bad" },
@@ -1660,10 +1660,10 @@ const zh: HomeCopy = {
     items: [
       { q: "什么是 WebCross？", a: "WebCross 是一款面向网页自动化的智能体浏览器。基于fork Chromium 内核，让 Agent 用自然语言接收任务，替您完成商品价格巡检、批量表单填报、跨平台内容采集与互动。任务全程后台执行，账号使用与任务过程保持清晰可控。" },
       { q: "和 Playwright、Puppeteer 有什么不同？", a: "Playwright / Puppeteer 是嵌入代码的自动化库，依赖选择器驱动页面，网站改版脚本就可能失效，每一步都要手写。WebCross 用fork Chromium 内核直驱，指令直达渲染流程；用自然语言下达任务即可执行，无需编写脚本。" },
-      { q: "和 Browser Use、Claude for Chrome 等方案有什么不同？", a: "多数同类方案在 Chrome 上再加一层扩展或适配层，每一步都有往返开销。WebCross 提供隔离的账号会话、可审计的执行记录、敏感节点人工接管，以及指纹与出口 IP 的独立配置，多账号并发互不串号。" },
-      { q: "多个账号同时运营，会被平台关联吗？", a: "每个账号可使用独立浏览器指纹与独立出口 IP，IP 池可随时切换，会话彼此隔离。指纹模板支持复制与批量应用，多店铺、多账号可以并行运行。" },
+      { q: "和 Browser Use、Claude for Chrome 等方案有什么不同？", a: "多数同类方案在 Chrome 上再加一层扩展或适配层，每一步都有往返开销。WebCross 提供隔离的账号会话、可审计的执行记录、敏感节点人工接管，以及独立运行环境与网络配置，多账号并发互不串号。" },
+      { q: "多个账号同时运营，会互相串号或干扰吗？", a: "每个账号可使用独立窗口环境与独立网络配置，会话、Cookie 和本地存储彼此隔离。环境模板支持复制与批量应用，多店铺、多账号可以稳定并行运行。" },
       { q: "支持哪些平台？如何收费？", a: "支持 macOS 13+ 与 Windows 10 / 11+。公测阶段全功能免费：下载安装后按系统提示开启权限，在控制面板输入第一条自然语言任务即可。" },
-      { q: "什么是指纹浏览器？WebCross 算吗？", a: "指纹浏览器指让每个账号拥有独立、可配置的浏览器指纹：出口 IP、时区、语言、设备特征都尽量自然且互不关联，网站更愿意把访问当作真实用户。WebCross 在每个实例里独立配置指纹与出口 IP，用拟人的键鼠方式操作页面。它不做破解，也不承诺绕过平台规则。" },
+      { q: "WebCross 和普通浏览器或无头自动化工具有什么区别？", a: "WebCross 为每个工作窗口提供完整、标准的桌面浏览器环境，支持会话存储、语言时区与网络配置的按窗口独立隔离，并在关键步骤支持人工接管。它严格遵循各平台规范，不做破解，也不承诺绕过平台规则。" },
     ],
     firstTitle: "第一次任务，从一张商品清单开始",
     firstText: "不需要先搭复杂系统。选一个今天就要完成的任务，看清过程和结果，再决定哪些步骤值得复用。",
@@ -1806,7 +1806,7 @@ const en: HomeCopy = {
               store: "Store A · US",
               account: "ops•••@harbor.com",
               regionIp: "US · 34.212.•••.128",
-              fingerprint: "Chrome 143 · macOS 15",
+              environment: "Chrome 143 · macOS 15",
               badge: "Isolated",
             },
             url: "sellercentral.amazon.com/catalog/add-product",
@@ -1873,7 +1873,7 @@ const en: HomeCopy = {
               store: "Store B · UK",
               account: "uk•••@harbor.com",
               regionIp: "UK · 51.140.•••.42",
-              fingerprint: "Chrome 143 · Windows 11",
+              environment: "Chrome 143 · Windows 11",
               badge: "Isolated",
             },
             url: "sellercentral.amazon.co.uk/catalog/batch-upload",
@@ -1953,7 +1953,7 @@ const en: HomeCopy = {
             store: "Brand Social · @harbor.studio",
             account: "social•••@harbor.com",
             regionIp: "US · 34.212.•••.128",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "Isolated",
           },
           capture: {
@@ -2113,7 +2113,7 @@ const en: HomeCopy = {
             store: "Creative Studio · Seedance2.5",
             account: "studio•••@harbor.com",
             regionIp: "CN · Creative Session",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "Signed in",
           },
           generate: {
@@ -2336,7 +2336,7 @@ const en: HomeCopy = {
             plan: [
               { title: "Ingest approved visual assets", note: "Auto-crops photos & clips to each platform ratio" },
               { title: "AI native copy per platform", note: "Writes distinct title, body & hashtags for all 5" },
-              { title: "Bind 5 isolated social profiles", note: "Keeps separate cookies, fingerprints & IPs" },
+              { title: "Bind 5 isolated social profiles", note: "Keeps separate cookies, environments & networks" },
               { title: "Export reusable publish Skill", note: "Swap in next SKU visuals for instant 5-channel launch" },
             ],
             businessAdvice: "AI rewrites tone and hashtags per channel so none of your 5 accounts get throttled for duplicate copy.",
@@ -2425,7 +2425,7 @@ const en: HomeCopy = {
   },
   background: {
     title: "Securely manage 100+ accounts on one device",
-    description: "The AI Agent calls each account's existing isolated environment, keeps that account's fingerprint, proxy and login state, runs tasks by account or group, and returns progress and results separately.",
+    description: "The AI Agent calls each account's existing isolated environment, keeps that account's settings, proxy and login state, runs tasks by account or group, and returns progress and results separately.",
     ordinaryTitle: "AI Agent + a standard browser",
     ordinaryItems: ["Uses the current browser page and state", "Tasks revolve around the current account", "Switching accounts means re-confirming state", "Returns the current task's result"],
     webcrossTitle: "WebCross AI Agent",
@@ -2433,7 +2433,7 @@ const en: HomeCopy = {
     webcrossScope: "Isolated environments · Multiple accounts",
     comparisonRows: [
       { ordinary: "Limited to the current browser session", webcross: "Calls each account's existing isolated environment" },
-      { ordinary: "Switch settings and check sign-in manually", webcross: "Keeps each account's fingerprint, proxy and login state" },
+      { ordinary: "Switch settings and check sign-in manually", webcross: "Keeps each account's environment, proxy and login state" },
       { ordinary: "Assign tasks one account at a time", webcross: "Assigns tasks to multiple accounts at once" },
       { ordinary: "See progress and results for the current account only", webcross: "Records progress and results for every account" },
     ],
@@ -2451,7 +2451,7 @@ const en: HomeCopy = {
       webcrossSyncedBadge: "Sessions preserved",
       beatCaptions: [
         "Isolated containers ready",
-        "No re-login · fingerprints & IPs kept",
+        "No re-login · environments & networks kept",
         "Parallel tasks running together",
         "Results logged per account",
       ],
@@ -2460,7 +2460,7 @@ const en: HomeCopy = {
           name: "US Store · A",
           account: "ops•••@harbor.com",
           regionIp: "US · 34.212.•••.128",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "List item & log receipt",
           result: "Done #AMZ-8421",
         },
@@ -2468,7 +2468,7 @@ const en: HomeCopy = {
           name: "UK Store · B",
           account: "uk•••@harbor.com",
           regionIp: "UK · 51.140.•••.42",
-          fingerprint: "Win 11",
+          environment: "Win 11",
           task: "Batch list 3 SKUs",
           result: "Submitted 3/3",
         },
@@ -2476,7 +2476,7 @@ const en: HomeCopy = {
           name: "Brand Social · C",
           account: "@harbor.studio",
           regionIp: "US · 104.28.•••.19",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "Triage comments & DMs",
           result: "3 leads · 2 DMs",
         },
@@ -2494,13 +2494,13 @@ const en: HomeCopy = {
   },
   environment: {
     title: "Your agent, a separate browser profile for each account",
-    description: "Keep your way of working while giving every account its own session, regional IP and browser fingerprint.",
+    description: "Keep your way of working while giving every account its own session, regional network and isolated environment.",
     agentsTitle: "Use the agent you know", agentsText: "Control the browser through a compatible Skill, CLI or MCP. You can also use WebCross AI to assist with the work.", agents: ["Claude Code", "Codex", "WebCross AI", "Skill / CLI / MCP"],
-    accountsTitle: "One session per account", accountsText: "Store A and Store B use separate IPs and browser fingerprints. Nothing is shared between them.",
-    accountLabels: { login: "Signed in as", session: "Session", network: "Proxy", fingerprint: "Browser fingerprint" },
+    accountsTitle: "One session per account", accountsText: "Store A and Store B use separate networks and isolated environments. Nothing is shared between them.",
+    accountLabels: { login: "Signed in as", session: "Session", network: "Proxy", environment: "Isolated environment" },
     accounts: [
-      { name: "Store A", account: "Store A · ops•••@brand.com", session: "Instance A", region: "US · residential proxy", ip: "34.212.•••.128", fingerprint: "Chrome 143 · macOS 15" },
-      { name: "Store B", account: "Store B · uk•••@brand.com", session: "Instance B", region: "UK · residential proxy", ip: "51.140.•••.42", fingerprint: "Chrome 143 · Windows 11" },
+      { name: "Store A", account: "Store A · ops•••@brand.com", session: "Instance A", region: "US · regional network", ip: "34.212.•••.128", environment: "Chrome 143 · macOS 15" },
+      { name: "Store B", account: "Store B · uk•••@brand.com", session: "Instance B", region: "UK · regional network", ip: "51.140.•••.42", environment: "Chrome 143 · Windows 11" },
     ],
     localNotice: "WebCross does not access your data",
     localTitle: "Your browser data stays on your device",
@@ -2754,8 +2754,8 @@ const en: HomeCopy = {
         ],
       },
       {
-        feature: "fingerprint",
-        label: "Fingerprint and independent proxy IP",
+        feature: "environment",
+        label: "Isolated environments & per-window network",
         webcross: { value: "Yes", mark: "check", tone: "good" },
         values: [
           { value: "", mark: "dash", tone: "bad" },
@@ -2833,10 +2833,10 @@ const en: HomeCopy = {
     items: [
       { q: "What is WebCross?", a: "An agent browser built for web automation. Its forked Chromium kernel lets your agent take plain-language tasks and handle price patrols, bulk form filling, cross-platform collection and engagement. Everything runs in the background, with account use and task progress kept clear and controllable." },
       { q: "How is it different from Playwright or Puppeteer?", a: "Playwright and Puppeteer are libraries embedded in code that drive the page through selectors, so a DOM change can break the script and every step is written by hand. WebCross drives a forked Chromium kernel directly and runs a plain-language task without scripts." },
-      { q: "How is it different from Browser Use or Claude for Chrome?", a: "Most comparable tools add an extension or adapter layer on top of stock Chrome, paying a round trip at every step. WebCross offers isolated account sessions, auditable run records, human takeover at sensitive steps, and per-instance fingerprint and exit IP." },
-      { q: "Will running several accounts get them linked?", a: "Each account can use its own browser fingerprint and exit IP, with a switchable IP pool and isolated sessions. Fingerprint templates can be copied and applied in batches, so stores and social accounts run in parallel." },
+      { q: "How is it different from Browser Use or Claude for Chrome?", a: "Most comparable tools add an extension or adapter layer on top of stock Chrome, paying a round trip at every step. WebCross offers isolated account sessions, auditable run records, human takeover at sensitive steps, and per-window isolated environment and network settings." },
+      { q: "Will running several accounts mix up sessions or data?", a: "Each account uses its own isolated window environment and network settings, keeping cookies, storage, and sessions cleanly separated. Environment templates can be copied and applied across multiple stores and accounts." },
       { q: "Which platforms are supported, and what does it cost?", a: "macOS 13+ and Windows 10 / 11+. All features are free during the public beta: install, grant the requested permissions, then type your first plain-language task in the console." },
-      { q: "What is a stealth browser, and is WebCross one?", a: "A stealth browser gives each account a separate, configurable browser fingerprint. The exit IP, time zone, language, and device characteristics are kept consistent within each account and separate across accounts, so sites are more likely to recognize visits as coming from a person. WebCross configures the fingerprint and exit IP for each instance and uses mouse and keyboard input that resembles human interaction. It does not break site protections or guarantee that you can bypass platform rules." },
+      { q: "How is WebCross different from a standard browser or headless automation tool?", a: "WebCross gives each workspace window a complete desktop browser environment with isolated storage, locale, timezone, and network configuration, plus human takeover at key steps. It operates within platform rules and does not break site protections or bypass policies." },
     ],
     firstTitle: "For your first task, start with a product list", firstText: "No complex system to build first. Pick a task due today, inspect its process and outcome, then decide what is worth reusing.", firstSteps: ["Download and launch WebCross", "Connect your familiar agent", "Provide a product list and checks", "Review results and save reusable steps"],
   },
@@ -2959,7 +2959,7 @@ const ja: HomeCopy = {
               store: "ストア A · 米国",
               account: "ops•••@harbor.com",
               regionIp: "US · 34.212.•••.128",
-              fingerprint: "Chrome 143 · macOS 15",
+              environment: "Chrome 143 · macOS 15",
               badge: "分離済み",
             },
             url: "sellercentral.amazon.com/catalog/add-product",
@@ -3026,7 +3026,7 @@ const ja: HomeCopy = {
               store: "ストア B · 英国",
               account: "uk•••@harbor.com",
               regionIp: "UK · 51.140.•••.42",
-              fingerprint: "Chrome 143 · Windows 11",
+              environment: "Chrome 143 · Windows 11",
               badge: "独立環境",
             },
             url: "sellercentral.amazon.co.uk/catalog/batch-upload",
@@ -3106,7 +3106,7 @@ const ja: HomeCopy = {
             store: "公式 SNS · @harbor.studio",
             account: "social•••@harbor.com",
             regionIp: "US · 34.212.•••.128",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "独立環境",
           },
           capture: {
@@ -3266,7 +3266,7 @@ const ja: HomeCopy = {
             store: "クリエイティブ環境 · Seedance2.5",
             account: "studio•••@harbor.com",
             regionIp: "CN · 制作専用セッション",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "ログイン済み",
           },
           generate: {
@@ -3489,7 +3489,7 @@ const ja: HomeCopy = {
             plan: [
               { title: "検収済みビジュアルを取り込む", note: "各プラットフォームの比率に合わせて自動調整" },
               { title: "AI が媒体別の文面とタグを作成", note: "FB / X / IG / Threads / Pinterest 向けに最適化" },
-              { title: "5 つの独立アカウント環境を紐付け", note: "Cookie・フィンガープリント・IP を完全分離" },
+              { title: "5 つの独立アカウント環境を紐付け", note: "Cookie・環境設定・ネットワークを完全分離" },
               { title: "再利用 Skill として書き出し", note: "次の新商品でもワンクリックで 5 媒体公開" },
             ],
             businessAdvice: "AI が媒体ごとにトーンとタグを書き分けるため、同一文面の使い回しによる露出低下を防げます。",
@@ -3578,7 +3578,7 @@ const ja: HomeCopy = {
   },
   background: {
     title: "1台で100以上のアカウントを安全に管理",
-    description: "WebCross はアカウントごとにフィンガープリント、プロキシ、ログイン状態を引き継ぎます。ログインし直すことなく作業を割り振り、結果もアカウント別に確認できます。",
+    description: "WebCross はアカウントごとに独立環境、プロキシ、ログイン状態を引き継ぎます。ログインし直すことなく作業を割り振り、結果もアカウント別に確認できます。",
     ordinaryTitle: "AI エージェント + 一般的なブラウザー",
     ordinaryItems: ["現在のページとブラウザーの状態を使用", "現在のアカウントでタスクを実行", "アカウント切り替え時に状態を再確認", "現在のタスクの結果を返す"],
     webcrossTitle: "WebCross AI Agent",
@@ -3586,7 +3586,7 @@ const ja: HomeCopy = {
     webcrossScope: "独立した環境 · 複数アカウント",
     comparisonRows: [
       { ordinary: "現在のセッションのブラウザー環境のみ利用", webcross: "アカウントごとに既存の独立した環境を利用" },
-      { ordinary: "アカウントを替えるたびに設定を切り替え、ログインを確認", webcross: "フィンガープリント、プロキシ、ログイン状態を引き継ぐ" },
+      { ordinary: "アカウントを替えるたびに設定を切り替え、ログインを確認", webcross: "独立環境、プロキシ、ログイン状態を引き継ぐ" },
       { ordinary: "複数アカウントへのタスク割り当ては個別に行う", webcross: "アカウントごとにタスクを一括割り当て" },
       { ordinary: "現在のアカウントの進行状況と結果のみ確認", webcross: "アカウントごとの進行状況と結果を記録" },
     ],
@@ -3604,7 +3604,7 @@ const ja: HomeCopy = {
       webcrossSyncedBadge: "状態を独立保持",
       beatCaptions: [
         "独立コンテナ待機完了",
-        "再ログイン不要 · 指紋と IP を維持",
+        "再ログイン不要 · 独立環境とネットワークを維持",
         "複数アカウントへ並列実行",
         "アカウント別に結果を記録",
       ],
@@ -3613,7 +3613,7 @@ const ja: HomeCopy = {
           name: "米国ストア · A",
           account: "ops•••@harbor.com",
           regionIp: "US · 34.212.•••.128",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "商品登録と受付記録",
           result: "完了 #AMZ-8421",
         },
@@ -3621,7 +3621,7 @@ const ja: HomeCopy = {
           name: "英国ストア · B",
           account: "uk•••@harbor.com",
           regionIp: "UK · 51.140.•••.42",
-          fingerprint: "Win 11",
+          environment: "Win 11",
           task: "3 SKU を一括登録",
           result: "提出完了 3/3",
         },
@@ -3629,7 +3629,7 @@ const ja: HomeCopy = {
           name: "公式 SNS · C",
           account: "@harbor.studio",
           regionIp: "US · 104.28.•••.19",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "コメント相談と DM 対応",
           result: "相談 3 · DM 2",
         },
@@ -3647,16 +3647,16 @@ const ja: HomeCopy = {
   },
   environment: {
     title: "いつものエージェントで、アカウントごとに環境を使い分ける",
-    description: "使い慣れた手順のまま、アカウントごとに独立したセッション、地域別 IP、ブラウザーフィンガープリントを使えます。",
+    description: "使い慣れた手順のまま、アカウントごとに独立したセッション、地域ネットワーク、独立環境を使えます。",
     agentsTitle: "使い慣れたエージェントと連携",
     agentsText: "対応するスキル、CLI、MCP を通じて、使い慣れたエージェントからブラウザーを操作できます。WebCross AI に直接頼むこともできます。",
     agents: ["Claude Code", "Codex", "WebCross AI", "スキル / CLI / MCP"],
     accountsTitle: "アカウントごとにセッションを分離",
-    accountsText: "ストア A とストア B はそれぞれの IP とブラウザーフィンガープリントを使い、アカウント同士で共有しません。",
-    accountLabels: { login: "ログイン中のアカウント", session: "現在のセッション", network: "プロキシの出口", fingerprint: "ブラウザーフィンガープリント" },
+    accountsText: "ストア A とストア B はそれぞれのネットワークと独立環境を使い、アカウント同士で共有しません。",
+    accountLabels: { login: "ログイン中のアカウント", session: "現在のセッション", network: "プロキシの出口", environment: "独立環境" },
     accounts: [
-      { name: "ストア A", account: "ストア A · ops•••@brand.com", session: "インスタンス A", region: "米国 · 住宅回線プロキシ", ip: "34.212.•••.128", fingerprint: "Chrome 143 · macOS 15" },
-      { name: "ストア B", account: "ストア B · uk•••@brand.com", session: "インスタンス B", region: "英国 · 住宅回線プロキシ", ip: "51.140.•••.42", fingerprint: "Chrome 143 · Windows 11" },
+      { name: "ストア A", account: "ストア A · ops•••@brand.com", session: "インスタンス A", region: "米国 · 地域ネットワーク", ip: "34.212.•••.128", environment: "Chrome 143 · macOS 15" },
+      { name: "ストア B", account: "ストア B · uk•••@brand.com", session: "インスタンス B", region: "英国 · 地域ネットワーク", ip: "51.140.•••.42", environment: "Chrome 143 · Windows 11" },
     ],
     localNotice: "WebCross はお客様のデータにアクセスしません",
     localTitle: "ブラウザーのデータは手元の端末に",
@@ -3912,8 +3912,8 @@ const ja: HomeCopy = {
         ],
       },
       {
-        feature: "fingerprint",
-        label: "フィンガープリントと独立したプロキシ IP",
+        feature: "environment",
+        label: "独立環境とウィンドウ別ネットワーク",
         webcross: { value: "対応", mark: "check", tone: "good" },
         values: [
           { value: "", mark: "dash", tone: "bad" },
@@ -3991,10 +3991,10 @@ const ja: HomeCopy = {
     items: [
       { q: "WebCross とは？", a: "WebCross はウェブ自動化のためのエージェント向けブラウザーです。Chromium をフォークしたエンジンを使い、自然言語の指示で価格の点検、フォームへの一括入力、複数のプラットフォームでの情報収集ややり取りをこなします。タスクはバックグラウンドで進み、アカウントの使用状況と進行状況を確認できます。" },
       { q: "Playwright や Puppeteer との違いは？", a: "Playwright や Puppeteer はコードに組み込む自動化ライブラリーで、セレクターでページを操作します。各ステップをコードで書くため、サイトの更新でスクリプトが動かなくなることもあります。WebCross は Chromium をフォークしたエンジンからレンダリング処理に指示を届けるので、自然言語でタスクを頼めます。" },
-      { q: "Browser Use や Claude for Chrome との違いは？", a: "同種のツールの多くは Chrome に拡張機能やアダプターを追加するため、各ステップで往復通信が生じます。WebCross はアカウント別のセッション、監査できる実行ログ、重要な場面での手動引き継ぎ、個別のフィンガープリントと出口 IP を備え、複数アカウントを独立して並行運用できます。" },
-      { q: "複数のアカウントを同時に使うと、同じ利用者だと判断されますか？", a: "アカウントごとに独立したブラウザーフィンガープリントと出口 IP を設定できます。IP プールは切り替えられ、セッションは分離されています。フィンガープリントのテンプレートを複製して一括適用できるので、複数のストアやアカウントを並行運用できます。" },
+      { q: "Browser Use や Claude for Chrome との違いは？", a: "同種のツールの多くは Chrome に拡張機能やアダプターを追加するため、各ステップで往復通信が生じます。WebCross はアカウント別のセッション、監査できる実行ログ、重要な場面での手動引き継ぎ、ウィンドウごとの独立環境とネットワーク設定を備え、複数アカウントを独立して並行運用できます。" },
+      { q: "複数のアカウントを同時に使ってもセッションが混ざりませんか？", a: "アカウントごとに独立したウィンドウ環境とネットワーク設定を使えるため、Cookie やローカルストレージ、セッションは分離されたまま保たれます。環境テンプレートを複製して複数のストアやアカウントに適用できます。" },
       { q: "対応 OS と料金は？", a: "macOS 13 以降と Windows 10 / 11 以降に対応しています。公開ベータ中は全機能を無料で使えます。インストール後にシステムが求める権限を許可し、コントロールパネルで自然言語のタスクを入力してください。" },
-      { q: "ステルスブラウザーとは？ WebCross も該当しますか？", a: "ステルスブラウザーでは、アカウントごとにブラウザーフィンガープリントを設定し、出口 IP、タイムゾーン、言語、端末の特性に一貫性を持たせながら、アカウント同士を分けて運用できます。WebCross はインスタンスごとにフィンガープリントと出口 IP を設定し、人の操作に近いマウスやキーボード入力でページを動かします。保護機能の解除やプラットフォーム規則の回避を保証するものではありません。" },
+      { q: "通常のブラウザーやヘッドレス自動化ツールとの違いは？", a: "WebCross は各ワークスペースウィンドウに完全なデスクトップブラウザー環境を提供し、ストレージ、言語・タイムゾーン、ネットワーク設定をウィンドウ単位で分離します。重要な場面では人が手動で引き継ぐことができ、保護機能の解除やプラットフォーム規則の回避は行いません。" },
     ],
     firstTitle: "最初のタスクは商品リストから",
     firstText: "複雑な仕組みを最初から組む必要はありません。今日中に終わらせたいタスクを一つ選び、手順と結果を確認して、再利用するステップを決めましょう。",
@@ -4137,7 +4137,7 @@ const ko: HomeCopy = {
               store: "스토어 A · 미국",
               account: "ops•••@harbor.com",
               regionIp: "US · 34.212.•••.128",
-              fingerprint: "Chrome 143 · macOS 15",
+              environment: "Chrome 143 · macOS 15",
               badge: "분리됨",
             },
             url: "sellercentral.amazon.com/catalog/add-product",
@@ -4204,7 +4204,7 @@ const ko: HomeCopy = {
               store: "스토어 B · 영국",
               account: "uk•••@harbor.com",
               regionIp: "UK · 51.140.•••.42",
-              fingerprint: "Chrome 143 · Windows 11",
+              environment: "Chrome 143 · Windows 11",
               badge: "독립 환경",
             },
             url: "sellercentral.amazon.co.uk/catalog/batch-upload",
@@ -4284,7 +4284,7 @@ const ko: HomeCopy = {
             store: "브랜드 공식 계정 · @harbor.studio",
             account: "social•••@harbor.com",
             regionIp: "US · 34.212.•••.128",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "독립 환경",
           },
           capture: {
@@ -4444,7 +4444,7 @@ const ko: HomeCopy = {
             store: "크리에이티브 세션 · Seedance2.5",
             account: "studio•••@harbor.com",
             regionIp: "CN · 전용 제작 환경",
-            fingerprint: "Chrome 143 · macOS 15",
+            environment: "Chrome 143 · macOS 15",
             badge: "로그인 유지",
           },
           generate: {
@@ -4667,7 +4667,7 @@ const ko: HomeCopy = {
             plan: [
               { title: "검수된 비주얼 소재 자동 입력", note: "플랫폼별 비율에 맞춰 이미지·영상 자동 구성" },
               { title: "AI 채널별 제목·본문·태그 작성", note: "FB / X / IG / Threads / Pinterest 톤앤매너 분리" },
-              { title: "5개 독립 계정 환경 바인딩", note: "쿠키·핑거프린트·IP를 채널별로 완전 격리" },
+              { title: "5개 독립 계정 환경 바인딩", note: "쿠키·환경 설정·네트워크를 채널별로 완전 격리" },
               { title: "재사용 배포 Skill 내보내기", note: "다음 신상품 소재만 바꿔 즉시 5개 채널 동시 론칭" },
             ],
             businessAdvice: "AI가 플랫폼마다 어조와 해시태그를 다르게 써 주어 동일 문구 복붙으로 인한 노출 제한을 방지합니다.",
@@ -4756,7 +4756,7 @@ const ko: HomeCopy = {
   },
   background: {
     title: "기기 한 대로 100개 이상의 계정을 안전하게 관리",
-    description: "WebCross는 계정마다 쓰던 핑거프린트와 프록시, 로그인 상태를 그대로 유지합니다. 다시 로그인하지 않고도 여러 계정에 작업을 나눠 맡기고 결과를 따로 확인할 수 있습니다.",
+    description: "WebCross는 계정마다 쓰던 독립 환경과 프록시, 로그인 상태를 그대로 유지합니다. 다시 로그인하지 않고도 여러 계정에 작업을 나눠 맡기고 결과를 따로 확인할 수 있습니다.",
     ordinaryTitle: "AI 에이전트 + 일반 브라우저",
     ordinaryItems: ["현재 브라우저의 페이지와 상태 사용", "현재 계정으로 작업 실행", "계정 전환 시 상태 다시 확인", "현재 작업 결과 반환"],
     webcrossTitle: "WebCross AI Agent",
@@ -4764,7 +4764,7 @@ const ko: HomeCopy = {
     webcrossScope: "독립 환경 · 여러 계정",
     comparisonRows: [
       { ordinary: "현재 세션의 브라우저 환경만 사용", webcross: "계정별 기존 독립 환경 사용" },
-      { ordinary: "계정 전환마다 설정 변경 및 로그인 확인", webcross: "핑거프린트, 프록시, 로그인 상태 유지" },
+      { ordinary: "계정 전환마다 설정 변경 및 로그인 확인", webcross: "독립 환경, 프록시, 로그인 상태 유지" },
       { ordinary: "여러 계정의 작업을 개별 할당", webcross: "계정별 작업 일괄 할당" },
       { ordinary: "현재 계정의 진행 상황과 결과만 확인", webcross: "계정별 진행 상황과 결과 기록" },
     ],
@@ -4782,7 +4782,7 @@ const ko: HomeCopy = {
       webcrossSyncedBadge: "상태 독립 유지",
       beatCaptions: [
         "계정별 독립 컨테이너 준비",
-        "재로그인 없이 핑거프린트·IP 유지",
+        "재로그인 없이 환경·네트워크 유지",
         "여러 계정 작업 동시 실행",
         "계정별 진행 및 결과 개별 기록",
       ],
@@ -4791,7 +4791,7 @@ const ko: HomeCopy = {
           name: "미국 스토어 · A",
           account: "ops•••@harbor.com",
           regionIp: "US · 34.212.•••.128",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "상품 등록 및 접수 기록",
           result: "완료 #AMZ-8421",
         },
@@ -4799,7 +4799,7 @@ const ko: HomeCopy = {
           name: "영국 스토어 · B",
           account: "uk•••@harbor.com",
           regionIp: "UK · 51.140.•••.42",
-          fingerprint: "Win 11",
+          environment: "Win 11",
           task: "SKU 3건 일괄 등록",
           result: "제출 완료 3/3",
         },
@@ -4807,7 +4807,7 @@ const ko: HomeCopy = {
           name: "브랜드 SNS · C",
           account: "@harbor.studio",
           regionIp: "US · 104.28.•••.19",
-          fingerprint: "macOS 15",
+          environment: "macOS 15",
           task: "댓글 문의 및 DM 응대",
           result: "문의 3 · DM 2",
         },
@@ -4825,16 +4825,16 @@ const ko: HomeCopy = {
   },
   environment: {
     title: "쓰던 에이전트 그대로, 브라우저 환경은 계정별로",
-    description: "익숙한 작업 방식 그대로 계정마다 독립 세션, 지역별 IP, 브라우저 핑거프린트를 사용할 수 있습니다.",
+    description: "익숙한 작업 방식 그대로 계정마다 독립 세션, 지역 네트워크, 독립 환경을 사용할 수 있습니다.",
     agentsTitle: "평소 쓰는 에이전트 연결",
     agentsText: "지원되는 스킬, CLI, MCP를 통해 평소 쓰는 에이전트로 브라우저를 제어할 수 있습니다. WebCross AI에 직접 작업을 맡겨도 됩니다.",
     agents: ["Claude Code", "Codex", "WebCross AI", "스킬 / CLI / MCP"],
     accountsTitle: "계정마다 별도 세션 사용",
-    accountsText: "스토어 A와 B는 서로 다른 IP와 브라우저 핑거프린트를 사용하며 계정 간에 공유하지 않습니다.",
-    accountLabels: { login: "로그인한 계정", session: "현재 세션", network: "프록시 출구", fingerprint: "브라우저 핑거프린트" },
+    accountsText: "스토어 A와 B는 서로 다른 네트워크와 독립 환경을 사용하며 계정 간에 공유하지 않습니다.",
+    accountLabels: { login: "로그인한 계정", session: "현재 세션", network: "프록시 출구", environment: "독립 환경" },
     accounts: [
-      { name: "스토어 A", account: "스토어 A · ops•••@brand.com", session: "인스턴스 A", region: "미국 · 가정용 회선 프록시", ip: "34.212.•••.128", fingerprint: "Chrome 143 · macOS 15" },
-      { name: "스토어 B", account: "스토어 B · uk•••@brand.com", session: "인스턴스 B", region: "영국 · 가정용 회선 프록시", ip: "51.140.•••.42", fingerprint: "Chrome 143 · Windows 11" },
+      { name: "스토어 A", account: "스토어 A · ops•••@brand.com", session: "인스턴스 A", region: "미국 · 지역 네트워크", ip: "34.212.•••.128", environment: "Chrome 143 · macOS 15" },
+      { name: "스토어 B", account: "스토어 B · uk•••@brand.com", session: "인스턴스 B", region: "영국 · 지역 네트워크", ip: "51.140.•••.42", environment: "Chrome 143 · Windows 11" },
     ],
     localNotice: "WebCross는 사용자의 데이터에 접근하지 않습니다",
     localTitle: "브라우저 데이터는 내 기기에 저장",
@@ -5090,8 +5090,8 @@ const ko: HomeCopy = {
         ],
       },
       {
-        feature: "fingerprint",
-        label: "핑거프린트와 독립 프록시 IP",
+        feature: "environment",
+        label: "독립 환경 및 창별 네트워크",
         webcross: { value: "지원", mark: "check", tone: "good" },
         values: [
           { value: "", mark: "dash", tone: "bad" },
@@ -5169,10 +5169,10 @@ const ko: HomeCopy = {
     items: [
       { q: "WebCross란 무엇인가요?", a: "WebCross는 웹 자동화를 위한 에이전트 브라우저입니다. Chromium 포크를 기반으로 에이전트가 자연어 지시를 받아 상품 가격을 점검하고, 양식을 일괄 입력하고, 여러 플랫폼의 콘텐츠를 수집하거나 상호작용합니다. 작업은 백그라운드에서 실행되며 계정 사용과 진행 상황을 확인하고 제어할 수 있습니다." },
       { q: "Playwright, Puppeteer와 어떻게 다른가요?", a: "Playwright와 Puppeteer는 코드에 넣어 쓰는 자동화 라이브러리입니다. 셀렉터로 페이지를 조작하고 단계마다 코드를 작성하므로 사이트 개편 시 스크립트가 멈출 수 있습니다. WebCross는 Chromium 포크에서 렌더링 흐름으로 명령을 직접 전달해 자연어 지시만으로도 작업을 실행합니다." },
-      { q: "Browser Use나 Claude for Chrome과 어떻게 다른가요?", a: "비슷한 도구 대부분은 Chrome 위에 확장 프로그램이나 어댑터를 추가해 매 단계마다 왕복 통신이 발생합니다. WebCross는 계정별 세션, 검토 가능한 실행 기록, 민감한 단계에서의 직접 개입, 개별 핑거프린트 및 출구 IP 설정을 지원해 여러 계정을 독립적으로 동시에 운영할 수 있습니다." },
-      { q: "여러 계정을 동시에 운영하면 플랫폼이 서로 연관 짓나요?", a: "계정마다 별도의 브라우저 핑거프린트와 출구 IP를 사용할 수 있습니다. IP 풀을 전환할 수 있고 세션은 서로 분리됩니다. 핑거프린트 템플릿을 복제해 일괄 적용하고 여러 스토어와 계정을 병렬로 운영할 수 있습니다." },
+      { q: "Browser Use나 Claude for Chrome과 어떻게 다른가요?", a: "비슷한 도구 대부분은 Chrome 위에 확장 프로그램이나 어댑터를 추가해 매 단계마다 왕복 통신이 발생합니다. WebCross는 계정별 세션, 검토 가능한 실행 기록, 민감한 단계에서의 직접 개입, 창별 독립 환경 및 네트워크 설정을 지원해 여러 계정을 독립적으로 동시에 운영할 수 있습니다." },
+      { q: "여러 계정을 동시에 운영해도 세션이 섞이지 않나요?", a: "계정마다 별도의 독립 창 환경과 네트워크 설정을 사용할 수 있어 쿠키, 저장소, 세션이 깔끔하게 분리됩니다. 환경 템플릿을 복제해 여러 스토어와 계정에 적용할 수 있습니다." },
       { q: "어떤 운영체제를 지원하고 비용은 얼마인가요?", a: "macOS 13 이상과 Windows 10 / 11 이상을 지원합니다. 공개 베타 기간에는 모든 기능이 무료입니다. 설치 후 시스템 안내에 따라 권한을 허용하고 제어판에 첫 작업을 자연어로 입력하세요." },
-      { q: "스텔스 브라우저란 무엇인가요? WebCross도 해당하나요?", a: "스텔스 브라우저는 계정별로 브라우저 핑거프린트를 구성해 출구 IP, 시간대, 언어, 기기 특성이 자연스럽게 일치하도록 하고 계정 간 환경을 분리합니다. WebCross는 인스턴스별로 핑거프린트와 출구 IP를 설정하고 사람과 유사한 마우스·키보드 입력으로 페이지를 조작합니다. 보호 기능을 무력화하거나 플랫폼 규칙을 우회할 수 있다고 보장하지 않습니다." },
+      { q: "일반 브라우저나 헤드리스 자동화 도구와 무엇이 다른가요?", a: "WebCross는 각 작업 창에 완전한 데스크톱 브라우저 환경을 제공하며 저장소, 언어·시간대, 네트워크 설정을 창 단위로 분리합니다. 민감한 단계에서는 사용자가 직접 개입할 수 있으며 보호 기능 무력화나 플랫폼 규칙 우회는 하지 않습니다." },
     ],
     firstTitle: "첫 작업은 상품 목록에서 시작하세요",
     firstText: "처음부터 복잡한 시스템을 만들 필요는 없습니다. 오늘 끝내야 할 작업을 하나 고르고 과정과 결과를 확인한 뒤 재사용할 단계를 결정하세요.",

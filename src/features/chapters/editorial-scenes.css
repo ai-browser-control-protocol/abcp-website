@@ -3247,6 +3247,72 @@
   margin-bottom: 8px;
 }
 
+.home-v2 .faq-how-link {
+  min-height: 50px;
+  margin: 32px auto 0;
+  padding: 6px 22px 6px 8px;
+  gap: 11px;
+  color: #132532;
+  background: #ffffff;
+  border: 1px solid rgba(19, 37, 50, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -16px rgba(19, 37, 50, 0.24);
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.home-v2 .faq-code-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--oxide-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.home-v2 .faq-how-link > svg {
+  width: 16px;
+  height: 16px;
+  color: #53636e;
+}
+
+@media (hover: hover) {
+  .home-v2 .faq-how-link:hover {
+    background: #fff9f5;
+    border-color: rgba(255, 107, 53, 0.42);
+    color: #101114;
+    box-shadow: 0 16px 32px -18px rgba(255, 87, 34, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .home-v2 .faq-how-link:hover .faq-code-icon {
+    background: var(--oxide);
+    color: #ffffff;
+  }
+
+  .home-v2 .faq-how-link:hover > svg {
+    color: var(--oxide-text);
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-v2 .faq-how-link {
+    transition: transform 200ms var(--ease-back, ease), background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease, color 180ms ease;
+  }
+
+  .home-v2 .faq-how-link > svg {
+    transition: transform 180ms ease, color 180ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-v2 .faq-how-link:hover {
+    transform: none;
+  }
+}
+
 /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */

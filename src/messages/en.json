@@ -57,59 +57,56 @@
     "heading": "WebCross in three minutes",
     "subheading": "Chat with the built-in AI assistant or connect the agent you already use.",
     "externalTitle": "Connect your familiar Agent",
-    "externalIntro": "Install the Skill, create a browser, and give your agent its first task.",
+    "externalIntro": "Install the skills once, then delegate straight from Claude Code, Codex, or your agent.",
+    "tabAssistant": "Built-in AI Assistant",
+    "tabExternal": "External AI Assistant",
     "assistant": {
       "title": "Use the built-in AI assistant",
       "steps": [
         {
-          "title": "Open model services",
-          "body": "In the desktop app, go to Settings → AI Assistant, or choose Configure model in a chat. Under Model services, add a provider or edit an existing one."
+          "title": "Configure models",
+          "body": "Click Configure model, pick a provider, enter your API key, select models, and save."
         },
         {
-          "title": "Choose and save your models",
-          "body": "Choose a provider such as OpenRouter or DeepSeek and enter its API key and endpoint. Choose Get available models, check the models you want, and save. To add one manually, choose Add model and enter its ID and display name."
-        },
-        {
-          "title": "Send your first request",
-          "body": "Return to AI Assistant and select a model you enabled. Open an article you want to read and try this request."
+          "title": "Start delegating",
+          "body": "Select an enabled model and describe the web task you want done in plain language."
         }
       ],
-      "example": "“Summarize the three main points of this article as a list.”",
+      "example": "“Find three popular wireless noise-cancelling headphones and put their prices and highlights in a table.”",
       "demoTitle": "Model setup demo",
       "provider": "Provider",
       "apiKey": "API key",
       "endpoint": "API endpoint",
       "models": "Example model catalog",
-      "noExamples": "This provider has no models in this seven-model demo.",
+      "noExamples": "This provider has no models in this demo catalog.",
       "fetch": "Get available models",
+      "reset": "Reset",
+      "addModel": "Add model",
       "save": "Save",
       "saved": "Selected models saved",
       "replay": "Try again"
     },
-    "stepsTitle": "Three steps to get connected",
+    "stepsTitle": "Two steps to get started",
     "steps": [
       {
         "id": 1,
-        "title": "Install the browser Skill",
-        "desc": "Open WebCross and confirm the prompt to install the browser skill.",
-        "tag": "Step 01 · Quick Start",
+        "title": "Install skills",
+        "desc": "Pick your directories in the startup prompt and click Install.",
+        "tag": "Step 01 · Quick Setup",
         "previewTitle": "Skill Readiness"
       },
       {
         "id": 2,
-        "title": "Create a browser",
-        "desc": "Give your browser a name and open it. Expand Advanced Options to customize the setup.",
-        "tag": "Step 02 · Isolated Runtime",
-        "previewTitle": "Browser Profile Config"
-      },
-      {
-        "id": 3,
-        "title": "Give your agent its first task",
-        "desc": "Type /webcross-browser in Claude Code or Codex, or describe the task in plain language. Your agent controls the browser to carry it out.",
-        "tag": "Step 03 · Instant Automation",
+        "title": "Start delegating",
+        "desc": "Ask Claude Code or Codex in plain language, or invoke /webcross-browser.",
+        "tag": "Step 02 · Start Delegating",
         "previewTitle": "AI Conversation Simulation"
       }
     ],
+    "externalFallback": {
+      "title": "Alternative connection",
+      "desc": "If skills aren't detected or auth is on, click Copy command in the bottom-left and send it to your agent."
+    },
     "tipsTitle": "Browser data and permissions",
     "tips": [
       {
@@ -121,7 +118,7 @@
         "desc": "Set custom instructions for each browser. The AI reads them whenever it takes action to help avoid mistakes and stay within your permissions."
       },
       {
-        "title": "One browser profile per account",
+        "title": "Isolated window per account",
         "desc": "Each browser has its own cookies, cache, and proxy connection, so you can manage several sensitive business accounts from one device."
       }
     ],
@@ -131,9 +128,9 @@
       "subtitle": "Common questions regarding setup, environments, and local privacy.",
       "items": [
         {
-          "q": "When do proxy or browser fingerprint changes take effect?",
+          "q": "When do proxy or isolated environment changes take effect?",
           "a": [
-            "Proxy and browser fingerprint changes take effect as soon as you save them. Browser prompts update the next time your AI connects."
+            "Proxy and isolated environment changes take effect as soon as you save them. Window prompts update the next time your AI connects."
           ]
         },
         {
@@ -152,8 +149,8 @@
         {
           "q": "How do I configure WebCross for third-party AI agents?",
           "a": [
-            "WebCross prepares the webcross-browser Skill automatically when it starts. On first launch (or from the install dialog) you can install it into the Universal, Claude and Codex directories with one click — several agents can be selected at once, and existing files are backed up before updating.",
-            "Once installed, type / in Claude Code, Codex or any other Skills-aware agent and pick webcross-browser, or simply ask in plain language. If an already-running agent does not see the Skill, restart that agent once. No SDK integration and no manual file copying are required."
+            "WebCross prepares local services and the webcross-browser Skill automatically when it starts. On first launch, confirm the install prompt for the Universal, Claude, or Codex directories — then delegate tasks in plain language (or invoke /webcross-browser) in any Skills-aware agent with no SDK setup or manual file copying.",
+            "If an already-running agent does not detect the Skill, restart it once. For tools without Skills support, or when external authentication is enabled, click Copy command in the bottom-left sidebar and send it to your agent."
           ]
         }
       ]
@@ -198,7 +195,7 @@
         "you": "You",
         "postPrompt": "Use WebCross to publish a new post on x.com for me",
         "openPost": "Open x.com/compose/post",
-        "readTree": "Read the accessibility tree (AXTree)",
+        "readTree": "Extract page view",
         "elements": "· 128 elements",
         "enterPost": "Enter the post text",
         "clickPublish": "Click Post",
@@ -211,22 +208,22 @@
       },
       "userBadge": "Development user",
       "groupWorkspace": "Workspace",
-      "navBrowsers": "Browsers",
+      "navBrowsers": "Window",
       "navAgentChat": "AI Assistant",
       "badgeComingSoon": "Soon",
       "groupSystem": "System",
       "navSettings": "Settings",
       "navGuide": "Guide",
       "navLogin": "Log in",
-      "sideAccess": "Access",
-      "sideInvite": "Invite",
+      "sideAccess": "Connections",
+      "sideInvite": "Copy command",
       "connWs": "Websocket",
       "connMcp": "MCP",
       "connCli": "CLI",
       "statusNotConnected": "Disconnected",
       "statusCallable": "Ready",
-      "dialogTitle": "Install Browser Skill",
-      "dialogDesc": "Provide browser automation instructions for compatible AI assistants.",
+      "dialogTitle": "Install WebCross skills",
+      "dialogDesc": "Give AI assistants the window control and quick task guides.",
       "sectionLabel": "Install to",
       "target1Name": "Universal",
       "target2Name": "Claude",
@@ -236,15 +233,6 @@
       "dialogNote": "Only updates selected directories; automatically backed up beforehand.",
       "btnDismiss": "Not Now",
       "btnInstall": "Install",
-      "backText": "Back",
-      "editorTitle": "Open Browser",
-      "editorDesc": "Name the browser and open it directly; expand advanced options for customized settings.",
-      "nameLabel": "Name",
-      "namePlaceholder": "e.g.: E-commerce account, Social media, Market research, Daily office",
-      "nameValue": "Market Research",
-      "advancedOptions": "Advanced Options",
-      "btnCancel": "Cancel",
-      "btnSave": "Open",
       "agentTitle": "AI Assistant Chat",
       "agentStatus": "Demonstrating…",
       "agentPrompt": "Fix the shipping cost calculation on the checkout page for me, then rerun the tests",
@@ -277,7 +265,9 @@
     "betaValue": "FULL ACCESS, FREE",
     "stableLabel": "Stable release",
     "currentVersion": "Current release",
-    "downloadUnavailable": "Download temporarily unavailable",
+    "downloadUnavailable": "Coming Soon",
+    "comingSoonHint": "Installer is being prepared and will arrive soon.",
+    "loadingRelease": "Checking release…",
     "packageSize": "Package size pending",
     "panelOverline": "DOWNLOAD CLIENT / DESKTOP",
     "clientLabel": "Download clients",

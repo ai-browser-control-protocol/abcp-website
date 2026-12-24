@@ -26,12 +26,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function UseCasesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { caseLibrary: copy } = getMessages(locale);
+  const { nav, caseLibrary: copy } = getMessages(locale);
   return (
     <article className="use-cases-page">
       <header className="cases-hero">
         <div className="cases-container cases-hero-inner">
           <div className="cases-hero-copy">
+            <div className="cases-hero-eyebrow">
+              <span className="cases-hero-eyebrow-dot" aria-hidden="true" />
+              <span>{nav.useCases}</span>
+            </div>
             <h1>{copy.headline}</h1>
             <p className="cases-intro">{copy.intro}</p>
           </div>

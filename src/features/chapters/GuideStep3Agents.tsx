@@ -791,38 +791,45 @@ function AiAssistantWindow({ copy }: { copy: GuideMockupCopy }) {
             />
           </div>
 
-          <span className="gs3-ai-label">{copy.groupWorkspace}</span>
           <div className="gs3-ai-nav">
-            <span className="gs3-ai-nav-item">{copy.navBrowsers}</span>
-            <span className="gs3-ai-nav-item is-active">{copy.navAgentChat}</span>
+            <span className="gs3-ai-nav-item">
+              {Icon.screen}
+              <span>{copy.navBrowsers}</span>
+            </span>
+            <span className="gs3-ai-nav-item is-active">
+              {Icon.edit}
+              <span>{copy.navAgentChat}</span>
+            </span>
           </div>
 
-          <span className="gs3-ai-label">{copy.groupSystem}</span>
-          <div className="gs3-ai-nav">
-            <span className="gs3-ai-nav-item">{copy.navSettings}</span>
-            <span className="gs3-ai-nav-item">{copy.navGuide}</span>
+          <div className="gs3-ai-nav has-divider">
+            <span className="gs3-ai-nav-item">
+              {Icon.list}
+              <span>{copy.navGuide}</span>
+            </span>
+            <span className="gs3-ai-nav-item">
+              {Icon.gear}
+              <span>{copy.navSettings}</span>
+            </span>
           </div>
 
           <div className="gs3-ai-access">
             <div className="gs3-ai-access-head">
               <span>{copy.sideAccess}</span>
-              <b>{copy.sideInvite}</b>
+              <span className="gs3-ai-access-ready">
+                <i />
+                {copy.statusCallable}
+              </span>
             </div>
-            <span className="gs3-ai-access-row">
-              <i />
-              {copy.connWs}
-              <b>{copy.statusNotConnected}</b>
-            </span>
-            <span className="gs3-ai-access-row">
-              <i />
-              {copy.connMcp}
-              <b>{copy.statusNotConnected}</b>
-            </span>
-            <span className="gs3-ai-access-row is-on">
-              <i />
-              {copy.connCli}
-              <b>{copy.statusCallable}</b>
-            </span>
+            <div className="gs3-ai-protocol-strip">
+              <span className="gs3-ai-chip">
+                <i />
+                {copy.connCli}
+              </span>
+            </div>
+            <div className="gs3-ai-invite-btn">
+              <span>{copy.sideInvite}</span>
+            </div>
           </div>
         </aside>
 

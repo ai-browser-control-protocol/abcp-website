@@ -17,27 +17,32 @@ import { CaseIcon } from "@/features/use-cases/CaseIcon";
 const DOWNLOAD_MARQUEE_COPY: Record<
   Locale,
   {
+    kicker: string;
     title: string;
     footTitle: string;
     footSubtitle: string;
   }
 > = {
   zh: {
+    kicker: "Use Cases",
     title: "让 WebCross 协助你工作",
     footTitle: "只要网页能够访问，皆可自动化",
     footSubtitle: "在真实独立浏览器环境中帮我完成大部分工作任务",
   },
   en: {
+    kicker: "Use Cases",
     title: "Let WebCross work alongside you",
     footTitle: "If a webpage is accessible, it can be automated",
     footSubtitle: "Handle most web workflows inside real, isolated browser environments",
   },
   ja: {
+    kicker: "Use Cases",
     title: "WebCross に作業を任せよう",
     footTitle: "Web でアクセスできれば、すべて自動化できます",
     footSubtitle: "独立したリアルブラウザー環境で日々の Web 業務を自動で完了",
   },
   ko: {
+    kicker: "Use Cases",
     title: "WebCross와 함께 일하세요",
     footTitle: "웹페이지에 접속할 수 있다면 무엇이든 자동화됩니다",
     footSubtitle: "독립된 실제 브라우저 환경에서 대부분의 웹 업무를 대신 처리합니다",
@@ -96,12 +101,30 @@ function WindowsIcon() {
   );
 }
 
+function AndroidIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm6-4a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z" />
+      <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function DownloadIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 3v12" />
       <path d="m7 11 5 5 5-5" />
       <path d="M4 20h16" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.2 2" />
     </svg>
   );
 }
@@ -193,27 +216,77 @@ export function DownloadModern({
   };
 
   const android = pocket?.android;
-  const pocketCards = pocket && (
-    <>
-      <h3 className="download-group-title">{copy.mobileLabel} · WebCross Pocket</h3>
-      <div className="download-modern-platform-list">
+  const desktopIndex = mobileFirst ? "02" : "01";
+  const mobileIndex = mobileFirst ? "01" : "02";
+
+  const desktopGroup = (
+    <div className="download-group" key="desktop">
+      {mobile ? (
+        <div className="download-group-head">
+          <span className="download-group-index" aria-hidden="true">{desktopIndex}</span>
+          <h3 className="download-group-title">{copy.desktopLabel}</h3>
+        </div>
+      ) : null}
+      <div className="download-modern-platform-list" aria-busy={loading}>
+        <PlatformCard
+          platform="macos"
+          copy={copy.platforms.macos}
+          size={releases.macos.size}
+          version={showPlatformVersions ? releases.macos.version : ""}
+          stableLabel={copy.stableLabel}
+          loading={loading}
+          loadingLabel={copy.loadingRelease}
+          unavailable={!loading && !releases.macos.url ? copy.downloadUnavailable : ""}
+          comingSoonHint={copy.comingSoonHint}
+          recommended={recommendedPlatform === "macos"}
+          recommendation={copy.recommendation}
+          onDownload={handleDownload}
+        >
+          <AppleIcon />
+        </PlatformCard>
+        <PlatformCard
+          platform="windows"
+          copy={copy.platforms.windows}
+          size={releases.windows.size}
+          version={showPlatformVersions ? releases.windows.version : ""}
+          stableLabel={copy.stableLabel}
+          loading={loading}
+          loadingLabel={copy.loadingRelease}
+          unavailable={!loading && !releases.windows.url ? copy.downloadUnavailable : ""}
+          comingSoonHint={copy.comingSoonHint}
+          recommended={recommendedPlatform === "windows"}
+          recommendation={copy.recommendation}
+          onDownload={handleDownload}
+        >
+          <WindowsIcon />
+        </PlatformCard>
+      </div>
+    </div>
+  );
+
+  const mobileGroup = pocket ? (
+    <div className="download-group" key="mobile">
+      <div className="download-group-head">
+        <span className="download-group-index" aria-hidden="true">{mobileIndex}</span>
+        <h3 className="download-group-title">{copy.mobileLabel} · WebCross Pocket</h3>
+      </div>
+      <div className="download-modern-platform-list" aria-busy={android === null}>
         <PlatformCard
           platform="android"
           copy={{ name: "Android", download: copy.androidDownload, requirements: ["APK · ARM64"] }}
           size={android?.size ?? ""}
           version={android?.version ?? ""}
           loading={android === null}
+          loadingLabel={copy.loadingRelease}
           unavailable={android === undefined ? copy.downloadUnavailable : ""}
+          comingSoonHint={copy.comingSoonHint}
           recommended={recommendedPlatform === "android"}
           recommendation={copy.recommendation}
           href={android?.url}
           backup={android?.backup}
           backupLabel={copy.backupDownload}
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fillRule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm6-4a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z" />
-            <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
+          <AndroidIcon />
         </PlatformCard>
         <PlatformCard
           platform="ios"
@@ -221,7 +294,9 @@ export function DownloadModern({
           size=""
           version=""
           loading={false}
-          unavailable=""
+          loadingLabel={copy.loadingRelease}
+          unavailable={!CHINA_APP_STORE_URL ? copy.downloadUnavailable : ""}
+          comingSoonHint={copy.comingSoonHint}
           recommended={recommendedPlatform === "ios"}
           recommendation={copy.recommendation}
           href={CHINA_APP_STORE_URL}
@@ -229,94 +304,74 @@ export function DownloadModern({
           <AppleIcon />
         </PlatformCard>
       </div>
-    </>
-  );
+    </div>
+  ) : null;
 
   return (
     <article className={`chapter download-page download-modern-page download-modern-page--${locale}`}>
       <section className="download-modern-hero" id="download-console" aria-labelledby="download-modern-title">
         <div className="download-modern-shell">
-          <div className="download-modern-hero-grid">
-            <div className="download-modern-hero-copy">
-              <div className="download-modern-eyebrow">{mobile ? copy.clientLabel : copy.eyebrow}</div>
-              <h1 className="download-modern-title" id="download-modern-title">
-                {copy.titleLead}
-                <span>{copy.titleAccent}</span>
-              </h1>
-              <p className="download-modern-lead">{mobile ? copy.pocketLead : copy.lead}</p>
+          <div className="download-modern-hero-copy">
+            <div className="download-modern-eyebrow">
+              <span className="download-modern-eyebrow-dot" aria-hidden="true" />
+              <span>{mobile ? copy.clientLabel : copy.eyebrow}</span>
+            </div>
 
-              {summary ? (
-                <div
-                  className={`download-modern-beta${isStableRelease(summary.version) ? " is-stable" : ""}`}
-                  role="note"
-                  aria-label={summary.badge ? `${summary.label}: ${summary.badge}` : summary.label}
-                >
-                  <div className="download-modern-beta-main">
-                    <span>{mobile && `${copy.desktopLabel} · `}{summary.label}</span>
-                    {summary.badge ? <strong>{summary.badge}</strong> : null}
-                  </div>
-                  <div className="download-modern-beta-version">
-                    <span>{summary.version}</span>
-                    {packageSize ? <strong>{packageSize}</strong> : null}
-                  </div>
+            <h1 className="download-modern-title" id="download-modern-title">
+              {copy.titleLead}
+              <span className="download-modern-title-accent">{copy.titleAccent}</span>
+            </h1>
+
+            <p className="download-modern-lead">{mobile ? copy.pocketLead : copy.lead}</p>
+
+            {summary ? (
+              <div
+                className={`download-modern-beta${isStableRelease(summary.version) ? " is-stable" : ""}`}
+                role="note"
+                aria-label={summary.badge ? `${summary.label}: ${summary.badge}` : summary.label}
+              >
+                <span className="download-modern-beta-dot" aria-hidden="true" />
+                <span className="download-modern-beta-label">
+                  {mobile ? `${copy.desktopLabel} · ` : ""}
+                  {summary.label}
+                </span>
+                {summary.badge ? <strong className="download-modern-beta-badge">{summary.badge}</strong> : null}
+                <span className="download-modern-beta-sep" aria-hidden="true" />
+                <span className="download-modern-beta-version">{summary.version}</span>
+                {packageSize ? <span className="download-modern-beta-size">{packageSize}</span> : null}
+              </div>
+            ) : null}
+          </div>
+
+          <section
+            className={`download-modern-release${mobile ? " has-mobile" : ""}`}
+            id="download-platforms"
+            aria-labelledby="download-modern-platform-title"
+          >
+            <div className="download-modern-panel-header">
+              <div className="download-modern-panel-heading">
+                <h2 id="download-modern-platform-title">{copy.panelTitle}</h2>
+                <p>{copy.panelLead}</p>
+              </div>
+              {!mobile ? (
+                <div className="download-modern-panel-meta">
+                  <span>{copy.supportedLabel}</span>
+                  <strong>{copy.supportedValue}</strong>
                 </div>
               ) : null}
             </div>
 
-            <section className="download-modern-release" id="download-platforms" aria-labelledby="download-modern-platform-title">
-              <div className="download-modern-panel-header">
-                <div className="download-modern-panel-heading">
-                  <span className="download-modern-overline">{copy.panelOverline}</span>
-                  <h2 id="download-modern-platform-title">{copy.panelTitle}</h2>
-                  <p>{copy.panelLead}</p>
-                </div>
-                {!mobile && <div className="download-modern-panel-meta">
-                  <span>{copy.supportedLabel}</span>
-                  <strong>{copy.supportedValue}</strong>
-                </div>}
-              </div>
-
-              {mobileFirst && pocketCards}
-              {mobile && <h3 className="download-group-title">{copy.desktopLabel}</h3>}
-              <div className="download-modern-platform-list" aria-busy={loading}>
-                <PlatformCard
-                  platform="macos"
-                  copy={copy.platforms.macos}
-                  size={releases.macos.size}
-                  version={showPlatformVersions ? releases.macos.version : ""}
-                  stableLabel={copy.stableLabel}
-                  loading={loading}
-                  unavailable={!loading && !releases.macos.url ? copy.downloadUnavailable : ""}
-                  recommended={recommendedPlatform === "macos"}
-                  recommendation={copy.recommendation}
-                  onDownload={handleDownload}
-                >
-                  <AppleIcon />
-                </PlatformCard>
-                <PlatformCard
-                  platform="windows"
-                  copy={copy.platforms.windows}
-                  size={releases.windows.size}
-                  version={showPlatformVersions ? releases.windows.version : ""}
-                  stableLabel={copy.stableLabel}
-                  loading={loading}
-                  unavailable={!loading && !releases.windows.url ? copy.downloadUnavailable : ""}
-                  recommended={recommendedPlatform === "windows"}
-                  recommendation={copy.recommendation}
-                  onDownload={handleDownload}
-                >
-                  <WindowsIcon />
-                </PlatformCard>
-              </div>
-              {!mobileFirst && pocketCards}
-            </section>
-          </div>
+            <div className="download-groups">
+              {mobileFirst ? [mobileGroup, desktopGroup] : [desktopGroup, mobileGroup]}
+            </div>
+          </section>
         </div>
       </section>
 
       {/* Non-clickable light dual-row Use-Cases marquee band */}
       <section className="download-marquee-band is-light" aria-hidden="true">
         <div className="download-marquee-head">
+          <span className="download-editorial-kicker">{marqueeCopy.kicker}</span>
           <h2>{marqueeCopy.title}</h2>
         </div>
 
@@ -370,6 +425,7 @@ export function DownloadModern({
         <div className="download-modern-shell">
           <div className="faq-section">
             <div className="faq-rail">
+              <span className="download-editorial-kicker" aria-hidden="true">Questions</span>
               <h2 className="section-title faq-title" id="download-modern-faq-title">
                 {copy.faqTitleLead}
                 <em className="em-accent">{copy.faqTitleAccent}</em>
@@ -430,7 +486,9 @@ function PlatformCard({
   version,
   stableLabel,
   loading,
+  loadingLabel,
   unavailable,
+  comingSoonHint,
   recommended,
   recommendation,
   onDownload,
@@ -445,7 +503,9 @@ function PlatformCard({
   version: string;
   stableLabel?: string;
   loading: boolean;
+  loadingLabel: string;
   unavailable: string;
+  comingSoonHint: string;
   recommended: boolean;
   recommendation: string;
   href?: string;
@@ -455,36 +515,80 @@ function PlatformCard({
   children: ReactNode;
 }) {
   const stableVersion = isStableRelease(version);
+  const isUnavailable = !loading && Boolean(unavailable);
+  const isRecommended = recommended && !loading && !isUnavailable;
+  const state = loading ? "loading" : isUnavailable ? "unavailable" : "available";
+  const hasMetaRow = !isUnavailable && ((stableVersion && stableLabel) || version || size || backup);
 
   return (
-    <article className={`download-modern-platform-card${recommended ? " is-recommended" : ""}`} data-platform-card={platform}>
-      <div>
-        <div className="download-modern-platform-badge-row">
-          {recommended ? <span className="download-modern-recommendation">{recommendation}</span> : null}
+    <article
+      className={`download-modern-platform-card${isRecommended ? " is-recommended" : ""}${isUnavailable ? " is-unavailable" : ""}${loading ? " is-loading" : ""}`}
+      data-platform-card={platform}
+      data-platform-state={state}
+    >
+      <div className="download-modern-platform-head">
+        <div className="download-modern-platform-name">
+          <span className={`download-modern-platform-icon is-${platform}`} aria-hidden="true">
+            {children}
+          </span>
+          <span>{copy.name}</span>
         </div>
-        <div className="download-modern-platform-head">
-          <div className="download-modern-platform-name">
-            <span className={`download-modern-platform-icon${platform === "windows" ? " windows" : ""}`} aria-hidden="true">
-              {children}
-            </span>
-            <span>{copy.name}</span>
-          </div>
-        </div>
-        <p className="download-modern-platform-copy">
-          {copy.requirements.map((requirement) => (
-            <span key={requirement}>{requirement}</span>
-          ))}
-          {stableVersion && stableLabel ? <span className="download-modern-stable-pill">{stableLabel}</span> : null}
-          {version ? <span>{version}</span> : null}
-          {size ? <span className="download-modern-platform-size">{size}</span> : null}
-          {backup && <a className="download-backup" href={backup}>{backupLabel}</a>}
-          {unavailable ? <span>{unavailable}</span> : null}
-        </p>
+        {isRecommended ? (
+          <span className="download-modern-recommendation">{recommendation}</span>
+        ) : isUnavailable ? (
+          <span className="download-modern-coming-soon-badge">{unavailable}</span>
+        ) : null}
       </div>
+
+      <div className="download-modern-platform-body">
+        <div className="download-modern-req-list">
+          {copy.requirements.map((requirement) => (
+            <span className="download-modern-req-chip" key={requirement}>{requirement}</span>
+          ))}
+        </div>
+
+        {hasMetaRow ? (
+          <div className="download-modern-meta-row">
+            {stableVersion && stableLabel ? <span className="download-modern-stable-pill">{stableLabel}</span> : null}
+            {version ? <span className="download-modern-version-pill">{version}</span> : null}
+            {size ? <span className="download-modern-platform-size">{size}</span> : null}
+            {backup ? <a className="download-backup" href={backup}>{backupLabel}</a> : null}
+          </div>
+        ) : null}
+
+        {isUnavailable ? (
+          <p className="download-modern-coming-soon-hint">{comingSoonHint}</p>
+        ) : null}
+      </div>
+
       <div className="download-modern-platform-actions">
-        {href ? (
-          <a className="download-modern-platform-download" href={href}>
-            {platform === "android" && <DownloadIcon />}
+        {loading ? (
+          <button
+            className="download-modern-platform-download is-loading"
+            type="button"
+            disabled
+            aria-busy="true"
+          >
+            <span className="download-loading-dot" aria-hidden="true" />
+            <span>{loadingLabel}</span>
+          </button>
+        ) : isUnavailable ? (
+          <button
+            className="download-modern-platform-download is-unavailable"
+            type="button"
+            disabled
+            aria-label={`${copy.name} — ${unavailable}`}
+          >
+            <ClockIcon />
+            <span>{unavailable}</span>
+          </button>
+        ) : href ? (
+          <a
+            className="download-modern-platform-download"
+            href={href}
+            {...(platform === "ios" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {platform === "android" ? <DownloadIcon /> : null}
             <span>{copy.download}</span>
           </a>
         ) : (
@@ -492,7 +596,6 @@ function PlatformCard({
             className="download-modern-platform-download"
             type="button"
             aria-label={copy.download}
-            disabled={loading || Boolean(unavailable)}
             onClick={(event) => {
               if (platform === "macos" || platform === "windows") onDownload?.(platform, event);
             }}

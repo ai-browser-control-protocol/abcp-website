@@ -57,59 +57,56 @@
     "heading": "三分钟上手 WebCross",
     "subheading": "在 WebCross 里直接和 AI 助手对话，也可以接入你常用的 Agent。",
     "externalTitle": "接入外部 Agent",
-    "externalIntro": "安装 Skill，创建浏览器，把第一条任务交给你的 Agent。",
+    "externalIntro": "装好技能，直接在 Claude Code、Codex 等助手里派活即可。",
+    "tabAssistant": "内置 AI 助手",
+    "tabExternal": "外部 AI 助手",
     "assistant": {
       "title": "使用内置 AI 助手",
       "steps": [
         {
-          "title": "打开模型服务",
-          "body": "在客户端进入「设置 → AI 助手」，也可以从对话页点击「配置模型」。在「模型服务」中添加提供商，或编辑已有配置。"
+          "title": "配置模型",
+          "body": "点击「配置模型」，选好服务商、填入 API 密钥并勾选模型保存。"
         },
         {
-          "title": "选择模型并保存",
-          "body": "选择提供商（如 OpenRouter 或 DeepSeek），填写 API 密钥和 API 地址。点击「获取可用模型」，勾选要启用的模型后保存。也可以点击「添加模型」，填写模型 ID 和显示名称。"
-        },
-        {
-          "title": "发送第一条指令",
-          "body": "回到「AI 助手」，选择刚启用的模型。打开一篇想读的文章，试着把这个任务交给它。"
+          "title": "直接派活",
+          "body": "选中已启用的模型，直接用自然语言说出想办的网页任务。"
         }
       ],
-      "example": "“请把这篇文章的三个要点整理成清单。”",
+      "example": "“搜三款热门无线降噪耳机，把价格和卖点整理成表格。”",
       "demoTitle": "模型服务配置演示",
       "provider": "提供商",
       "apiKey": "API 密钥",
       "endpoint": "API 地址",
       "models": "示例模型目录",
-      "noExamples": "本教程的七个示例中没有该提供商的模型。",
+      "noExamples": "当前示例目录中没有该提供商的模型。",
       "fetch": "获取可用模型",
+      "reset": "重置",
+      "addModel": "添加模型",
       "save": "保存",
       "saved": "已保存所选模型",
       "replay": "重新演示"
     },
-    "stepsTitle": "三步完成接入",
+    "stepsTitle": "两步完成接入",
     "steps": [
       {
         "id": 1,
-        "title": "启动软件并确认安装 Skill",
-        "desc": "首次打开 WebCross，根据弹窗提示确认安装技能。",
-        "tag": "步骤 01 · 快速就绪",
+        "title": "安装技能",
+        "desc": "首次打开按弹窗勾选目录并点「安装」即可。",
+        "tag": "步骤 01 · 一键就绪",
         "previewTitle": "Skill 就绪状态"
       },
       {
         "id": 2,
-        "title": "创建浏览器",
-        "desc": "为浏览器命名后即可打开，展开高级选项可进行个性化设置。",
-        "tag": "步骤 02 · 独立运行环境",
-        "previewTitle": "浏览器实例配置"
-      },
-      {
-        "id": 3,
-        "title": "在 Claude Code / Codex 等Agent中直接呼唤",
-        "desc": "在 Claude Code、Codex 等 AI 助手中输入 /webcross-browser，或直接用自然语言吩咐，AI 即可操控浏览器完成任务。",
-        "tag": "步骤 03 · 实时调用",
+        "title": "直接派活",
+        "desc": "在 Claude Code、Codex 中直接交代任务，或输入 /webcross-browser 调用。",
+        "tag": "步骤 02 · 直接派活",
         "previewTitle": "AI 对话与执行模拟"
       }
     ],
+    "externalFallback": {
+      "title": "其他连接方式",
+      "desc": "未识别技能或开启认证时，点左下角「复制连接指令」发给助手即可。"
+    },
     "tipsTitle": "核心特性与安全边界",
     "tips": [
       {
@@ -121,7 +118,7 @@
         "desc": "可为每个浏览器定制 AI 行为指南，AI 每次介入操作自动读取，不误点、不越权。"
       },
       {
-        "title": "防关联独立环境",
+        "title": "多窗口独立隔离环境",
         "desc": "各浏览器拥有独立的 Cookie、缓存与代理网络，一人轻松管理多个高敏业务账号。"
       }
     ],
@@ -131,9 +128,9 @@
       "subtitle": "关于安装、环境配置与安全边界的解答。",
       "items": [
         {
-          "q": "修改浏览器的代理或指纹后，什么时候生效？",
+          "q": "修改窗口的网络代理或独立环境配置后，什么时候生效？",
           "a": [
-            "网络代理和浏览器指纹的更改保存即生效。浏览器提示词会在 AI 下次连接时更新。"
+            "网络代理和独立环境配置的更改保存即生效。窗口提示词会在 AI 下次连接时更新。"
           ]
         },
         {
@@ -152,8 +149,8 @@
         {
           "q": "在第三方 AI Agent 中使用需要如何配置吗？",
           "a": [
-            "WebCross 启动时会自动就绪 webcross-browser Skill。首次启动或安装环节，按弹窗提示即可把 Skill 一键安装到通用、Claude、Codex 对应目录；可同时安装到多个 Agent，更新前会自动备份。",
-            "安装完成后，在 Claude Code、Codex 等支持 Skills 的 Agent 中输入 / 就能直接选择 webcross-browser，也可以直接用日常自然语言吩咐。若已在运行的 Agent 没有识别到 Skill，重启一次对应 Agent 即可；无需 SDK 集成，也无需手动拷贝文件。"
+            "WebCross 启动时会自动就绪本地服务与 webcross-browser 技能。首次打开按弹窗一键安装到通用、Claude 或 Codex 目录后，在支持 Skills 的助手中直接用自然语言派活（或输入 /webcross-browser）即可，无需 SDK 集成或手动拷贝文件。",
+            "若已在运行的助手未识别到技能，重启一次即可；对于不支持 Skills 的工具，或开启「外部连接认证」时，点击左下角「复制连接指令」发给助手即可连接。"
           ]
         }
       ]
@@ -198,7 +195,7 @@
         "you": "你",
         "postPrompt": "用 WebCross 帮我在 x.com 发布一条新贴文",
         "openPost": "打开 x.com/compose/post",
-        "readTree": "读取 AXTree 语义树",
+        "readTree": "提取页面视图",
         "elements": "· 128 元素",
         "enterPost": "输入贴文内容",
         "clickPublish": "点击「发布」",
@@ -211,22 +208,22 @@
       },
       "userBadge": "Development user",
       "groupWorkspace": "工作区",
-      "navBrowsers": "浏览器",
+      "navBrowsers": "窗口",
       "navAgentChat": "AI 助手",
       "badgeComingSoon": "即将",
       "groupSystem": "系统",
       "navSettings": "设置",
       "navGuide": "指南",
       "navLogin": "登录",
-      "sideAccess": "接入",
-      "sideInvite": "邀请",
+      "sideAccess": "外部连接",
+      "sideInvite": "复制连接指令",
       "connWs": "Websocket",
       "connMcp": "MCP",
       "connCli": "CLI",
       "statusNotConnected": "未连接",
       "statusCallable": "可调用",
-      "dialogTitle": "安装浏览器技能",
-      "dialogDesc": "为兼容的 AI 助手提供浏览器操作指南。",
+      "dialogTitle": "安装 WebCross 技能",
+      "dialogDesc": "为 AI 助手提供窗口操作与快捷任务编写指南。",
       "sectionLabel": "安装到",
       "target1Name": "通用",
       "target2Name": "Claude",
@@ -236,15 +233,6 @@
       "dialogNote": "仅更新所选目录，更新前自动备份。",
       "btnDismiss": "暂不安装",
       "btnInstall": "安装",
-      "backText": "返回",
-      "editorTitle": "打开浏览器",
-      "editorDesc": "为浏览器命名后即可打开，展开高级选项可进行个性化设置。",
-      "nameLabel": "名字",
-      "namePlaceholder": "例如：跨境电商账号、社媒运营、竞品调研、日常办公",
-      "nameValue": "竞品调研",
-      "advancedOptions": "高级选项",
-      "btnCancel": "取消",
-      "btnSave": "打开",
       "agentTitle": "AI 助手对话窗口",
       "agentStatus": "演示中...",
       "agentPrompt": "帮我把结账页的运费计算修好，再重新跑一遍测试",
@@ -277,7 +265,9 @@
     "betaValue": "全功能免费",
     "stableLabel": "正式版",
     "currentVersion": "当前版本",
-    "downloadUnavailable": "暂不可下载",
+    "downloadUnavailable": "稍后上架",
+    "comingSoonHint": "安装包正在准备中，敬请期待",
+    "loadingRelease": "获取版本中…",
     "packageSize": "安装包大小待配置",
     "panelOverline": "下载客户端 / DESKTOP",
     "clientLabel": "客户端下载",

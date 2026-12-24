@@ -799,9 +799,9 @@
 .account-profile-network i { margin-right: 5px; padding: 2px 4px; color: #fff; background: #a6a198; border-radius: 3px; font-size: 8px; font-style: normal; }
 .account-profile-1 .account-profile-network i { background: #9b8cff; }
 .account-profile-network > span:last-child { margin-left: auto; color: #938d82; }
-.account-profile-fingerprint { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #8d8980; font-size: 10px; }
-.account-profile-fingerprint svg { width: 15px; fill: none; stroke: #918d84; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
-.account-profile-fingerprint strong { margin-left: auto; color: #625e56; font: 10px var(--font-mono); }
+.account-profile-env { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #8d8980; font-size: 10px; }
+.account-profile-env svg { width: 15px; fill: none; stroke: #918d84; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.account-profile-env strong { margin-left: auto; color: #625e56; font: 10px var(--font-mono); }
 .account-plain-note { margin-top: 14px; padding: 10px 12px; color: #6f6b62; background: rgba(255, 255, 255, .56); border-left: 2px solid var(--accent-purple); border-radius: 0 7px 7px 0; font-size: 10.5px; line-height: 1.6; }
 .account-plain-note strong { color: #4f4c45; }
 
@@ -1066,8 +1066,8 @@
   .agent-list > .agent-row { padding: 9px; }
   .account-profile-list { gap: 7px; }
   .account-profile-network { font-size: 9px; }
-  .account-profile-fingerprint { font-size: 9px; }
-  .account-profile-fingerprint strong { font-size: 9px; }
+  .account-profile-env { font-size: 9px; }
+  .account-profile-env strong { font-size: 9px; }
   .account-isolated { padding: 3px 5px; font-size: 7px; }
   .local-copy-lines > span { font-size: 11.5px; }
   .local-no-touch { font-size: 9px; }

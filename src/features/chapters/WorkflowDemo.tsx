@@ -356,7 +356,7 @@ function BrowserShell({
         <strong>{profile.store}</strong>
         <span>{profile.account}</span>
         <span>{profile.regionIp}</span>
-        <small>{profile.fingerprint}</small>
+        <small>{profile.environment}</small>
       </div>
       {children}
     </div>

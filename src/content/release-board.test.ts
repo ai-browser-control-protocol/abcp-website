@@ -64,3 +64,19 @@ it("forwards the China backup download directly to the versioned asset", async (
   );
   expect(response.headers.get("location")).toBe(location);
 });
+
+it.each(["", "?source=backup"])("keeps invitation downloads on their own route (%s)", async (query) => {
+  const fetch = vi.fn(async () => new Response(null, { status: 409 }));
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(
+    new Request("https://webcrossai.cn/api/releases/invite/windows/1.0.0" + query, {
+      headers: { referer: "https://webcrossai.cn/zh/download/invite" },
+    }),
+    { params: Promise.resolve({ path: ["invite", "windows", "1.0.0"] }) },
+  );
+  expect(fetch).toHaveBeenCalledExactlyOnceWith(
+    new URL("https://account.cn.example/api/v1/assets/windows/1.0.0/invite" + query),
+    expect.objectContaining({ redirect: "manual" }),
+  );
+  expect(response.headers.get("location")).toBe("/zh/download/invite?refresh=1");
+});

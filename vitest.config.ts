@@ -10,7 +10,6 @@ export default defineConfig({
       NEXT_PUBLIC_CN_ORIGIN_URL: "https://cn-origin.webcross.ai",
       WEBCROSS_ACCOUNT_URL_CN: "https://account.cn.example",
       WEBCROSS_ACCOUNT_URL_GLOBAL: "https://account.global.example",
-      WEBCROSS_R2_URL_CN: "https://mirror.example/installers",
     },
     server: { deps: { inline: ["next-intl"] } },
     include: ["src/**/*.test.ts"],

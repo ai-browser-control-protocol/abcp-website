@@ -15,11 +15,12 @@ export async function GET(request: Request, { params }: Context) {
     if (!data) return new Response(null, { status: 502, headers });
     return Response.json(parseReleases(data, china), { headers });
   }
-  if (!/^download\/(macos|windows|android|ios)\/\d+\.\d+\.\d+$/.test(resource)) {
+  const invite = china && /^invite\/(macos|windows)\/\d+\.\d+\.\d+$/.test(resource);
+  if (!invite && !/^download\/(macos|windows|android|ios)\/\d+\.\d+\.\d+$/.test(resource)) {
     return new Response(null, { status: 404 });
   }
   const backup = china && url.searchParams.get("source") === "backup";
-  const asset = `assets/${path[1]}/${path[2]}/installer`;
+  const asset = `assets/${path[1]}/${path[2]}/${invite ? "invite" : "installer"}`;
   const response = await requestRelease(backup ? asset + "?source=backup" : asset, china, request.signal);
   if (response?.status === 302) {
     const location = URL.parse(response.headers.get("location") ?? "");
@@ -32,7 +33,7 @@ export async function GET(request: Request, { params }: Context) {
     const locale = from?.pathname.match(/^\/(en|zh|ja|ko)\/download/)?.[1] ?? "en";
     return new Response(null, {
       status: 302,
-      headers: { ...headers, Location: "/" + locale + "/download?refresh=1" },
+      headers: { ...headers, Location: "/" + locale + (invite ? "/download/invite?refresh=1" : "/download?refresh=1") },
     });
   }
   return new Response(null, { status: 502, headers });

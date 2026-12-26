@@ -30,12 +30,12 @@ export function releaseEntry(payload: unknown, platform: keyof Board) {
   return { version, size };
 }
 
-export function parseReleases(payload: unknown, china: boolean): Board {
+export function parseReleases(payload: unknown, china: boolean, variant: "download" | "invite" = "download"): Board {
   function card(platform: keyof Board): Download | undefined {
     const entry = releaseEntry(payload, platform);
     if (!entry) return;
     const { version, size } = entry;
-    const url = "/api/releases/download/" + platform + "/" + version;
+    const url = `/api/releases/${variant}/${platform}/${version}`;
     if (platform === "ios") return { url, version: "v" + version, size: "" };
     if (typeof size !== "number" || !Number.isSafeInteger(size) || size <= 0) return;
     return {

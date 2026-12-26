@@ -3,6 +3,7 @@
  * Premium dark aesthetic with glowing oxide accents and robust system font stack.
  */
 import { ImageResponse } from "next/og";
+import { site } from "@/content/site";
 import { getChapterModel } from "@/content/models";
 import type { ChapterId, Locale } from "@/content/types";
 
@@ -122,7 +123,7 @@ export function createOgImage(locale: Locale, chapter: ChapterId) {
             macOS & Windows Client
           </span>
           <span style={{ fontSize: 15, color: "rgba(255, 255, 255, 0.4)" }}>
-            webcross.ai
+            {site.globalHosts[0]}
           </span>
         </div>
       </div>

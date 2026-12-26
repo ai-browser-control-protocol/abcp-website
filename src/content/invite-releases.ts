@@ -1,7 +1,7 @@
 import { fetchLatestReleases, releaseEntry } from "./release-board";
+import { releaseEndpoint } from "./release-endpoints";
 import { EMPTY_DESKTOP_RELEASE, formatAssetSize, type DesktopReleases } from "./releases";
 
-const invitationBase = "https://dl-cn.webcross.ai/installers/channels/invite/cn/versions/";
 const installerName = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 const sha512 = /^[a-zA-Z0-9+/]{86}==$/;
 
@@ -16,7 +16,8 @@ export async function fetchInvitationReleases(): Promise<DesktopReleases> {
 
 async function installer(platform: "mac" | "win", version: string | undefined) {
   if (!version) return EMPTY_DESKTOP_RELEASE;
-  const manifest = new URL(`v${version}/${platform}/manifest.json`, invitationBase);
+  const base = releaseEndpoint("WEBCROSS_R2_URL_CN", "/installers/");
+  const manifest = new URL(`channels/invite/cn/versions/v${version}/${platform}/manifest.json`, base);
   const response = await fetch(manifest, {
     cache: "no-store",
     redirect: "error",

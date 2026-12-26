@@ -11,13 +11,17 @@ export function isSiteRegion(value: string): value is SiteRegion {
   return SITE_REGIONS.some((region) => region === value);
 }
 
+const globalUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL!);
+const chinaUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL_CN!);
+const chinaOrigin = new URL(process.env.NEXT_PUBLIC_CN_ORIGIN_URL!);
+
 export const site = {
   name: "WebCross",
-  url: process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://webcross.ai",
+  url: globalUrl.origin,
   defaultLocale: DEFAULT_LOCALE,
   copyrightYear: 2026,
-  email: "service@webcross.ai",
-  chinaEmail: "service@webcrossai.cn",
+  email: `service@${globalUrl.hostname}`,
+  chinaEmail: `service@${chinaUrl.hostname}`,
   /**
    * Operating company. Chinese pages show the registered Chinese name and
    * address; every other locale shows the English ones. Read through
@@ -40,16 +44,16 @@ export const site = {
   policeFiling: "粤公网安备44030002021191号",
   policeFilingUrl: "https://beian.mps.gov.cn/#/query/webSearch?code=44030002021191",
   /** Filed mainland-China domains (without www prefix); China-only compliance content renders only on these. */
-  chinaHosts: ["webcrossai.cn"],
-  chinaOriginHost: "cn-origin.webcross.ai",
+  chinaHosts: [chinaUrl.hostname],
+  chinaOriginHost: chinaOrigin.hostname,
   /** Unfiled global domains; the middleware geo-split (CN -> chinaHosts) applies only to these. */
-  globalHosts: ["webcross.ai"],
+  globalHosts: [globalUrl.hostname],
   /** Per-locale canonical host for hreflang/SEO: Chinese content is attributed to the filed .cn site. */
   localeHosts: {
-    zh: "https://webcrossai.cn",
-    en: "https://webcross.ai",
-    ja: "https://webcross.ai",
-    ko: "https://webcross.ai",
+    zh: chinaUrl.origin,
+    en: globalUrl.origin,
+    ja: globalUrl.origin,
+    ko: globalUrl.origin,
   } as Record<Locale, string>,
   systems: "macOS 13+ / Windows 10 & 11",
   github: {

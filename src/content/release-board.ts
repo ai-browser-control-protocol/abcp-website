@@ -1,12 +1,13 @@
+import { releaseEndpoint } from "./release-endpoints";
 import { EMPTY_DESKTOP_RELEASE, formatAssetSize, type DesktopRelease } from "./releases";
 
 export type Download = DesktopRelease & { backup?: string };
 export type Board = { macos: Download; windows: Download; android?: Download; ios?: Download };
 
 export function requestRelease(resource: string, china: boolean, signal?: AbortSignal) {
-  const origin = china ? "https://account.webcrossai.cn" : "https://account.webcross.ai";
+  const origin = releaseEndpoint(china ? "WEBCROSS_ACCOUNT_URL_CN" : "WEBCROSS_ACCOUNT_URL_GLOBAL");
   const timeout = AbortSignal.timeout(5000);
-  return fetch(new URL("/api/v1/releases/" + resource, origin), {
+  return fetch(new URL("/api/v1/" + resource, origin), {
     headers: { "X-WebCross-Client": "website" },
     cache: "no-store",
     redirect: "manual",
@@ -15,7 +16,7 @@ export function requestRelease(resource: string, china: boolean, signal?: AbortS
 }
 
 export async function fetchLatestReleases(china: boolean, signal?: AbortSignal): Promise<unknown> {
-  const response = await requestRelease("latest", china, signal);
+  const response = await requestRelease("releases/latest", china, signal);
   if (response?.status !== 200) return null;
   return response.json().catch(() => null);
 }

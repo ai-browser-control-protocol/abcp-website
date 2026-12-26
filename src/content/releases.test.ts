@@ -3,8 +3,8 @@ import { formatAssetSize } from "./releases";
 import { fetchInvitationReleases } from "./invite-releases";
 
 describe("fetchInvitationReleases", () => {
-  const latest = "https://account.webcrossai.cn/api/v1/releases/latest";
-  const base = "https://dl-cn.webcross.ai/installers/channels/invite/cn/versions/";
+  const latest = "https://account.cn.example/api/v1/releases/latest";
+  const base = "https://mirror.example/installers/channels/invite/cn/versions/";
   const mac = base + "v1.3.0/mac/";
   const win = base + "v1.2.0/win/";
   const releases = {

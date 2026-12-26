@@ -19,7 +19,8 @@ export async function GET(request: Request, { params }: Context) {
     return new Response(null, { status: 404 });
   }
   const backup = china && url.searchParams.get("source") === "backup";
-  const response = await requestRelease(backup ? resource + "?source=backup" : resource, china, request.signal);
+  const asset = `assets/${path[1]}/${path[2]}/installer`;
+  const response = await requestRelease(backup ? asset + "?source=backup" : asset, china, request.signal);
   if (response?.status === 302) {
     const location = URL.parse(response.headers.get("location") ?? "");
     if (location?.protocol === "https:" && !location.username && !location.password) {

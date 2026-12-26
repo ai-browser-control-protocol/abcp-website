@@ -17,7 +17,7 @@ it.each(["cn", "global"])("loads all cards from one regional request (%s)", asyn
     params: Promise.resolve({ path: ["latest"] }),
   });
   expect(fetch).toHaveBeenCalledExactlyOnceWith(
-    new URL("https://account." + suffix + "/api/v1/releases/latest"),
+    new URL("https://account." + region + ".example/api/v1/releases/latest"),
     expect.objectContaining({ headers: { "X-WebCross-Client": "website" } }),
   );
   const data = await response.json();
@@ -48,4 +48,19 @@ it("refreshes a stale download instead of substituting another version", async (
     { params: Promise.resolve({ path: ["download", "windows", "1.0.0"] }) },
   );
   expect(response.headers.get("Location")).toBe("/ja/download?refresh=1");
+});
+
+it("forwards the China backup download directly to the versioned asset", async () => {
+  const location = "https://download.example/setup.exe";
+  const fetch = vi.fn(async () => Response.redirect(location, 302));
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(
+    new Request("https://webcrossai.cn/api/releases/download/windows/1.0.0?source=backup"),
+    { params: Promise.resolve({ path: ["download", "windows", "1.0.0"] }) },
+  );
+  expect(fetch).toHaveBeenCalledExactlyOnceWith(
+    new URL("https://account.cn.example/api/v1/assets/windows/1.0.0/installer?source=backup"),
+    expect.objectContaining({ redirect: "manual" }),
+  );
+  expect(response.headers.get("location")).toBe(location);
 });

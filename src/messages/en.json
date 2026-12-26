@@ -265,6 +265,8 @@
     "betaValue": "FULL ACCESS, FREE",
     "stableLabel": "Stable release",
     "currentVersion": "Current release",
+    "releaseChanged": "That version is no longer available. Please select a download again.",
+    "releaseError": "Unable to load releases. Please refresh the page later.",
     "downloadUnavailable": "Coming Soon",
     "comingSoonHint": "Installer is being prepared and will arrive soon.",
     "loadingRelease": "Checking release…",

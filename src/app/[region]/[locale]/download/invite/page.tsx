@@ -31,10 +31,6 @@ export default async function InvitationDownloadPage({ params }: Props) {
 
 async function InvitationDownloads({ locale, copy }: { locale: Locale; copy: ReturnType<typeof getMessages>["download"] }) {
   await connection();
-  const releases = await fetchInvitationReleases({
-    cosUrl: process.env.WEBCROSS_COS_URL_CN,
-    r2Url: process.env.WEBCROSS_R2_URL_CN,
-    primary: process.env.WEBCROSS_CDN_CN,
-  });
+  const releases = await fetchInvitationReleases();
   return <DownloadChapter region="cn" locale={locale} copy={copy} releases={releases} />;
 }

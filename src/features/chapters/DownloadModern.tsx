@@ -8,7 +8,7 @@ import {
   type DesktopReleases,
   type DesktopPlatform as Platform,
 } from "@/content/releases";
-import { CHINA_APP_STORE_URL, type AndroidRelease } from "@/content/china-pocket-releases";
+import type { Download } from "@/content/release-board";
 import type { UserCase } from "@/content/use-cases";
 import type { Locale } from "@/content/types";
 import type { Messages } from "@/i18n/messages";
@@ -148,12 +148,13 @@ export function DownloadModern({
   caseCategories,
 }: DownloadPresentationProps & {
   releases: DesktopReleases | null;
-  pocket?: { android: AndroidRelease | null | undefined };
+  pocket?: { android: Download | null | undefined; ios?: Download };
   summary?: { version: string; label: string; badge?: string };
   showPlatformVersions?: boolean;
 }) {
   const releases = loadedReleases ?? EMPTY_DESKTOP_RELEASES;
   const loading = loadedReleases === null;
+  const [refreshed, setRefreshed] = useState(false);
   const [recommendedPlatform, setRecommendedPlatform] = useState<Device | null>(null);
   const [toastPlatform, setToastPlatform] = useState<Platform | null>(null);
   const [lastTrigger, setLastTrigger] = useState<HTMLButtonElement | null>(null);
@@ -168,6 +169,7 @@ export function DownloadModern({
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
+      setRefreshed(mobile && new URLSearchParams(window.location.search).has("refresh"));
       setRecommendedPlatform(detectPlatform(mobile));
     });
 
@@ -231,6 +233,8 @@ export function DownloadModern({
         <PlatformCard
           platform="macos"
           copy={copy.platforms.macos}
+          backup={(releases.macos as Download).backup}
+          backupLabel={copy.backupDownload}
           size={releases.macos.size}
           version={showPlatformVersions ? releases.macos.version : ""}
           stableLabel={copy.stableLabel}
@@ -247,6 +251,8 @@ export function DownloadModern({
         <PlatformCard
           platform="windows"
           copy={copy.platforms.windows}
+          backup={(releases.windows as Download).backup}
+          backupLabel={copy.backupDownload}
           size={releases.windows.size}
           version={showPlatformVersions ? releases.windows.version : ""}
           stableLabel={copy.stableLabel}
@@ -292,14 +298,14 @@ export function DownloadModern({
           platform="ios"
           copy={{ name: "iOS", download: "App Store ↗", requirements: ["iPhone · iPad"] }}
           size=""
-          version=""
-          loading={false}
+          version={pocket.ios?.version ?? ""}
+          loading={loading}
           loadingLabel={copy.loadingRelease}
-          unavailable={!CHINA_APP_STORE_URL ? copy.downloadUnavailable : ""}
+          unavailable={!loading && !pocket.ios ? copy.downloadUnavailable : ""}
           comingSoonHint={copy.comingSoonHint}
           recommended={recommendedPlatform === "ios"}
           recommendation={copy.recommendation}
-          href={CHINA_APP_STORE_URL}
+          href={pocket.ios?.url}
         >
           <AppleIcon />
         </PlatformCard>
@@ -324,6 +330,8 @@ export function DownloadModern({
 
             <p className="download-modern-lead">{mobile ? copy.pocketLead : copy.lead}</p>
 
+            {refreshed && <p role="status">{copy.releaseChanged}</p>}
+            {mobile && loadedReleases === EMPTY_DESKTOP_RELEASES && <p role="alert">{copy.releaseError}</p>}
             {summary ? (
               <div
                 className={`download-modern-beta${isStableRelease(summary.version) ? " is-stable" : ""}`}

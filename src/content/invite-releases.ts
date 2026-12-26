@@ -1,63 +1,46 @@
-import { chinaReleaseSources, readChinaReleaseFeed, type ChinaReleaseConfig, type ChinaReleaseFeed } from "./china-releases";
+import { fetchLatestReleases, releaseEntry } from "./release-board";
 import { EMPTY_DESKTOP_RELEASE, formatAssetSize, type DesktopReleases } from "./releases";
 
+const invitationBase = "https://dl-cn.webcross.ai/installers/channels/invite/cn/versions/";
 const installerName = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 const sha512 = /^[a-zA-Z0-9+/]{86}==$/;
 
-export async function fetchInvitationReleases(
-  config: ChinaReleaseConfig,
-): Promise<DesktopReleases> {
-  const sources = chinaReleaseSources(config);
-  const metadataRequest = (): RequestInit => ({
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(2000),
-  });
-
-  async function publishedVersion(feed: ChinaReleaseFeed) {
-    for (const { base } of sources) {
-      const url = new URL(feed, base);
-      try {
-        const metadata = await readChinaReleaseFeed(url, metadataRequest());
-        if (metadata) return metadata.version;
-      } catch (error) {
-        console.error(`Failed to load invitation release version from ${url.href}`, error);
-      }
-    }
-  }
-
-  async function installer(platform: "mac" | "win", extension: ".dmg" | ".exe", feed: ChinaReleaseFeed) {
-    const version = await publishedVersion(feed);
-    if (!version) return EMPTY_DESKTOP_RELEASE;
-    const prefix = `channels/invite/cn/versions/v${version}/${platform}/`;
-    for (const { base } of sources) {
-      const manifestUrl = new URL(`${prefix}manifest.json`, base);
-      try {
-        const response = await fetch(manifestUrl, metadataRequest());
-        if (!response.ok) {
-          await response.body?.cancel();
-          continue;
-        }
-        const manifest: unknown = await response.json();
-        if (!manifest || typeof manifest !== "object") continue;
-        const record = manifest as Record<string, unknown>;
-        if (record.schemaVersion !== 1 || record.variant !== "invite" || record.region !== "cn"
-          || record.version !== version || record.platform !== platform) continue;
-        const { name, size, sha512: checksum } = record;
-        if (typeof name !== "string" || !installerName.test(name) || !name.endsWith(extension)
-          || typeof size !== "number" || !Number.isSafeInteger(size) || size <= 0
-          || typeof checksum !== "string" || !sha512.test(checksum)) continue;
-        return { url: new URL(prefix + name, base).href, version: `v${version}`, size: formatAssetSize(size) };
-      } catch (error) {
-        console.error(`Failed to load invitation release from ${manifestUrl.href}`, error);
-      }
-    }
-    return EMPTY_DESKTOP_RELEASE;
-  }
-
+export async function fetchInvitationReleases(): Promise<DesktopReleases> {
+  const releases = await fetchLatestReleases(true);
   const [macos, windows] = await Promise.all([
-    installer("mac", ".dmg", "latest-mac.yml"),
-    installer("win", ".exe", "latest.yml"),
+    installer("mac", releaseEntry(releases, "macos")?.version),
+    installer("win", releaseEntry(releases, "windows")?.version),
   ]);
   return { macos, windows };
+}
+
+async function installer(platform: "mac" | "win", version: string | undefined) {
+  if (!version) return EMPTY_DESKTOP_RELEASE;
+  const manifest = new URL(`v${version}/${platform}/manifest.json`, invitationBase);
+  const response = await fetch(manifest, {
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => null);
+  if (!response?.ok) return EMPTY_DESKTOP_RELEASE;
+  const record = await response.json().catch(() => null);
+  if (!record) return EMPTY_DESKTOP_RELEASE;
+  const { name, size, sha512: checksum } = record;
+  const extension = platform === "mac" ? ".dmg" : ".exe";
+  if (
+    record.schemaVersion !== 1 ||
+    record.variant !== "invite" ||
+    record.region !== "cn" ||
+    record.platform !== platform ||
+    typeof name !== "string" ||
+    !installerName.test(name) ||
+    !name.endsWith(extension) ||
+    !Number.isSafeInteger(size) ||
+    size <= 0 ||
+    typeof checksum !== "string" ||
+    !sha512.test(checksum)
+  ) {
+    return EMPTY_DESKTOP_RELEASE;
+  }
+  return { url: new URL(name, manifest).href, version: `v${version}`, size: formatAssetSize(size) };
 }

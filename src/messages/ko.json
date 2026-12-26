@@ -265,6 +265,8 @@
     "betaValue": "전체 기능 무료",
     "stableLabel": "정식 버전",
     "currentVersion": "현재 버전",
+    "releaseChanged": "해당 버전을 더 이상 사용할 수 없습니다. 다시 선택해 주세요.",
+    "releaseError": "버전을 불러올 수 없습니다. 잠시 후 새로고침해 주세요.",
     "downloadUnavailable": "출시 예정",
     "comingSoonHint": "설치 파일을 준비 중입니다. 곧 만나보실 수 있습니다.",
     "loadingRelease": "버전 확인 중…",

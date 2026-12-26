@@ -265,6 +265,8 @@
     "betaValue": "全功能免费",
     "stableLabel": "正式版",
     "currentVersion": "当前版本",
+    "releaseChanged": "原版本已不可用，请重新选择下载。",
+    "releaseError": "暂时无法获取版本，请稍后刷新页面。",
     "downloadUnavailable": "稍后上架",
     "comingSoonHint": "安装包正在准备中，敬请期待",
     "loadingRelease": "获取版本中…",
